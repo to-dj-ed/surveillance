@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EEF1F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15181D" media="(prefers-color-scheme: dark)">
+  <title>Stock &amp; Veille</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="view-title">Tableau de bord</h1>
+    <button class="icon-btn" id="btn-settings" aria-label="Réglages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="view" id="view-home"></section>
+    <section class="view" id="view-watch" hidden></section>
+    <section class="view" id="view-stock" hidden></section>
+    <section class="view" id="view-pending" hidden></section>
+    <section class="view" id="view-settings" hidden></section>
+  </main>
+
+  <button class="fab" id="fab" aria-label="Ajouter un produit" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <nav class="tabbar" aria-label="Navigation">
+    <button data-view="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button data-view="watch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>Veille</span>
+    </button>
+    <button data-view="stock">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+      <span>Stock</span>
+    </button>
+    <button data-view="pending">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Attente</span>
+    </button>
+  </nav>
+
+  <dialog id="product-dialog" class="sheet" aria-labelledby="product-dialog-title">
+    <form id="product-form" novalidate>
+      <div class="sheet-head">
+        <h2 id="product-dialog-title">Nouveau produit</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <label class="field"><span>Modèle</span>
+        <input name="name" placeholder="iPhone 17 Pro Max 256 Go" autocomplete="off" required>
+      </label>
+      <label class="field"><span>Numéro de série</span>
+        <input name="serial" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+
+      <div class="toggles">
+        <label class="switch"><input type="checkbox" name="snapLocked"><span class="track"></span><span>Bloqué snap</span></label>
+        <label class="switch"><input type="checkbox" name="box"><span class="track"></span><span>Avec boîte</span></label>
+      </div>
+
+      <fieldset class="segmented">
+        <legend>Statut</legend>
+        <label><input type="radio" name="status" value="stock" checked><span>En stock</span></label>
+        <label><input type="radio" name="status" value="sent"><span>Envoyé</span></label>
+        <label><input type="radio" name="status" value="sold"><span>Vendu</span></label>
+      </fieldset>
+
+      <div class="grid-3">
+        <label class="field"><span>Achat (<b class="cur-sym">€</b>)</span><input name="buyPrice" inputmode="decimal" autocomplete="off"></label>
+        <label class="field"><span>Vente (<b class="cur-sym">€</b>)</span><input name="sellPrice" inputmode="decimal" autocomplete="off"></label>
+        <label class="field"><span>Frais (<b class="cur-sym">€</b>)</span><input name="fees" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      </div>
+      <p class="profit-preview" id="profit-preview"></p>
+
+      <div class="grid-2">
+        <label class="field"><span>Date d’achat</span><input type="date" name="buyDate"></label>
+        <label class="field" id="sold-date-field"><span>Date de vente</span><input type="date" name="soldDate"></label>
+      </div>
+      <label class="field"><span>Notes</span><textarea name="notes" rows="2"></textarea></label>
+
+      <p class="form-error" role="alert" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn danger-text" id="btn-delete">Supprimer</button>
+        <button type="submit" class="btn primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="amount-dialog" class="sheet" aria-labelledby="amount-title">
+    <form id="amount-form" novalidate>
+      <div class="sheet-head">
+        <h2 id="amount-title">Ajouter une somme due</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <label class="field"><span id="amount-label">Montant</span>
+        <input name="amount" inputmode="decimal" autocomplete="off" required>
+      </label>
+      <label class="field"><span>Note (facultatif)</span>
+        <input name="note" placeholder="Qui, pour quel téléphone…" autocomplete="off">
+      </label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn ghost" data-close>Annuler</button>
+        <button type="submit" class="btn primary" id="amount-submit">Ajouter</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="link-dialog" class="sheet" aria-labelledby="link-title">
+    <form id="link-form" novalidate>
+      <div class="sheet-head">
+        <h2 id="link-title">Ajouter un lien</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <label class="field"><span>Lien de la recherche ou de la catégorie</span>
+        <input name="url" type="url" inputmode="url" placeholder="https://www.cashconverters.be/fr/recherche?…" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field"><span>Nom affiché dans les alertes</span>
+        <input name="name" placeholder="Rempli automatiquement depuis le lien" autocomplete="off">
+      </label>
+      <p class="hint">Fais ta recherche sur le site avec les filtres voulus (prix, tri…), puis copie l’adresse de la page et colle-la ici.</p>
+      <label class="field"><span>Mots obligatoires dans le titre</span>
+        <input name="include" placeholder="Facultatif, ex. : galaxy watch 9" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </label>
+      <label class="field"><span>Mots à exclure</span>
+        <input name="exclude" placeholder="Facultatif, ex. : bracelet, chargeur" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </label>
+      <p class="hint">Laisse vide pour garder toutes les annonces du lien. Sinon, les annonces dont le titre ne contient pas
+        tous les mots obligatoires, ou contient un mot exclu, sont ignorées. Sépare par des virgules ;
+        « galaxy watch 9 » exige ces trois mots côte à côte, dans cet ordre.</p>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn danger-text" id="btn-link-delete">Retirer</button>
+        <button type="submit" class="btn primary" id="link-submit">Ajouter</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
