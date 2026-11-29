@@ -11,6 +11,12 @@
         "galaxy watch 9"
       ],
       "exclude": []
+    },
+    {
+      "name": "Jetblack",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack",
+      "include": [],
+      "exclude": []
     }
   ],
   "notify_removed": false,
