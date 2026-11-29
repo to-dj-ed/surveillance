@@ -3,7 +3,7 @@ name: Surveillance prix
 on:
   schedule:
     # Toutes les 15 minutes, décalé de l'heure pile (moins de retards chez GitHub)
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7,22,37,52 5-22 * * *"
   workflow_dispatch: # bouton « Run workflow » pour lancer un check à la main
 
 permissions:
