@@ -325,6 +325,7 @@
       "failures": 0,
       "filters": {
         "exclude": [
+          "adapter. adaptateur",
           "air",
           "edge",
           "flip",
