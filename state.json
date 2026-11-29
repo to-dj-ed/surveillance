@@ -300,25 +300,16 @@
       "fail_alerted": false,
       "failures": 0,
       "filters": {
-        "exclude": [],
+        "exclude": [
+          "air",
+          "edge",
+          "flip"
+        ],
         "include": []
       },
       "initialized": true,
       "name": "Jetblack",
-      "products": {
-        "1172830": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              399.99
-            ]
-          ],
-          "name": "Smartphone samsung s 25 edge  jetblack 256 garentie 03/06/20",
-          "price": 399.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1172830-smartphone-samsung-s-25-edge-jetblack-256-garentie-03-06-20.html"
-        }
-      }
+      "products": {}
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99": {
       "fail_alerted": false,
