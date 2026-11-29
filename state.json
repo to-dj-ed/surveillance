@@ -301,6 +301,8 @@
       "failures": 0,
       "filters": {
         "exclude": [
+          "16e",
+          "17e",
           "air",
           "edge",
           "flip"
