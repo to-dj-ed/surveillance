@@ -23,6 +23,14 @@
       "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99",
       "include": [],
       "exclude": []
+    },
+    {
+      "name": "Blacklist",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist",
+      "include": [],
+      "exclude": [
+        "blackview"
+      ]
     }
   ],
   "notify_removed": false,
