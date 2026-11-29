@@ -31,6 +31,14 @@
       "exclude": [
         "blackview"
       ]
+    },
+    {
+      "name": "iPhone 16",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99",
+      "include": [],
+      "exclude": [
+        "16e"
+      ]
     }
   ],
   "notify_removed": false,
