@@ -16,7 +16,11 @@
       "name": "Jetblack",
       "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack",
       "include": [],
-      "exclude": []
+      "exclude": [
+        "edge",
+        "air",
+        "flip"
+      ]
     },
     {
       "name": "iPhone 17",
