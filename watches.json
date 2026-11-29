@@ -19,7 +19,9 @@
       "exclude": [
         "edge",
         "air",
-        "flip"
+        "flip",
+        "16e",
+        "17e"
       ]
     },
     {
