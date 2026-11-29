@@ -3,35 +3,242 @@
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
       "fail_alerted": false,
-      "failures": 1,
-      "initialized": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [
+          "blackview"
+        ],
+        "include": []
+      },
+      "initialized": true,
       "name": "Blacklist",
       "products": {}
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
-      "fail_alerted": true,
-      "failures": 3,
-      "initialized": false,
+      "fail_alerted": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [],
+        "include": [
+          "galaxy watch 9"
+        ]
+      },
+      "initialized": true,
       "name": "Galaxy Watch 9",
-      "products": {}
+      "products": {
+        "1278678": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              99.99
+            ]
+          ],
+          "name": "Montre connectée Samsung Galaxy  Watch 9",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1278678-montre-connectee-samsung-galaxy-watch-9.html"
+        },
+        "1299574": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              99.99
+            ]
+          ],
+          "name": "Samsung Galaxy Watch 9 sans boite",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1299574-samsung-galaxy-watch-9-sans-boite.html"
+        },
+        "1305453": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              89.99
+            ]
+          ],
+          "name": "Montre connectée Samsung Galaxy Watch 9",
+          "price": 89.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1305453-montre-connectee-samsung-galaxy-watch-9.html"
+        },
+        "1311414": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              99.99
+            ]
+          ],
+          "name": "Montre connectée Samsung Galaxy  Watch 9",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1311414-montre-connectee-samsung-galaxy-watch-9.html"
+        },
+        "1311547": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              99.99
+            ]
+          ],
+          "name": "Montre connectée Samsung Galaxy  Watch 9",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1311547-montre-connectee-samsung-galaxy-watch-9.html"
+        }
+      }
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
       "fail_alerted": false,
-      "failures": 1,
-      "initialized": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [
+          "16e"
+        ],
+        "include": []
+      },
+      "initialized": true,
       "name": "iPhone 16",
-      "products": {}
+      "products": {
+        "1251738": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              399.99
+            ]
+          ],
+          "name": "Smartphone (griffe) Iphone 16 Batterie 88 % 128 Vert",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1251738-smartphone-griffe-iphone-16-batterie-88-128-vert.html"
+        },
+        "1278993": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              429.99
+            ]
+          ],
+          "name": "iPhone 16 128Go sans boite 87% ETAT MOYEN",
+          "price": 429.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1278993-iphone-16-128go-sans-boite-87-etat-moyen.html"
+        },
+        "1289307": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              429.99
+            ]
+          ],
+          "name": "smartphone (griffes) apple iphone 16 black 128gb",
+          "price": 429.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1289307-smartphone-griffes-apple-iphone-16-black-128gb.html"
+        },
+        "1290287": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              399.99
+            ]
+          ],
+          "name": "SmartPhone  Ban snap Apple Iphone 16 Noir 128 92",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1290287-smartphone-ban-snap-apple-iphone-16-noir-128-92.html"
+        },
+        "1297108": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              399.99
+            ]
+          ],
+          "name": "iPhone 16 128Gb Recharge sans fil Uniquement!!!!",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1297108-iphone-16-128gb-recharge-sans-fil-uniquement.html"
+        },
+        "1301802": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              399.99
+            ]
+          ],
+          "name": "Smartphone Proximus uniquement Apple iphone 16 5g 128go",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1301802-smartphone-proximus-uniquement-apple-iphone-16-5g-128go.html"
+        },
+        "1312180": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              299.99
+            ]
+          ],
+          "name": "(Ecran defectueux) Apple iphone 16 128gb 88% avec boite",
+          "price": 299.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1312180-gsm-apple-iphone-16-128gb-88-avec-boite.html"
+        }
+      }
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99": {
       "fail_alerted": false,
-      "failures": 1,
-      "initialized": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [
+          "17e"
+        ],
+        "include": []
+      },
+      "initialized": true,
       "name": "iPhone 17",
-      "products": {}
+      "products": {
+        "1243224": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              450.0
+            ]
+          ],
+          "name": "(Ss. Garantie, Banni Snap) Apple iPhone 17 (État Chassis) 10",
+          "price": 450.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1243224-apple-sans-garantie-iphone-etat-ecran-17-100-256-gb-bla.html"
+        },
+        "1304730": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              499.99
+            ]
+          ],
+          "name": "Apple  iPhone 17 Batterie  100  % 256gb  (écran Non Officiel",
+          "price": 499.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1304730-apple-iphone-17-batterie-100-256gb-ecran-non-officiel.html"
+        },
+        "1311549": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              499.99
+            ]
+          ],
+          "name": "iPhone 17  Batterie 100 % 128 Go sans boite (fissure arriere",
+          "price": 499.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1311549-iphone-17-batterie-100-128-go-sans-boite-fissure-arriere.html"
+        }
+      }
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": []
@@ -91,17 +298,381 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack": {
       "fail_alerted": false,
-      "failures": 2,
-      "initialized": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [],
+        "include": []
+      },
+      "initialized": true,
       "name": "Jetblack",
-      "products": {}
+      "products": {
+        "1172830": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              399.99
+            ]
+          ],
+          "name": "Smartphone samsung s 25 edge  jetblack 256 garentie 03/06/20",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1172830-smartphone-samsung-s-25-edge-jetblack-256-garentie-03-06-20.html"
+        }
+      }
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi": {
       "fail_alerted": false,
-      "failures": 1,
-      "initialized": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [
+          "air",
+          "edge",
+          "flip",
+          "fold",
+          "xiaomi"
+        ],
+        "include": []
+      },
+      "initialized": true,
       "name": "Proxi",
-      "products": {}
+      "products": {
+        "1032406": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              289.99
+            ]
+          ],
+          "name": "GSM only proximus Samsung S24 only proximus 128Gb",
+          "price": 289.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1032406-gsm-samsung-s24-128gb.html"
+        },
+        "1069643": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              34.99
+            ]
+          ],
+          "name": "fond vert/bleu proxistar 150/200",
+          "price": 34.99,
+          "url": "https://www.cashconverters.be/fr/accessoires-photo/1069643-fond-vert-bleu-proxistar-150-200.html"
+        },
+        "1123693": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              289.99
+            ]
+          ],
+          "name": "GSM Samsung Galaxy S24 (ONLY PROXIMUS) 128 Gb",
+          "price": 289.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1123693-gsm-samsung-galaxy-s24-128-gb.html"
+        },
+        "1169731": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              18.99
+            ]
+          ],
+          "name": "plc adapter v2 Proximus",
+          "price": 18.99,
+          "url": "https://www.cashconverters.be/fr/petit-electromenager/1169731-plc-adapter-v2-proximus.html"
+        },
+        "1179282": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              299.99
+            ]
+          ],
+          "name": "(Uniquement Proximus) Samsung S25 noir 128",
+          "price": 299.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1179282-uniquement-proximus-samsung-s25-noir-128.html"
+        },
+        "1187896": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              69.99
+            ]
+          ],
+          "name": "Montre proxima  Homme Bracelet cuir",
+          "price": 69.99,
+          "url": "https://www.cashconverters.be/fr/montres/1187896-montre-proxima-homme-bracelet-cuir.html"
+        },
+        "1253784": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              319.99
+            ]
+          ],
+          "name": "GSM Samsung S25 FE only proximus 128gb",
+          "price": 319.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1253784-gsm-samsung-s25-fe-128.html"
+        },
+        "1258041": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              229.99
+            ]
+          ],
+          "name": "smartphone (proximus uniquement) samsung s25 blueblack 12gb/",
+          "price": 229.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1258041-smartphone-samsung-s25-blueblack-12gb-128gb.html"
+        },
+        "1261486": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              19.99
+            ]
+          ],
+          "name": "LAMPE  SENSEOR PROXIMITE",
+          "price": 19.99,
+          "url": "https://www.cashconverters.be/fr/outillage/1261486-lampe-senseor-proximite.html"
+        },
+        "1271495": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              699.99
+            ]
+          ],
+          "name": "Smartphone (uniquement proximus) Samsung S26 Ultra Bleu 256",
+          "price": 699.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1271495-smartphone-uniquement-proximus-samsung-s26-ultra-bleu-256.html"
+        },
+        "1271652": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              349.99
+            ]
+          ],
+          "name": "uniquement Proximus XCiaomi 15 noir 512go boite",
+          "price": 349.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1271652-uniquement-proximus-xciaomi-15-noir-512go-boite.html"
+        },
+        "1274642": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              649.99
+            ]
+          ],
+          "name": "GSM (only proximus) Samsung Galaxy S25 Ultra 256",
+          "price": 649.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1274642-gsm-only-proximus-samsung-galaxy-s25-ultra-256.html"
+        },
+        "1279604": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              449.0
+            ]
+          ],
+          "name": "SmartPhone samsung Galaxy S26 Noir 512 Proxi only",
+          "price": 449.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1279604-smartphone-samsung-galaxy-s26-noir-512-proxi-only.html"
+        },
+        "1288340": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              449.99
+            ]
+          ],
+          "name": "GSM Only Proximus Apple iPhone 16 Noir 128 GB 91",
+          "price": 449.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1288340-gsm-only-proximus-apple-iphone-16-noir-128-gb-91.html"
+        },
+        "1290436": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              249.99
+            ]
+          ],
+          "name": "!! Only Proxi !! Samsung s24 noir 128 gb",
+          "price": 249.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1290436--only-proxi-samsung-s24-noir-128-gb.html"
+        },
+        "1291251": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              250.0
+            ]
+          ],
+          "name": "(Uniq. Proximus) Smartphone Samsung S25FE 100  % 128  Gb Bla",
+          "price": 250.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1291251-uniq-proximus-smartphone-samsung-s25fe-100-128-gb-bla.html"
+        },
+        "1294639": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              179.99
+            ]
+          ],
+          "name": "Smartphones Samsung A55 5G PROXIMUS 128gb",
+          "price": 179.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1294639-smartphones-samsung-a55-5g-proximus-128gb.html"
+        },
+        "1294753": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              300.0
+            ]
+          ],
+          "name": "(Uni. Proximus) Apple iPhone 16 e 91  % 128  Gb White",
+          "price": 300.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1294753-uni-proximus-apple-iphone-16-e-91-128-gb-white.html"
+        },
+        "1297226": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              459.99
+            ]
+          ],
+          "name": "GSM Samsung (only Proximus) Galaxy S26 noir  256 gb  Batteri",
+          "price": 459.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1297226-gsm-samsung-neuf-galaxy-s26-noir-256-gb-batterie-100-.html"
+        },
+        "1301802": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              399.99
+            ]
+          ],
+          "name": "Smartphone Proximus uniquement Apple iphone 16 5g 128go",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1301802-smartphone-proximus-uniquement-apple-iphone-16-5g-128go.html"
+        },
+        "1306233": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              399.99
+            ]
+          ],
+          "name": "!! Only Proxi !! Samsung Galaxy S26 256 Batterie  100  %",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1306233--only-proxi-samsung-galaxy-s26-256-batterie-100-.html"
+        },
+        "1307110": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              249.99
+            ]
+          ],
+          "name": "(Uniquement Proximus) Samsung S25  Bleu 128gb",
+          "price": 249.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1307110-uniquement-proximus-samsung-s25-bleu-128gb.html"
+        },
+        "1307760": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              229.99
+            ]
+          ],
+          "name": "smartphone (proximus uniquement) samsung s25 black 12gb/128g",
+          "price": 229.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1307760-smartphone-proximus-uniquement-samsung-s25-black-12gb-128g.html"
+        },
+        "1308994": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              119.99
+            ]
+          ],
+          "name": "Smartphone (proximus uniquement) samsung a55 black 6gb/128gb",
+          "price": 119.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1308994-smartphone-proximus-uniquement-samsung-a55-black-6gb-128gb.html"
+        },
+        "1309702": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              150.0
+            ]
+          ],
+          "name": "(Uniq. Proximus) Smartphone Samsung A56 95 % 128 Gb White",
+          "price": 150.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1309702-uniq-proximus-smartphone-samsung-a56-95-128-gb-white.html"
+        },
+        "1311027": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              24.99
+            ]
+          ],
+          "name": "Adaptateur cpl/extension wifi proximus",
+          "price": 24.99,
+          "url": "https://www.cashconverters.be/fr/accessoires-informatique/1311027-adaptateur-cpl-extension-wifi-proximus.html"
+        },
+        "1311062": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              14.99
+            ]
+          ],
+          "name": "Adaptateur cpl Proximus",
+          "price": 14.99,
+          "url": "https://www.cashconverters.be/fr/accessoires-informatique/1311062-adaptateur-cpl-proximus.html"
+        },
+        "1311373": {
+          "first_seen": "2026-11-29",
+          "history": [
+            [
+              "2026-11-29",
+              399.99
+            ]
+          ],
+          "name": "Uniquement Proximus Samsung S26 Noir 256",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1311373-uniquement-proximus-samsung-s26-noir-256.html"
+        }
+      }
     }
   }
 }
