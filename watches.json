@@ -44,7 +44,7 @@
     },
     {
       "name": "Proxi",
-      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99",
       "include": [],
       "exclude": [
         "xiaomi",
