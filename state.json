@@ -316,6 +316,8 @@
       "failures": 0,
       "filters": {
         "exclude": [
+          "16e",
+          "17e",
           "adapter. adaptateur",
           "air",
           "edge",
@@ -483,18 +485,6 @@
           "name": "Smartphones Samsung A55 5G PROXIMUS 128gb",
           "price": 179.99,
           "url": "https://www.cashconverters.be/fr/gsm/1294639-smartphones-samsung-a55-5g-proximus-128gb.html"
-        },
-        "1294753": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              300.0
-            ]
-          ],
-          "name": "(Uni. Proximus) Apple iPhone 16 e 91  % 128  Gb White",
-          "price": 300.0,
-          "url": "https://www.cashconverters.be/fr/gsm/1294753-uni-proximus-apple-iphone-16-e-91-128-gb-white.html"
         },
         "1297226": {
           "first_seen": "2026-11-29",
