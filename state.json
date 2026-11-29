@@ -3,14 +3,14 @@
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 2,
       "initialized": false,
       "name": "Galaxy Watch 9",
       "products": {}
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 2,
       "filters": {
         "exclude": [],
         "include": []
