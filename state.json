@@ -320,7 +320,7 @@
         }
       }
     },
-    "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi": {
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99": {
       "fail_alerted": false,
       "failures": 0,
       "filters": {
@@ -349,18 +349,6 @@
           "price": 289.99,
           "url": "https://www.cashconverters.be/fr/gsm/1032406-gsm-samsung-s24-128gb.html"
         },
-        "1069643": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              34.99
-            ]
-          ],
-          "name": "fond vert/bleu proxistar 150/200",
-          "price": 34.99,
-          "url": "https://www.cashconverters.be/fr/accessoires-photo/1069643-fond-vert-bleu-proxistar-150-200.html"
-        },
         "1123693": {
           "first_seen": "2026-11-29",
           "history": [
@@ -373,18 +361,6 @@
           "price": 289.99,
           "url": "https://www.cashconverters.be/fr/gsm/1123693-gsm-samsung-galaxy-s24-128-gb.html"
         },
-        "1169731": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              18.99
-            ]
-          ],
-          "name": "plc adapter v2 Proximus",
-          "price": 18.99,
-          "url": "https://www.cashconverters.be/fr/petit-electromenager/1169731-plc-adapter-v2-proximus.html"
-        },
         "1179282": {
           "first_seen": "2026-11-29",
           "history": [
@@ -396,18 +372,6 @@
           "name": "(Uniquement Proximus) Samsung S25 noir 128",
           "price": 299.99,
           "url": "https://www.cashconverters.be/fr/gsm/1179282-uniquement-proximus-samsung-s25-noir-128.html"
-        },
-        "1187896": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              69.99
-            ]
-          ],
-          "name": "Montre proxima  Homme Bracelet cuir",
-          "price": 69.99,
-          "url": "https://www.cashconverters.be/fr/montres/1187896-montre-proxima-homme-bracelet-cuir.html"
         },
         "1253784": {
           "first_seen": "2026-11-29",
@@ -432,18 +396,6 @@
           "name": "smartphone (proximus uniquement) samsung s25 blueblack 12gb/",
           "price": 229.99,
           "url": "https://www.cashconverters.be/fr/gsm/1258041-smartphone-samsung-s25-blueblack-12gb-128gb.html"
-        },
-        "1261486": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              19.99
-            ]
-          ],
-          "name": "LAMPE  SENSEOR PROXIMITE",
-          "price": 19.99,
-          "url": "https://www.cashconverters.be/fr/outillage/1261486-lampe-senseor-proximite.html"
         },
         "1271495": {
           "first_seen": "2026-11-29",
@@ -636,30 +588,6 @@
           "name": "(Uniq. Proximus) Smartphone Samsung A56 95 % 128 Gb White",
           "price": 150.0,
           "url": "https://www.cashconverters.be/fr/gsm/1309702-uniq-proximus-smartphone-samsung-a56-95-128-gb-white.html"
-        },
-        "1311027": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              24.99
-            ]
-          ],
-          "name": "Adaptateur cpl/extension wifi proximus",
-          "price": 24.99,
-          "url": "https://www.cashconverters.be/fr/accessoires-informatique/1311027-adaptateur-cpl-extension-wifi-proximus.html"
-        },
-        "1311062": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              14.99
-            ]
-          ],
-          "name": "Adaptateur cpl Proximus",
-          "price": 14.99,
-          "url": "https://www.cashconverters.be/fr/accessoires-informatique/1311062-adaptateur-cpl-proximus.html"
         },
         "1311373": {
           "first_seen": "2026-11-29",
