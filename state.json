@@ -3,7 +3,7 @@
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9": {
       "fail_alerted": false,
-      "failures": 0,
+      "failures": 1,
       "filters": {
         "exclude": [],
         "include": [
