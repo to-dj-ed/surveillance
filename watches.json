@@ -41,6 +41,18 @@
       "exclude": [
         "16e"
       ]
+    },
+    {
+      "name": "Proxi",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi",
+      "include": [],
+      "exclude": [
+        "xiaomi",
+        "air",
+        "edge",
+        "flip",
+        "fold"
+      ]
     }
   ],
   "notify_removed": false,
