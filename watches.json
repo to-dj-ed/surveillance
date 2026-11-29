@@ -1,0 +1,17 @@
+{
+  "searches": [
+    {
+      "name": "iPhone 17 Pro Max (300–1000 €)",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000"
+    },
+    {
+      "name": "Galaxy Watch 9",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9",
+      "include": [
+        "galaxy watch 9"
+      ]
+    }
+  ],
+  "notify_removed": false,
+  "max_pages": 5
+}
