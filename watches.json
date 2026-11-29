@@ -13,6 +13,6 @@
       "exclude": []
     }
   ],
-  "notify_removed": false,
+  "notify_removed": true,
   "max_pages": 5
 }
