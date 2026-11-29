@@ -1,16 +1,37 @@
 {
   "heartbeat": "2026-11-29",
   "searches": {
-    "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
       "fail_alerted": false,
-      "failures": 2,
+      "failures": 1,
+      "initialized": false,
+      "name": "Blacklist",
+      "products": {}
+    },
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
+      "fail_alerted": true,
+      "failures": 3,
       "initialized": false,
       "name": "Galaxy Watch 9",
       "products": {}
     },
-    "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
       "fail_alerted": false,
-      "failures": 2,
+      "failures": 1,
+      "initialized": false,
+      "name": "iPhone 16",
+      "products": {}
+    },
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99": {
+      "fail_alerted": false,
+      "failures": 1,
+      "initialized": false,
+      "name": "iPhone 17",
+      "products": {}
+    },
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [],
         "include": []
