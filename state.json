@@ -91,9 +91,16 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 2,
       "initialized": false,
       "name": "Jetblack",
+      "products": {}
+    },
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi": {
+      "fail_alerted": false,
+      "failures": 1,
+      "initialized": false,
+      "name": "Proxi",
       "products": {}
     }
   }
