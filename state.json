@@ -157,20 +157,6 @@
       "initialized": true,
       "name": "Galaxy Watch 9",
       "products": {
-        "1278678": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              99.99
-            ]
-          ],
-          "location": "Couillet",
-          "location_checked": "2026-11-30",
-          "name": "Montre connectée Samsung Galaxy Watch 9",
-          "price": 99.99,
-          "url": "https://www.cashconverters.be/fr/montre-connectee/1278678-montre-connectee-samsung-galaxy-watch-9.html"
-        },
         "1299574": {
           "first_seen": "2026-11-29",
           "history": [
@@ -212,20 +198,6 @@
           "name": "Montre connectée Samsung Galaxy Watch 9",
           "price": 99.99,
           "url": "https://www.cashconverters.be/fr/montre-connectee/1311414-montre-connectee-samsung-galaxy-watch-9.html"
-        },
-        "1311547": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              99.99
-            ]
-          ],
-          "location": "Couillet",
-          "location_checked": "2026-11-30",
-          "name": "Montre connectée Samsung Galaxy Watch 9",
-          "price": 99.99,
-          "url": "https://www.cashconverters.be/fr/montre-connectee/1311547-montre-connectee-samsung-galaxy-watch-9.html"
         }
       },
       "read_mode": "json:from-xhr"
