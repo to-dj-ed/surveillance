@@ -448,6 +448,7 @@
           "edge",
           "flip",
           "fold",
+          "s 24",
           "xiaomi"
         ],
         "include": [],
@@ -456,32 +457,6 @@
       "initialized": true,
       "name": "Proxi",
       "products": {
-        "1032406": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              289.99
-            ]
-          ],
-          "location": "Bouge (Namur)",
-          "name": "GSM only proximus Samsung S24 only proximus 128Gb",
-          "price": 289.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1032406-gsm-samsung-s24-128gb.html"
-        },
-        "1123693": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              289.99
-            ]
-          ],
-          "location": "Bouge (Namur)",
-          "name": "GSM Samsung Galaxy S24 (ONLY PROXIMUS) 128 Gb",
-          "price": 289.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1123693-gsm-samsung-galaxy-s24-128-gb.html"
-        },
         "1179282": {
           "first_seen": "2026-11-29",
           "history": [
@@ -589,19 +564,6 @@
           "name": "GSM Only Proximus Apple iPhone 16 Noir 128 GB 91",
           "price": 449.99,
           "url": "https://www.cashconverters.be/fr/gsm/1288340-gsm-only-proximus-apple-iphone-16-noir-128-gb-91.html"
-        },
-        "1290436": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              249.99
-            ]
-          ],
-          "location": "Jambes",
-          "name": "!! Only Proxi !! Samsung s24 noir 128 gb",
-          "price": 249.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1290436--only-proxi-samsung-s24-noir-128-gb.html"
         },
         "1291251": {
           "first_seen": "2026-11-29",
