@@ -62,6 +62,15 @@
         "16e",
         "17e"
       ]
+    },
+    {
+      "name": "Bloqué",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=bloqu%C3%A9",
+      "include": [
+        "iphone"
+      ],
+      "exclude": [],
+      "stores": []
     }
   ],
   "notify_removed": false,
