@@ -69,7 +69,22 @@
         <input name="serial" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false">
       </label>
 
+      <div class="grid-2">
+        <label class="field"><span>Stockage</span>
+          <select name="storage">
+            <option value="">—</option>
+            <option value="128">128 Go</option>
+            <option value="256">256 Go</option>
+            <option value="512">512 Go</option>
+          </select>
+        </label>
+        <label class="field"><span>Batterie (%)</span>
+          <input name="battery" inputmode="numeric" placeholder="ex. 87" autocomplete="off" maxlength="4">
+        </label>
+      </div>
+
       <div class="toggles">
+        <label class="switch"><input type="checkbox" name="cracked"><span class="track"></span><span>Fissuré</span></label>
         <label class="switch"><input type="checkbox" name="snapLocked"><span class="track"></span><span>Bloqué snap</span></label>
         <label class="switch"><input type="checkbox" name="box"><span class="track"></span><span>Avec boîte</span></label>
       </div>
@@ -142,18 +157,36 @@
       <label class="field"><span>Mots obligatoires dans le titre</span>
         <input name="include" placeholder="Facultatif, ex. : galaxy watch 9" autocomplete="off" autocapitalize="none" spellcheck="false">
       </label>
+      <label class="field"><span>Magasins à garder</span>
+        <input name="stores" placeholder="Facultatif, ex. : La Louvière, Couillet" autocomplete="off">
+      </label>
       <label class="field"><span>Mots à exclure</span>
         <input name="exclude" placeholder="Facultatif, ex. : bracelet, chargeur" autocomplete="off" autocapitalize="none" spellcheck="false">
       </label>
       <p class="hint">Laisse vide pour garder toutes les annonces du lien. Sinon, les annonces dont le titre ne contient pas
         tous les mots obligatoires, ou contient un mot exclu, sont ignorées. Sépare par des virgules ;
-        « galaxy watch 9 » exige ces trois mots côte à côte, dans cet ordre.</p>
+        « galaxy watch 9 » exige ces trois mots côte à côte, dans cet ordre. Une annonce dont le magasin
+        n’a pas pu être trouvé est gardée, avec la mention « Lieu inconnu ».</p>
       <p class="form-error" role="alert" hidden></p>
       <div class="sheet-actions">
         <button type="button" class="btn danger-text" id="btn-link-delete">Retirer</button>
         <button type="submit" class="btn primary" id="link-submit">Ajouter</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="history-dialog" class="sheet" aria-labelledby="history-title">
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <h2 id="history-title">Historique</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p id="history-summary"></p>
+      <ul class="history-list" id="history-list"></ul>
+      <button type="button" class="btn primary" id="history-refresh">Vérifier ce lien maintenant</button>
+    </div>
   </dialog>
 
   <div id="toast" role="status" aria-live="polite"></div>

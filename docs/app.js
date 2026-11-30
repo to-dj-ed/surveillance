@@ -263,10 +263,11 @@ async function loadWatch() {
     }
     if (!res.ok) throw new Error(`Le serveur a répondu avec l’erreur ${res.status}. Réessaie dans quelques minutes.`);
     const state = await res.json();
-    const lastChange = await fetchLastChange(url);
+    const [lastChange, statusDoc] = await Promise.all([fetchLastChange(url), fetchStatus()]);
     watchState = {
       fetchedAt: Date.now(),
       state,
+      status: statusDoc || (watchState && watchState.status) || null,
       lastChange: lastChange || (watchState && watchState.lastChange) || null,
     };
     try { localStorage.setItem(WATCH_CACHE_KEY, JSON.stringify(watchState)); } catch (e) { /* cache facultatif */ }
@@ -278,6 +279,99 @@ async function loadWatch() {
     watchLoading = false;
     refreshWatchViews();
   }
+}
+
+/** Historique des passages, publié par le script sur la branche « status » du dépôt. */
+async function fetchStatus() {
+  const info = repoInfo();
+  if (!info) return null;
+  try {
+    if (getToken()) {
+      // Via l’API : toujours à jour, sans le cache de quelques minutes de raw.githubusercontent.com.
+      const file = await githubRequest('/contents/status.json?ref=status');
+      return JSON.parse(b64decodeUtf8(file.content));
+    }
+    const res = await fetch(`https://raw.githubusercontent.com/${info.owner}/${info.repo}/status/status.json?t=${Date.now()}`,
+      { cache: 'no-store' });
+    return res.ok ? await res.json() : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/* ---------- Statut de chaque lien (vert, orange, rouge) ---------- */
+
+const zoneFormatters = {};
+function zonedMinutes(date, timeZone) {
+  try {
+    zoneFormatters[timeZone] = zoneFormatters[timeZone]
+      || new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const parts = zoneFormatters[timeZone].formatToParts(date);
+    const get = type => Number((parts.find(x => x.type === type) || {}).value || 0);
+    return get('hour') * 60 + get('minute');
+  } catch (e) {
+    return date.getHours() * 60 + date.getMinutes();
+  }
+}
+const hhmmToMinutes = v => { const [h, m] = String(v || '0:0').split(':'); return (Number(h) || 0) * 60 + (Number(m) || 0); };
+
+function inQuietHours(date, quiet) {
+  if (!quiet) return false;
+  const start = hhmmToMinutes(quiet.start);
+  const end = hhmmToMinutes(quiet.end);
+  if (start === end) return false;
+  const current = zonedMinutes(date, quiet.timezone || 'Europe/Brussels');
+  return start < end ? current >= start && current < end : current >= start || current < end;
+}
+
+/** Minutes écoulées depuis `iso`, sans compter la pause nocturne. */
+function activeMinutesSince(iso, quiet) {
+  const from = new Date(iso).getTime();
+  const now = Date.now();
+  if (Number.isNaN(from)) return Infinity;
+  if (now - from > 3 * 86400000) return Infinity;
+  let active = 0;
+  for (let t = from; t < now; t += 5 * 60000) {
+    if (!inQuietHours(new Date(t), quiet)) active += 5;
+  }
+  return active;
+}
+
+function shortWhen(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const time = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (d.toDateString() === new Date().toDateString()) return time;
+  if (d.toDateString() === yesterday.toDateString()) return `hier ${time}`;
+  return `${d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })} ${time}`;
+}
+
+function linkStatus(runs, quiet) {
+  if (!runs || !runs.length) return { color: 'grey', label: 'Jamais vérifié', title: 'Jamais vérifié' };
+  const last = runs[runs.length - 1];
+  const when = shortWhen(last.at);
+  let failures = 0;
+  for (let i = runs.length - 1; i >= 0 && !runs[i].ok; i--) failures += 1;
+  if (!last.ok) {
+    return failures >= 3
+      ? { color: 'red', label: `Échec, ${when}`, title: `${failures} échecs de suite, dernier essai ${when}` }
+      : { color: 'orange', label: `Échec, ${when}`, title: `Échec au dernier passage (${when}), le script réessaie` };
+  }
+  const late = activeMinutesSince(last.at, quiet);
+  if (late > 180) return { color: 'red', label: when, title: `Aucun passage depuis ${when} : le script semble arrêté` };
+  if (late > 45) return { color: 'orange', label: when, title: `Dernier passage ${when}, en retard` };
+  return { color: 'green', label: when, title: `Tout va bien, dernier passage ${when}` };
+}
+
+function statusBadgeHTML(url) {
+  const doc = watchState && watchState.status;
+  if (!doc) return '';
+  const entry = doc.searches && doc.searches[url];
+  const st = linkStatus(entry && entry.runs, doc.quiet_hours);
+  return `<button class="status-badge s-${st.color}" data-history="${esc(url)}" title="${esc(st.title)}"
+    aria-label="Historique des vérifications : ${esc(st.title)}"><span class="sdot"></span>${esc(st.label)}</button>`;
 }
 
 /** Ne redessine que les vues qui affichent la veille (évite de perdre la saisie ailleurs). */
@@ -303,11 +397,13 @@ function watchSearches(state) {
         prev,
         lastChange,
         delta: prev != null && typeof p.price === 'number' ? round2(p.price - prev) : null,
+        location: p.location || null,
         // Les produits enregistrés au tout premier passage ne sont pas « nouveaux ».
         isNew: Boolean(p.first_seen && startedOn && p.first_seen > startedOn && daysSince(p.first_seen) <= NEW_DAYS),
       };
     }).sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
-    return { url, name: s.name || 'Recherche', failing: Boolean(s.fail_alerted), items };
+    const hasStores = Boolean(s.filters && Array.isArray(s.filters.stores) && s.filters.stores.length);
+    return { url, name: s.name || 'Recherche', failing: Boolean(s.fail_alerted), hasStores, items };
   });
 }
 
@@ -422,10 +518,12 @@ async function updateWatches(mutate, message) {
   links = { status: 'ready', config, error: null };
 }
 
-async function triggerCheck() {
+async function triggerCheck(only) {
   const info = repoInfo();
+  const body = { ref: info.branch };
+  if (only) body.inputs = { only };
   try {
-    await githubRequest('/actions/workflows/monitor.yml/dispatches', { method: 'POST', body: { ref: info.branch } });
+    await githubRequest('/actions/workflows/monitor.yml/dispatches', { method: 'POST', body });
     return { ok: true };
   } catch (e) {
     return { ok: false, error: e };
@@ -452,13 +550,27 @@ const termsToText = terms => (Array.isArray(terms) ? terms.join(', ') : String(t
 const textToTerms = text => Array.from(new Set(String(text || '').split(',').map(t => t.trim().toLowerCase()).filter(Boolean)));
 const sameTerms = (a, b) => JSON.stringify([...textToTerms(termsToText(a))].sort()) === JSON.stringify([...textToTerms(termsToText(b))].sort());
 
+/** Magasins : on garde la casse saisie (« La Louvière »). */
+const textToStores = text => {
+  const seen = new Set();
+  return String(text || '').split(',').map(t => t.trim()).filter(t => {
+    const key = t.toLowerCase();
+    if (!t || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
+
 function filtersSummary(s) {
   const inc = textToTerms(termsToText(s.include));
   const exc = textToTerms(termsToText(s.exclude));
+  const stores = textToStores(termsToText(s.stores));
   const parts = [];
-  if (inc.length) parts.push(`obligatoires : ${inc.join(', ')}`);
-  if (exc.length) parts.push(`exclus : ${exc.join(', ')}`);
-  return parts.join(' ; ');
+  if (inc.length) parts.push(`mots obligatoires : ${inc.join(', ')}`);
+  if (exc.length) parts.push(`mots exclus : ${exc.join(', ')}`);
+  if (stores.length) parts.push(`magasins : ${stores.join(', ')}`);
+  const text = parts.join(' ; ');
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : '';
 }
 
 function shortUrl(url) {
@@ -621,7 +733,9 @@ function renderHome() {
 
 /* ---------- Vue : veille ---------- */
 
-function watchRow(i) {
+const PIN_ICON = '<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--surface)"/></svg>';
+
+function watchRow(i, hasStores) {
   const tags = [];
   if (i.isNew) tags.push('<span class="tag new">Nouveau</span>');
   if (i.delta) tags.push(`<span class="tag ${i.delta < 0 ? 'down' : 'up'}">${fmtSigned(i.delta, 'EUR')}</span>`);
@@ -631,7 +745,9 @@ function watchRow(i) {
   return `<li><a class="watch-item" href="${safeUrl(i.url)}" target="_blank" rel="noopener">
     <span class="wi-name">${esc(i.name)}</span>
     <span class="wi-price">${fmtMoney(i.price, 'EUR')}</span>
-    <span class="wi-meta">${tags.join('')}<span>${esc(meta.join(' ; '))}</span></span>
+    <span class="wi-meta">${tags.join('')}${i.location
+      ? `<span class="loc">${PIN_ICON}${esc(i.location)}</span>`
+      : hasStores ? '<span class="loc unknown">Lieu inconnu</span>' : ''}<span>${esc(meta.join(' ; '))}</span></span>
   </a></li>`;
 }
 
@@ -653,10 +769,16 @@ function linksPanelHTML() {
   const cfg = links.config;
   return `<section class="panel">${head(cfg.searches.length, true)}
     ${links.error ? `<p class="warn-line">${esc(links.error)}</p>` : ''}
-    <ul class="link-list">${cfg.searches.map(s => `<li><button class="link-item" data-link="${esc(s.url)}">
-      <span class="li-name">${esc(s.name || shortUrl(s.url))}</span><span class="li-url">${esc(shortUrl(s.url))}</span>
-      ${filtersSummary(s) ? `<span class="li-filters">Mots ${esc(filtersSummary(s))}</span>` : '<span class="li-filters none">Aucun filtre sur le titre</span>'}
-    </button></li>`).join('')}</ul>
+    <ul class="link-list">${cfg.searches.map(s => `<li class="link-row">
+      <button class="link-item" data-link="${esc(s.url)}">
+        <span class="li-name">${esc(s.name || shortUrl(s.url))}</span><span class="li-url">${esc(shortUrl(s.url))}</span>
+        ${filtersSummary(s) ? `<span class="li-filters">${esc(filtersSummary(s))}</span>` : '<span class="li-filters none">Aucun filtre</span>'}
+      </button>
+      <span class="link-side">
+        ${statusBadgeHTML(s.url)}
+        <button class="icon-btn refresh-btn" data-refresh-link="${esc(s.url)}" aria-label="Vérifier ce lien maintenant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      </span>
+    </li>`).join('')}</ul>
     <label class="switch compact"><input type="checkbox" id="notify-removed" ${cfg.notify_removed ? 'checked' : ''}>
       <span class="track"></span><span>Prévenir quand une annonce disparaît</span></label>
   </section>`;
@@ -676,7 +798,8 @@ function renderWatch() {
   if (watchLoading) status = 'Chargement…';
   else if (watchState) {
     status = `Chargé ${relTime(watchState.fetchedAt)}`;
-    if (watchState.lastChange) status += `. Dernier changement détecté le ${fmtDateTime(watchState.lastChange)}`;
+    if (watchState.status && watchState.status.updated_at) status += `. Dernier passage du script : ${shortWhen(watchState.status.updated_at)}`;
+    else if (watchState.lastChange) status += `. Dernier changement détecté le ${fmtDateTime(watchState.lastChange)}`;
   }
   const parts = [`<div class="watch-bar"><p>${esc(status)}</p>
     <span class="watch-actions">
@@ -690,11 +813,12 @@ function renderWatch() {
     if (!searches.length) parts.push('<p class="empty-line">Aucune recherche dans state.json pour l’instant.</p>');
     searches.forEach(s => {
       parts.push(`<section class="panel">
-        <div class="panel-head"><h2>${esc(s.name)}</h2>
-          <a class="link" href="${safeUrl(s.url)}" target="_blank" rel="noopener">Ouvrir le site</a></div>
+        <div class="panel-head search-head"><h2 class="search-title">${esc(s.name)}</h2>
+          <span class="search-actions">${statusBadgeHTML(s.url)}
+            <a class="link" href="${safeUrl(s.url)}" target="_blank" rel="noopener">Ouvrir le site</a></span></div>
         ${s.failing ? '<p class="warn-line">Le site n’a pas pu être lu lors des derniers passages du script.</p>' : ''}
         ${s.items.length
-          ? `<ul class="watch-list">${s.items.map(watchRow).join('')}</ul>`
+          ? `<ul class="watch-list">${s.items.map(i => watchRow(i, s.hasStores)).join('')}</ul>`
           : '<p class="empty-line">Aucune annonce dans cette recherche pour le moment.</p>'}
       </section>`);
     });
@@ -719,6 +843,7 @@ function openLink(url) {
   linkForm.elements.name.value = existing ? existing.name || '' : '';
   linkForm.elements.include.value = existing ? termsToText(existing.include) : '';
   linkForm.elements.exclude.value = existing ? termsToText(existing.exclude) : '';
+  linkForm.elements.stores.value = existing ? termsToText(existing.stores) : '';
   linkNameAuto = !existing;
   $('#link-title').textContent = existing ? 'Modifier le lien' : 'Ajouter un lien';
   $('#link-submit').textContent = existing ? 'Enregistrer' : 'Ajouter';
@@ -746,6 +871,7 @@ async function submitLink(e) {
   const name = f.name.value.trim() || suggestName(url) || parsed.hostname;
   const include = textToTerms(f.include.value);
   const exclude = textToTerms(f.exclude.value);
+  const stores = textToStores(f.stores.value);
   const conflict = include.find(t => exclude.includes(t));
   if (conflict) {
     setFormError(linkForm, `« ${conflict} » ne peut pas être à la fois obligatoire et exclu.`);
@@ -753,7 +879,8 @@ async function submitLink(e) {
   }
   const original = editingLink;
   const before = original ? links.config.searches.find(s => s.url === original) : null;
-  const filtersChanged = !before || !sameTerms(before.include, include) || !sameTerms(before.exclude, exclude);
+  const filtersChanged = !before || !sameTerms(before.include, include) || !sameTerms(before.exclude, exclude)
+    || !sameTerms(before.stores, stores);
   setFormError(linkForm, '');
   setLinkBusy(true);
   try {
@@ -766,8 +893,9 @@ async function submitLink(e) {
         item.name = name;
         item.include = include;
         item.exclude = exclude;
+        item.stores = stores;
       } else {
-        cfg.searches.push({ name, url, include, exclude });
+        cfg.searches.push({ name, url, include, exclude, stores });
       }
     }, original ? `Modifie le lien « ${name} »` : `Ajoute le lien « ${name} »`);
     linkDialog.close();
@@ -820,6 +948,72 @@ async function setNotifyRemoved(checked) {
   refreshWatchViews();
 }
 
+async function refreshLink(url) {
+  if (!getToken()) {
+    toast('Connecte GitHub dans les réglages pour lancer une vérification depuis l’app.');
+    return;
+  }
+  const search = links.config && links.config.searches.find(x => x.url === url);
+  const label = (search && search.name) || 'ce lien';
+  $$(`[data-refresh-link]`).forEach(b => { if (b.dataset.refreshLink === url) b.disabled = true; });
+  const check = await triggerCheck(url);
+  if (check.ok) {
+    toast(`Vérification de « ${label} » lancée. Résultat dans une à deux minutes.`);
+    setTimeout(() => { loadWatch(); }, 100000);
+  } else if (check.error && check.error.status === 422) {
+    toast('Ton fichier monitor.yml n’est pas à jour : remplace-le pour pouvoir vérifier un seul lien.');
+  } else if (check.error && check.error.status === 403) {
+    toast('Le token n’a pas la permission « Actions » en lecture et écriture.');
+  } else {
+    toast((check.error && check.error.message) || 'Impossible de lancer la vérification.');
+  }
+  setTimeout(() => {
+    $$(`[data-refresh-link]`).forEach(b => { if (b.dataset.refreshLink === url) b.disabled = false; });
+  }, 3000);
+}
+
+const historyDialog = $('#history-dialog');
+const TRIGGER_LABEL = { auto: 'Automatique', manuel: 'Manuel', 'lien seul': 'Ce lien seul', local: 'Test local' };
+
+function historyRow(r) {
+  let detail;
+  if (!r.ok) {
+    detail = `<span class="neg">${esc(r.error || 'Échec de la vérification')}</span>`;
+  } else {
+    const parts = [`${plural(r.kept || 0, 'annonce gardée', 'annonces gardées')} sur ${plural(r.read || 0, 'lue', 'lues')}`];
+    if (r.event === 'démarrage') parts.push('démarrage de la surveillance');
+    else if (r.event === 'filtres') parts.push('filtres mis à jour');
+    else {
+      const changes = [];
+      if (r.new) changes.push(plural(r.new, 'nouvelle annonce', 'nouvelles annonces'));
+      if (r.price) changes.push(plural(r.price, 'prix modifié', 'prix modifiés'));
+      if (r.removed) changes.push(plural(r.removed, 'annonce retirée', 'annonces retirées'));
+      parts.push(changes.length ? changes.join(', ') : 'aucun changement');
+    }
+    detail = esc(parts.join(', '));
+  }
+  return `<li class="history-row"><span class="sdot s-${r.ok ? 'green' : 'red'}"></span>
+    <span class="hr-main"><span class="hr-head"><strong>${esc(fmtDateTime(r.at))}</strong>
+      <span class="hr-trig">${esc(TRIGGER_LABEL[r.trigger] || r.trigger || '')}</span></span>
+      <span class="hr-detail">${detail}</span></span></li>`;
+}
+
+function openHistory(url) {
+  const doc = watchState && watchState.status;
+  const entry = doc && doc.searches && doc.searches[url];
+  const search = links.config && links.config.searches.find(x => x.url === url);
+  const runs = (entry && entry.runs) || [];
+  const st = linkStatus(runs, doc && doc.quiet_hours);
+  $('#history-title').textContent = (entry && entry.name) || (search && search.name) || 'Historique';
+  $('#history-summary').innerHTML = `<span class="status-badge static s-${st.color}"><span class="sdot"></span>${esc(st.title)}</span>`;
+  $('#history-list').innerHTML = runs.length
+    ? runs.slice().reverse().map(historyRow).join('')
+    : '<li class="empty-line">Aucun passage enregistré pour l’instant.</li>';
+  $('#history-refresh').dataset.refreshLink = url;
+  $('#history-refresh').hidden = !getToken();
+  historyDialog.showModal();
+}
+
 async function checkNow() {
   const btn = $('#btn-check-now');
   if (btn) btn.disabled = true;
@@ -862,6 +1056,9 @@ function productCard(p) {
     </span>
     ${serial}
     <span class="label-flags">
+      ${p.storage ? `<span class="flag ok">${esc(p.storage)} Go</span>` : ''}
+      ${p.battery != null ? `<span class="flag ${p.battery < 80 ? 'warn' : 'ok'}">Batterie ${esc(p.battery)} %</span>` : ''}
+      <span class="flag ${p.cracked ? 'warn' : 'ok'}">${p.cracked ? 'Fissuré' : 'Non fissuré'}</span>
       <span class="flag ${p.snapLocked ? 'warn' : 'ok'}">${p.snapLocked ? 'Bloqué snap' : 'Non bloqué snap'}</span>
       <span class="flag ${p.box ? 'ok' : ''}">${p.box ? 'Avec boîte' : 'Sans boîte'}</span>
     </span>
@@ -894,7 +1091,7 @@ function renderStockList() {
   const q = stockQuery.trim().toLowerCase();
   const list = data.products
     .filter(p => stockFilter === 'all' || p.status === stockFilter)
-    .filter(p => !q || [p.name, p.serial, p.notes].some(v => String(v || '').toLowerCase().includes(q)))
+    .filter(p => !q || [p.name, p.serial, p.notes, p.storage ? `${p.storage} go` : ''].some(v => String(v || '').toLowerCase().includes(q)))
     .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
 
   if (!list.length) {
@@ -937,6 +1134,9 @@ function openProduct(id) {
   f.serial.value = p ? p.serial || '' : '';
   f.snapLocked.checked = Boolean(p && p.snapLocked);
   f.box.checked = Boolean(p && p.box);
+  f.cracked.checked = Boolean(p && p.cracked);
+  f.storage.value = p && p.storage ? String(p.storage) : '';
+  f.battery.value = p && p.battery != null ? String(p.battery) : '';
   f.status.value = p ? p.status : (STATUS_LABEL[stockFilter] ? stockFilter : 'stock');
   f.buyPrice.value = numToInput(p && p.buyPrice);
   f.sellPrice.value = numToInput(p && p.sellPrice);
@@ -987,6 +1187,13 @@ function submitProduct(e) {
     }
     amounts[key] = v;
   }
+  const batteryText = f.battery.value.trim().replace(/\s*%$/, '');
+  const battery = batteryText === '' ? null : Number(batteryText);
+  if (batteryText !== '' && (!/^\d{1,3}$/.test(batteryText) || battery > 100)) {
+    setFormError(productForm, 'La batterie doit être un nombre entre 0 et 100.');
+    f.battery.focus();
+    return;
+  }
   const serial = f.serial.value.trim().toUpperCase();
   const duplicate = serial && data.products.some(x => x.serial === serial && x.id !== editingId);
   if (duplicate && !confirm('Ce numéro de série existe déjà dans ton stock. Enregistrer quand même ?')) return;
@@ -998,6 +1205,9 @@ function submitProduct(e) {
     serial,
     snapLocked: f.snapLocked.checked,
     box: f.box.checked,
+    cracked: f.cracked.checked,
+    storage: f.storage.value || null,
+    battery,
     status,
     ...amounts,
     buyDate: f.buyDate.value || null,
@@ -1296,6 +1506,14 @@ function bindEvents() {
       data.settings.currency = currency.dataset.currency;
       save();
       render();
+      return;
+    }
+    const history = t.closest('[data-history]');
+    if (history) { openHistory(history.dataset.history); return; }
+    const refresh = t.closest('[data-refresh-link]');
+    if (refresh) {
+      if (refresh.closest('dialog')) refresh.closest('dialog').close();
+      refreshLink(refresh.dataset.refreshLink);
       return;
     }
     const linkItem = t.closest('[data-link]');
