@@ -375,6 +375,7 @@ async function loadWatch() {
       lastChange: lastChange || (watchState && watchState.lastChange) || null,
     };
     try { localStorage.setItem(WATCH_CACHE_KEY, JSON.stringify(watchState)); } catch (e) { /* cache facultatif */ }
+    ensureSeenReady();
   } catch (e) {
     watchError = e instanceof SyntaxError
       ? 'Le fichier lu n’est pas un state.json valide. Vérifie l’adresse dans les réglages.'
@@ -690,6 +691,52 @@ function shortUrl(url) {
   }
 }
 
+/* ---------- Annonces déjà vues (mémorisées sur ce téléphone) ---------- */
+
+const SEEN_KEY = 'stock-veille:vues';
+const itemKey = (url, id) => `${url}::${id}`;
+
+function loadSeen() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null');
+    return parsed && Array.isArray(parsed.ids) ? new Set(parsed.ids) : null;
+  } catch (e) {
+    return null;
+  }
+}
+let seenKeys = loadSeen();          // null : jamais initialisé sur ce téléphone
+let greenThisVisit = new Set();     // annonces affichées en vert pendant la visite de l’onglet Veille
+
+function allWatchKeys() {
+  if (!watchState) return [];
+  return watchSearches(watchState.state).flatMap(s => s.items.map(i => itemKey(s.url, i.id)));
+}
+
+function saveSeen(keys) {
+  const current = new Set(allWatchKeys());
+  const ids = [...keys].filter(k => current.has(k)); // on oublie les annonces disparues
+  seenKeys = new Set(ids);
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify({ ids })); } catch (e) { /* rien */ }
+}
+
+/** Au tout premier chargement, les annonces existantes sont considérées comme déjà vues. */
+function ensureSeenReady() {
+  if (!seenKeys && watchState) saveSeen(allWatchKeys());
+}
+
+function unseenKeys() {
+  if (!watchState || !seenKeys) return [];
+  return allWatchKeys().filter(k => !seenKeys.has(k));
+}
+
+function updateWatchBadge() {
+  const badge = $('#watch-badge');
+  if (!badge) return;
+  const count = currentView === 'watch' ? 0 : unseenKeys().length;
+  badge.hidden = !count;
+  badge.textContent = count > 99 ? '99+' : String(count);
+}
+
 /* ---------- Navigation ---------- */
 
 let currentView = 'home';
@@ -697,6 +744,7 @@ let stockFilter = 'all';
 let stockQuery = '';
 
 function show(view) {
+  if (currentView === 'watch' && view !== 'watch') greenThisVisit = new Set(); // vues pour de bon en quittant l’onglet
   currentView = TITLES[view] ? view : 'home';
   $$('.view').forEach(v => { v.hidden = v.id !== `view-${currentView}`; });
   $$('.tabbar [data-view]').forEach(b => {
@@ -717,6 +765,7 @@ function show(view) {
 function render() {
   const views = { home: renderHome, watch: renderWatch, stock: renderStock, pending: renderPending, settings: renderSettings };
   views[currentView]();
+  updateWatchBadge();
 }
 
 /* ---------- Vue : tableau de bord ---------- */
@@ -752,7 +801,7 @@ function barChart(months, cur) {
 function eventRow(ev) {
   const i = ev.item;
   const tag = ev.kind === 'new'
-    ? '<span class="tag new">Nouveau</span>'
+    ? `<span class="tag ${ev.unseen ? 'fresh' : 'new'}">Nouveau</span>`
     : `<span class="tag ${ev.kind}">${fmtSigned(i.delta, 'EUR')}</span>`;
   return `<li><a href="${safeUrl(i.url)}" target="_blank" rel="noopener">`
     + `<span class="ev-name">${esc(i.name)}</span><span class="ev-price">${fmtMoney(i.price, 'EUR')}</span>${tag}</a></li>`;
@@ -769,11 +818,13 @@ function homeWatchHTML() {
   }
   const searches = watchSearches(watchState.state);
   const all = searches.flatMap(s => s.items);
+  const unseen = new Set(unseenKeys());
+  searches.forEach(s => s.items.forEach(i => { i.unseen = unseen.has(itemKey(s.url, i.id)); }));
   const priced = all.filter(i => i.price != null);
   const cheapest = priced.length ? Math.min(...priced.map(i => i.price)) : null;
   const events = [];
   all.forEach(i => {
-    if (i.isNew) events.push({ date: i.firstSeen, kind: 'new', item: i });
+    if (i.isNew || i.unseen) events.push({ date: i.firstSeen, kind: 'new', item: i, unseen: i.unseen });
     if (i.delta && daysSince(i.lastChange) <= RECENT_CHANGE_DAYS) {
       events.push({ date: i.lastChange, kind: i.delta < 0 ? 'down' : 'up', item: i });
     }
@@ -782,6 +833,7 @@ function homeWatchHTML() {
   const s = all.length > 1 ? 's' : '';
   return `${head}
     <p class="watch-summary">${all.length} annonce${s} suivie${s}${cheapest != null ? `, la moins chère à <strong>${fmtMoney(cheapest, 'EUR')}</strong>` : ''}.</p>
+    ${unseen.size ? `<button class="fresh-line" data-go="watch">${plural(unseen.size, 'nouvelle annonce', 'nouvelles annonces')} pas encore ${unseen.size > 1 ? 'vues' : 'vue'}</button>` : ''}
     ${searches.some(x => x.failing) ? '<p class="warn-line">Le site n’a pas pu être lu lors des derniers passages du script.</p>' : ''}
     ${events.length
       ? `<ul class="events">${events.slice(0, 4).map(eventRow).join('')}</ul>`
@@ -840,19 +892,24 @@ function renderHome() {
 
 const PIN_ICON = '<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--surface)"/></svg>';
 
-function watchRow(i, hasStores) {
+function watchRow(i, hasStores, unseen) {
   const tags = [];
-  if (i.isNew) tags.push('<span class="tag new">Nouveau</span>');
+  if (unseen) tags.push('<span class="tag fresh">Nouveau</span>');
   if (i.delta) tags.push(`<span class="tag ${i.delta < 0 ? 'down' : 'up'}">${fmtSigned(i.delta, 'EUR')}</span>`);
   const meta = [];
   if (i.prev != null) meta.push(`avant ${fmtMoney(i.prev, 'EUR')}, changé le ${fmtDate(i.lastChange)}`);
   if (i.firstSeen) meta.push(`en ligne depuis le ${fmtDate(i.firstSeen)}`);
-  return `<li><a class="watch-item" href="${safeUrl(i.url)}" target="_blank" rel="noopener">
+  return `<li class="${unseen ? 'unseen' : ''}"><a class="watch-item" href="${safeUrl(i.url)}" target="_blank" rel="noopener">
     <span class="wi-name">${esc(i.name)}</span>
     <span class="wi-price">${fmtMoney(i.price, 'EUR')}</span>
     <span class="wi-meta">${tags.join('')}${i.location
       ? `<span class="loc">${PIN_ICON}${esc(i.location)}</span>` : ''}<span>${esc(meta.join(' ; '))}</span></span>
   </a></li>`;
+}
+
+function resultCount(url) {
+  const entry = watchState && watchState.state && watchState.state.searches && watchState.state.searches[url];
+  return entry && entry.products ? Object.keys(entry.products).length : null;
 }
 
 function linksPanelHTML() {
@@ -875,7 +932,7 @@ function linksPanelHTML() {
     ${links.error ? `<p class="warn-line">${esc(links.error)}</p>` : ''}
     <ul class="link-list">${cfg.searches.map(s => `<li class="link-row">
       <button class="link-item" data-link="${esc(s.url)}">
-        <span class="li-name">${esc(s.name || shortUrl(s.url))}</span><span class="li-url">${esc(shortUrl(s.url))}</span>
+        <span class="li-name">${esc(s.name || shortUrl(s.url))}${resultCount(s.url) != null ? ` <span class="count">(${resultCount(s.url)})</span>` : ''}</span><span class="li-url">${esc(shortUrl(s.url))}</span>
         ${filtersSummary(s) ? `<span class="li-filters">${esc(filtersSummary(s))}</span>` : '<span class="li-filters none">Aucun filtre</span>'}
       </button>
       <span class="link-side">
@@ -913,16 +970,23 @@ function renderWatch() {
   if (watchError) parts.push(`<p class="warn-line">${esc(watchError)}</p>`);
   parts.push(linksPanelHTML());
   if (watchState) {
+    // Les annonces jamais vues s’affichent en vert pendant cette visite, puis sont mémorisées comme vues.
+    ensureSeenReady();
+    const fresh = unseenKeys();
+    fresh.forEach(k => greenThisVisit.add(k));
+    if (fresh.length) saveSeen(new Set([...seenKeys, ...fresh]));
     const searches = watchSearches(watchState.state);
     if (!searches.length) parts.push('<p class="empty-line">Aucune recherche dans state.json pour l’instant.</p>');
     searches.forEach(s => {
+      const newCount = s.items.filter(i => greenThisVisit.has(itemKey(s.url, i.id))).length;
       parts.push(`<section class="panel">
-        <div class="panel-head search-head"><h2 class="search-title">${esc(s.name)}</h2>
+        <div class="panel-head search-head"><h2 class="search-title">${esc(s.name)} <span class="count">(${s.items.length})</span></h2>
+          ${newCount ? `<span class="fresh-pill">${plural(newCount, 'nouvelle', 'nouvelles')}</span>` : ''}
           <span class="search-actions">${statusBadgeHTML(s.url)}
             <a class="link" href="${safeUrl(s.url)}" target="_blank" rel="noopener">Ouvrir le site</a></span></div>
         ${s.failing ? '<p class="warn-line">Le site n’a pas pu être lu lors des derniers passages du script.</p>' : ''}
         ${s.items.length
-          ? `<ul class="watch-list">${s.items.map(i => watchRow(i, s.hasStores)).join('')}</ul>`
+          ? `<ul class="watch-list">${s.items.map(i => watchRow(i, s.hasStores, greenThisVisit.has(itemKey(s.url, i.id)))).join('')}</ul>`
           : '<p class="empty-line">Aucune annonce dans cette recherche pour le moment.</p>'}
       </section>`);
     });
@@ -1098,6 +1162,7 @@ function historyRow(r) {
   }
   return `<li class="history-row"><span class="sdot s-${r.ok ? 'green' : 'red'}"></span>
     <span class="hr-main"><span class="hr-head"><strong>${esc(fmtDateTime(r.at))}</strong>
+      <span class="hr-count">${r.ok ? `(${r.kept || 0})` : '(—)'}</span>
       <span class="hr-trig">${esc(TRIGGER_LABEL[r.trigger] || r.trigger || '')}</span></span>
       <span class="hr-detail">${detail}</span></span></li>`;
 }
@@ -1108,7 +1173,8 @@ function openHistory(url) {
   const search = links.config && links.config.searches.find(x => x.url === url);
   const runs = (entry && entry.runs) || [];
   const st = linkStatus(runs, doc && doc.quiet_hours, doc && doc.interval_minutes);
-  $('#history-title').textContent = (entry && entry.name) || (search && search.name) || 'Historique';
+  const count = resultCount(url);
+  $('#history-title').textContent = `${(entry && entry.name) || (search && search.name) || 'Historique'}${count != null ? ` (${count})` : ''}`;
   $('#history-summary').innerHTML = `<span class="status-badge static s-${st.color}"><span class="sdot"></span>${esc(st.title)}</span>`;
   $('#history-list').innerHTML = runs.length
     ? runs.slice().reverse().map(historyRow).join('')

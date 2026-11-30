@@ -908,3 +908,54 @@ dialog.viewer::backdrop { background: #000000; }
   font-size: 0.9rem;
   text-align: center;
 }
+
+/* ---------- Compteurs et annonces non vues ---------- */
+
+.count { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tag.fresh { background: color-mix(in srgb, var(--st-green) 18%, transparent); color: var(--st-green); }
+.watch-list li.unseen .watch-item {
+  margin: 0 -10px;
+  padding: 12px 10px;
+  border-bottom-color: transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--st-green) 11%, transparent);
+  box-shadow: inset 3px 0 0 var(--st-green);
+}
+.watch-list li.unseen + li .watch-item { border-top: 0; }
+.fresh-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--st-green);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fresh-line {
+  display: block;
+  width: 100%;
+  margin: 8px 0 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--st-green) 14%, transparent);
+  color: var(--st-green);
+  font-weight: 700;
+  text-align: left;
+}
+.hr-count { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tab-badge {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 6px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--st-green);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}

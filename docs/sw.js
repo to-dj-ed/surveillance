@@ -1,6 +1,6 @@
 // Service worker : l'application s'ouvre même sans connexion.
 // Réseau d'abord (toujours la dernière version), cache en secours.
-const CACHE = 'stock-veille-v3';
+const CACHE = 'stock-veille-v4';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
