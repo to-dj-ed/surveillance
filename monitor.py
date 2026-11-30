@@ -54,7 +54,7 @@ MAX_MESSAGES_PER_RUN = 10   # au-delà, les changements restants sont résumés
 PRICE_HISTORY_LEN = 20      # nombre de prix gardés par produit
 STATUS_RUNS_PER_SEARCH = 30 # passages gardés dans l'historique de chaque lien
 STATUS_GLOBAL_RUNS = 50     # passages gardés dans l'historique général
-INTERVAL_MINUTES = 5        # fréquence des passages automatiques (réveil cron-job.org), pour l'app
+INTERVAL_MINUTES = 15       # fréquence du réveil cron-job.org (modifiable : "interval_minutes" dans watches.json)
 AJAX_FLAGS = ("from-xhr", "ajax")
 HTML_HEADERS = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 JSON_HEADERS = {"Accept": "application/json, text/javascript, */*; q=0.01", "X-Requested-With": "XMLHttpRequest"}
@@ -724,7 +724,7 @@ def run(config: dict, test_mode: bool, only: str | None = None) -> None:
         write_json(STATE_FILE, state)
 
     status["updated_at"] = now_iso()
-    status["interval_minutes"] = INTERVAL_MINUTES
+    status["interval_minutes"] = int(config.get("interval_minutes") or INTERVAL_MINUTES)
     status["quiet_hours"] = config.get("quiet_hours", DEFAULT_QUIET_HOURS)
     only_name = next((s["name"] for s in selected), only) if only else None
     status["runs"] = (status.get("runs", []) + [{
