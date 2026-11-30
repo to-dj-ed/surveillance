@@ -54,7 +54,7 @@ MAX_MESSAGES_PER_RUN = 10   # au-delà, les changements restants sont résumés
 PRICE_HISTORY_LEN = 20      # nombre de prix gardés par produit
 STATUS_RUNS_PER_SEARCH = 30 # passages gardés dans l'historique de chaque lien
 STATUS_GLOBAL_RUNS = 50     # passages gardés dans l'historique général
-INTERVAL_MINUTES = 15       # fréquence des passages automatiques (pour l'app)
+INTERVAL_MINUTES = 5        # fréquence des passages automatiques (réveil cron-job.org), pour l'app
 AJAX_FLAGS = ("from-xhr", "ajax")
 HTML_HEADERS = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 JSON_HEADERS = {"Accept": "application/json, text/javascript, */*; q=0.01", "X-Requested-With": "XMLHttpRequest"}
@@ -518,11 +518,18 @@ def update_location(entry: dict, item: dict) -> None:
         entry["location"] = item["location"]
 
 
+def is_automatic() -> bool:
+    """Lancement automatique : planificateur GitHub, ou réveil cron-job.org (input « auto »)."""
+    return (os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+            or (os.environ.get("AUTO_TRIGGER") or "").strip().lower() == "true")
+
+
 def trigger_label(only: str | None) -> str:
     if only:
         return "lien seul"
-    event = os.environ.get("GITHUB_EVENT_NAME")
-    return {"schedule": "auto", "workflow_dispatch": "manuel"}.get(event, "local")
+    if is_automatic():
+        return "auto"
+    return "manuel" if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" else "local"
 
 
 def print_test(name: str, items: list[dict], method: str | None, error: str | None, filters: dict) -> None:
@@ -868,7 +875,7 @@ def main() -> None:
         inspect(config, only)
     else:
         # Seuls les lancements automatiques sont mis en pause la nuit.
-        if not args.test and os.environ.get("GITHUB_EVENT_NAME") == "schedule" and in_quiet_hours(config):
+        if not args.test and is_automatic() and in_quiet_hours(config):
             print("Pause nocturne : aucune vérification sur ce créneau.")
             return
         run(config, test_mode=args.test, only=only)
