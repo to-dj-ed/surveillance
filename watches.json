@@ -57,6 +57,7 @@
       "include": [],
       "exclude": [
         "xiaomi",
+        "s24",
         "a55",
         "a56",
         "air",
