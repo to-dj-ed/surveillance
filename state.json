@@ -20,7 +20,11 @@
       "fail_alerted": false,
       "failures": 0,
       "filters": {
-        "exclude": [],
+        "exclude": [
+          "16 e",
+          "17 e",
+          "air"
+        ],
         "include": [
           "iphone"
         ],
@@ -29,19 +33,6 @@
       "initialized": true,
       "name": "Bloqué",
       "products": {
-        "1062155": {
-          "first_seen": "2026-11-30",
-          "history": [
-            [
-              "2026-11-30",
-              349.99
-            ]
-          ],
-          "location": "Fleron",
-          "name": "Smartphone Apple(Bloqué Orange) Iphone 16E Blanc 128 Batteri",
-          "price": 349.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1062155-smartphone-apple-iphone-16e-blanc-128-batterie-100-.html"
-        },
         "1185193": {
           "first_seen": "2026-11-30",
           "history": [
@@ -93,19 +84,6 @@
           "name": "GSM (bloqué snap) iphone 17 256Gb 95",
           "price": 600.0,
           "url": "https://www.cashconverters.be/fr/gsm/1298380-gsm-iphone-17-256gb-batterie-95-.html"
-        },
-        "1311361": {
-          "first_seen": "2026-11-30",
-          "history": [
-            [
-              "2026-11-30",
-              250.0
-            ]
-          ],
-          "location": "Berchem Ste-Agathe",
-          "name": "GSM BLOQUER ORANGE APPLE IPHONE 16E WHITE Capacité 128GB",
-          "price": 250.0,
-          "url": "https://www.cashconverters.be/fr/gsm/1311361-gsm-bloquer-orange-apple-iphone-16e-white-capacite-128gb.html"
         }
       },
       "read_mode": "json:from-xhr"
