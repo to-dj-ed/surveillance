@@ -83,6 +83,15 @@
         "air"
       ],
       "stores": []
+    },
+    {
+      "name": "Galaxy watch 8 classic",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+8+classic",
+      "include": [
+        "classic"
+      ],
+      "exclude": [],
+      "stores": []
     }
   ],
   "notify_removed": true,
