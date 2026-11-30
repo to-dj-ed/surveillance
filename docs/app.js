@@ -746,8 +746,7 @@ function watchRow(i, hasStores) {
     <span class="wi-name">${esc(i.name)}</span>
     <span class="wi-price">${fmtMoney(i.price, 'EUR')}</span>
     <span class="wi-meta">${tags.join('')}${i.location
-      ? `<span class="loc">${PIN_ICON}${esc(i.location)}</span>`
-      : hasStores ? '<span class="loc unknown">Lieu inconnu</span>' : ''}<span>${esc(meta.join(' ; '))}</span></span>
+      ? `<span class="loc">${PIN_ICON}${esc(i.location)}</span>` : ''}<span>${esc(meta.join(' ; '))}</span></span>
   </a></li>`;
 }
 
