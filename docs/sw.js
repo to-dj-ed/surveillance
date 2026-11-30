@@ -1,6 +1,6 @@
 // Service worker : l'application s'ouvre même sans connexion.
 // Réseau d'abord (toujours la dernière version), cache en secours.
-const CACHE = 'stock-veille-v4';
+const CACHE = 'stock-veille-v5';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
@@ -21,8 +21,11 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        // On ne garde en mémoire que les réponses valides (jamais une page d'erreur 404).
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        }
         return response;
       })
       .catch(() => caches.match(event.request).then(hit => hit || caches.match('./index.html')))
