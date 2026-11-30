@@ -2,12 +2,22 @@ name: Surveillance prix
 
 on:
   schedule:
-    # Toutes les 15 minutes, décalé de l'heure pile (moins de retards chez GitHub)
+    # Toutes les 15 minutes, de 05:00 à 22:59 UTC. La nuit (00:00-07:00 heure de Bruxelles,
+    # été comme hiver) est gérée par monitor.py ; cette plage évite juste des lancements inutiles.
     - cron: "7,22,37,52 5-22 * * *"
-  workflow_dispatch: # bouton « Run workflow » pour lancer un check à la main
+  workflow_dispatch: # bouton « Run workflow », et boutons de l'app
+    inputs:
+      only:
+        description: "Lien à vérifier seul (laisser vide pour tous)"
+        required: false
+        default: ""
+      diagnostic:
+        description: "Mode diagnostic : affiche ce que le script lit, sans rien enregistrer"
+        type: boolean
+        default: false
 
 permissions:
-  contents: write # nécessaire pour enregistrer state.json dans le dépôt
+  contents: write # nécessaire pour enregistrer state.json et l'historique des passages
 
 concurrency:
   group: surveillance
@@ -16,7 +26,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
 
@@ -28,11 +38,25 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
+      - name: Récupérer l'historique des passages
+        run: |
+          if git fetch --quiet --depth=1 origin status 2>/dev/null; then
+            git show FETCH_HEAD:status.json > status.json || rm -f status.json
+          fi
+          cp status.json "$RUNNER_TEMP/status.avant.json" 2>/dev/null || true
+
       - name: Vérifier les recherches
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python monitor.py
+          ONLY_SEARCH: ${{ inputs.only }}
+          DIAGNOSTIC: ${{ inputs.diagnostic }}
+        run: |
+          if [ "$DIAGNOSTIC" = "true" ]; then
+            python monitor.py --inspect
+          else
+            python monitor.py
+          fi
 
       - name: Enregistrer l'état
         run: |
@@ -44,3 +68,22 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      # L'historique est publié seul sur la branche « status », remplacée à chaque passage :
+      # la branche principale n'est pas encombrée et l'app le lit à part.
+      - name: Publier l'historique des passages
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f status.json ] || exit 0
+          if cmp -s status.json "$RUNNER_TEMP/status.avant.json"; then exit 0; fi
+          dir="$RUNNER_TEMP/status-branch"
+          mkdir -p "$dir" && cp status.json "$dir/"
+          cd "$dir"
+          git init -q -b status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit -q -m "Historique des passages"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" status
