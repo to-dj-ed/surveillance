@@ -73,7 +73,11 @@
       "include": [
         "iphone"
       ],
-      "exclude": [],
+      "exclude": [
+        "16e",
+        "17e",
+        "air"
+      ],
       "stores": []
     }
   ],
