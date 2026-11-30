@@ -1,11 +1,9 @@
 name: Surveillance prix
 
+# Les vérifications automatiques sont lancées par le réveil cron-job.org (toutes les 5 minutes),
+# plus fiable et plus ponctuel que le planificateur de GitHub. Voir le README.
 on:
-  schedule:
-    # Toutes les 15 minutes, de 05:00 à 22:59 UTC. La nuit (00:00-07:00 heure de Bruxelles,
-    # été comme hiver) est gérée par monitor.py ; cette plage évite juste des lancements inutiles.
-    - cron: "7,22,37,52 5-22 * * *"
-  workflow_dispatch: # bouton « Run workflow », et boutons de l'app
+  workflow_dispatch: # réveil cron-job.org, bouton « Run workflow » et boutons de l'app
     inputs:
       only:
         description: "Lien à vérifier seul (laisser vide pour tous)"
@@ -15,6 +13,10 @@ on:
         description: "Mode diagnostic : affiche ce que le script lit, sans rien enregistrer"
         type: boolean
         default: false
+      auto:
+        description: "Réservé au réveil automatique (laisser vide)"
+        required: false
+        default: ""
 
 permissions:
   contents: write # nécessaire pour enregistrer state.json et l'historique des passages
@@ -51,6 +53,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ONLY_SEARCH: ${{ inputs.only }}
           DIAGNOSTIC: ${{ inputs.diagnostic }}
+          AUTO_TRIGGER: ${{ inputs.auto }}
         run: |
           if [ "$DIAGNOSTIC" = "true" ]; then
             python monitor.py --inspect
