@@ -12,9 +12,9 @@
         "stores": []
       },
       "initialized": true,
-      "locations": {},
       "name": "Blacklist",
-      "products": {}
+      "products": {},
+      "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
       "fail_alerted": false,
@@ -27,28 +27,6 @@
         "stores": []
       },
       "initialized": true,
-      "locations": {
-        "1278678": {
-          "checked": "2026-11-30",
-          "location": "COUILLET"
-        },
-        "1299574": {
-          "checked": "2026-11-30",
-          "location": "COUILLET"
-        },
-        "1305453": {
-          "checked": "2026-11-30",
-          "location": "BINCHE"
-        },
-        "1311414": {
-          "checked": "2026-11-30",
-          "location": "COUILLET"
-        },
-        "1311547": {
-          "checked": "2026-11-30",
-          "location": "COUILLET"
-        }
-      },
       "name": "Galaxy Watch 9",
       "products": {
         "1278678": {
@@ -59,9 +37,9 @@
               99.99
             ]
           ],
-          "location": "COUILLET",
+          "location": "Couillet",
           "location_checked": "2026-11-30",
-          "name": "Montre connectée Samsung Galaxy  Watch 9",
+          "name": "Montre connectée Samsung Galaxy Watch 9",
           "price": 99.99,
           "url": "https://www.cashconverters.be/fr/montre-connectee/1278678-montre-connectee-samsung-galaxy-watch-9.html"
         },
@@ -73,7 +51,7 @@
               99.99
             ]
           ],
-          "location": "COUILLET",
+          "location": "Couillet",
           "location_checked": "2026-11-30",
           "name": "Samsung Galaxy Watch 9 sans boite",
           "price": 99.99,
@@ -87,7 +65,7 @@
               89.99
             ]
           ],
-          "location": "BINCHE",
+          "location": "Binche",
           "location_checked": "2026-11-30",
           "name": "Montre connectée Samsung Galaxy Watch 9",
           "price": 89.99,
@@ -101,9 +79,9 @@
               99.99
             ]
           ],
-          "location": "COUILLET",
+          "location": "Couillet",
           "location_checked": "2026-11-30",
-          "name": "Montre connectée Samsung Galaxy  Watch 9",
+          "name": "Montre connectée Samsung Galaxy Watch 9",
           "price": 99.99,
           "url": "https://www.cashconverters.be/fr/montre-connectee/1311414-montre-connectee-samsung-galaxy-watch-9.html"
         },
@@ -115,13 +93,14 @@
               99.99
             ]
           ],
-          "location": "COUILLET",
+          "location": "Couillet",
           "location_checked": "2026-11-30",
-          "name": "Montre connectée Samsung Galaxy  Watch 9",
+          "name": "Montre connectée Samsung Galaxy Watch 9",
           "price": 99.99,
           "url": "https://www.cashconverters.be/fr/montre-connectee/1311547-montre-connectee-samsung-galaxy-watch-9.html"
         }
-      }
+      },
+      "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
       "fail_alerted": false,
@@ -134,28 +113,6 @@
         "stores": []
       },
       "initialized": true,
-      "locations": {
-        "1251738": {
-          "checked": "2026-11-30",
-          "location": "FROYENNES"
-        },
-        "1290287": {
-          "checked": "2026-11-30",
-          "location": "SERAING"
-        },
-        "1297108": {
-          "checked": "2026-11-30",
-          "location": "COUILLET"
-        },
-        "1301802": {
-          "checked": "2026-11-30",
-          "location": "LIEGE CENTRE"
-        },
-        "1312180": {
-          "checked": "2026-11-30",
-          "location": "COUILLET"
-        }
-      },
       "name": "iPhone 16",
       "products": {
         "1251738": {
@@ -166,7 +123,7 @@
               399.99
             ]
           ],
-          "location": "FROYENNES",
+          "location": "Froyennes",
           "location_checked": "2026-11-30",
           "name": "Smartphone (griffe) Iphone 16 Batterie 88 % 128 Vert",
           "price": 399.99,
@@ -180,6 +137,7 @@
               429.99
             ]
           ],
+          "location": "Couillet",
           "name": "iPhone 16 128Go sans boite 87% ETAT MOYEN",
           "price": 429.99,
           "url": "https://www.cashconverters.be/fr/gsm/1278993-iphone-16-128go-sans-boite-87-etat-moyen.html"
@@ -192,6 +150,7 @@
               429.99
             ]
           ],
+          "location": "La Louviere",
           "name": "smartphone (griffes) apple iphone 16 black 128gb",
           "price": 429.99,
           "url": "https://www.cashconverters.be/fr/gsm/1289307-smartphone-griffes-apple-iphone-16-black-128gb.html"
@@ -204,9 +163,9 @@
               399.99
             ]
           ],
-          "location": "SERAING",
+          "location": "Seraing",
           "location_checked": "2026-11-30",
-          "name": "SmartPhone  Ban snap Apple Iphone 16 Noir 128 92",
+          "name": "SmartPhone Ban snap Apple Iphone 16 Noir 128 92",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1290287-smartphone-ban-snap-apple-iphone-16-noir-128-92.html"
         },
@@ -218,7 +177,7 @@
               399.99
             ]
           ],
-          "location": "COUILLET",
+          "location": "Couillet",
           "location_checked": "2026-11-30",
           "name": "iPhone 16 128Gb Recharge sans fil Uniquement!!!!",
           "price": 399.99,
@@ -232,7 +191,7 @@
               399.99
             ]
           ],
-          "location": "LIEGE CENTRE",
+          "location": "Liege Centre",
           "location_checked": "2026-11-30",
           "name": "Smartphone Proximus uniquement Apple iphone 16 5g 128go",
           "price": 399.99,
@@ -246,13 +205,14 @@
               299.99
             ]
           ],
-          "location": "COUILLET",
+          "location": "Couillet",
           "location_checked": "2026-11-30",
           "name": "(Ecran defectueux) Apple iphone 16 128gb 88% avec boite",
           "price": 299.99,
           "url": "https://www.cashconverters.be/fr/gsm/1312180-gsm-apple-iphone-16-128gb-88-avec-boite.html"
         }
-      }
+      },
+      "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99": {
       "fail_alerted": false,
@@ -265,20 +225,6 @@
         "stores": []
       },
       "initialized": true,
-      "locations": {
-        "1243224": {
-          "checked": "2026-11-30",
-          "location": "QUAREGNON"
-        },
-        "1304730": {
-          "checked": "2026-11-30",
-          "location": "COUILLET"
-        },
-        "1311549": {
-          "checked": "2026-11-30",
-          "location": "COUILLET"
-        }
-      },
       "name": "iPhone 17",
       "products": {
         "1243224": {
@@ -289,7 +235,7 @@
               450.0
             ]
           ],
-          "location": "QUAREGNON",
+          "location": "Quaregnon",
           "location_checked": "2026-11-30",
           "name": "(Ss. Garantie, Banni Snap) Apple iPhone 17 (État Chassis) 10",
           "price": 450.0,
@@ -303,9 +249,9 @@
               499.99
             ]
           ],
-          "location": "COUILLET",
+          "location": "Couillet",
           "location_checked": "2026-11-30",
-          "name": "Apple  iPhone 17 Batterie  100  % 256gb  (écran Non Officiel",
+          "name": "Apple iPhone 17 Batterie 100 % 256gb (écran Non Officiel",
           "price": 499.99,
           "url": "https://www.cashconverters.be/fr/gsm/1304730-apple-iphone-17-batterie-100-256gb-ecran-non-officiel.html"
         },
@@ -317,13 +263,14 @@
               499.99
             ]
           ],
-          "location": "COUILLET",
+          "location": "Couillet",
           "location_checked": "2026-11-30",
-          "name": "iPhone 17  Batterie 100 % 128 Go sans boite (fissure arriere",
+          "name": "iPhone 17 Batterie 100 % 128 Go sans boite (fissure arriere",
           "price": 499.99,
           "url": "https://www.cashconverters.be/fr/gsm/1311549-iphone-17-batterie-100-128-go-sans-boite-fissure-arriere.html"
         }
-      }
+      },
+      "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
       "fail_alerted": false,
@@ -334,24 +281,6 @@
         "stores": []
       },
       "initialized": true,
-      "locations": {
-        "1244377": {
-          "checked": "2026-11-30",
-          "location": "MONS"
-        },
-        "1285874": {
-          "checked": "2026-11-30",
-          "location": "ANS-ROCOURT"
-        },
-        "1306087": {
-          "checked": "2026-11-30",
-          "location": "QUAREGNON"
-        },
-        "1312787": {
-          "checked": "2026-11-30",
-          "location": "QUAREGNON"
-        }
-      },
       "name": "iPhone 17 Pro Max (300–1000 €)",
       "products": {
         "1244377": {
@@ -362,9 +291,9 @@
               979.99
             ]
           ],
-          "location": "MONS",
+          "location": "Mons",
           "location_checked": "2026-11-30",
-          "name": "SMARTPHONE IPHONE (etat) 17 PRO MAX 99  % 256  GB",
+          "name": "SMARTPHONE IPHONE (etat) 17 PRO MAX 99 % 256 GB",
           "price": 979.99,
           "url": "https://www.cashconverters.be/fr/gsm/1244377-smartphone-iphone-17-pro-max-99-256-gb.html"
         },
@@ -376,7 +305,7 @@
               949.99
             ]
           ],
-          "location": "ANS-ROCOURT",
+          "location": "Ans-Rocourt",
           "location_checked": "2026-11-30",
           "name": "Smartphone (état + écran non id.) Apple Iphone 17 pro max or",
           "price": 949.99,
@@ -390,7 +319,7 @@
               999.99
             ]
           ],
-          "location": "QUAREGNON",
+          "location": "Quaregnon",
           "location_checked": "2026-11-30",
           "name": "Apple iPhone 17 Pro Max 95 % 256 Gb Blue",
           "price": 999.99,
@@ -404,13 +333,14 @@
               999.99
             ]
           ],
-          "location": "QUAREGNON",
+          "location": "Quaregnon",
           "location_checked": "2026-11-30",
           "name": "Apple iPhone 17 Pro Max 99 % 256 Gb Cosmic Orange",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1312787-apple-iphone-17-pro-max-99-256-gb-cosmic-orange.html"
         }
-      }
+      },
+      "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack": {
       "fail_alerted": false,
@@ -427,9 +357,9 @@
         "stores": []
       },
       "initialized": true,
-      "locations": {},
       "name": "Jetblack",
-      "products": {}
+      "products": {},
+      "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99": {
       "fail_alerted": false,
@@ -449,28 +379,6 @@
         "stores": []
       },
       "initialized": true,
-      "locations": {
-        "1179282": {
-          "checked": "2026-11-30",
-          "location": "HERSTAL"
-        },
-        "1271495": {
-          "checked": "2026-11-30",
-          "location": "HERSTAL"
-        },
-        "1271652": {
-          "checked": "2026-11-30",
-          "location": "LIEGE CENTRE"
-        },
-        "1274642": {
-          "checked": "2026-11-30",
-          "location": "BOUGE (NAMUR)"
-        },
-        "1294639": {
-          "checked": "2026-11-30",
-          "location": "GRIVEGNEE"
-        }
-      },
       "name": "Proxi",
       "products": {
         "1032406": {
@@ -481,6 +389,7 @@
               289.99
             ]
           ],
+          "location": "Bouge (Namur)",
           "name": "GSM only proximus Samsung S24 only proximus 128Gb",
           "price": 289.99,
           "url": "https://www.cashconverters.be/fr/gsm/1032406-gsm-samsung-s24-128gb.html"
@@ -493,6 +402,7 @@
               289.99
             ]
           ],
+          "location": "Bouge (Namur)",
           "name": "GSM Samsung Galaxy S24 (ONLY PROXIMUS) 128 Gb",
           "price": 289.99,
           "url": "https://www.cashconverters.be/fr/gsm/1123693-gsm-samsung-galaxy-s24-128-gb.html"
@@ -505,7 +415,7 @@
               299.99
             ]
           ],
-          "location": "HERSTAL",
+          "location": "Herstal",
           "location_checked": "2026-11-30",
           "name": "(Uniquement Proximus) Samsung S25 noir 128",
           "price": 299.99,
@@ -519,6 +429,7 @@
               319.99
             ]
           ],
+          "location": "Bouge (Namur)",
           "name": "GSM Samsung S25 FE only proximus 128gb",
           "price": 319.99,
           "url": "https://www.cashconverters.be/fr/gsm/1253784-gsm-samsung-s25-fe-128.html"
@@ -531,6 +442,7 @@
               229.99
             ]
           ],
+          "location": "La Louviere",
           "name": "smartphone (proximus uniquement) samsung s25 blueblack 12gb/",
           "price": 229.99,
           "url": "https://www.cashconverters.be/fr/gsm/1258041-smartphone-samsung-s25-blueblack-12gb-128gb.html"
@@ -543,7 +455,7 @@
               699.99
             ]
           ],
-          "location": "HERSTAL",
+          "location": "Herstal",
           "location_checked": "2026-11-30",
           "name": "Smartphone (uniquement proximus) Samsung S26 Ultra Bleu 256",
           "price": 699.99,
@@ -557,7 +469,7 @@
               349.99
             ]
           ],
-          "location": "LIEGE CENTRE",
+          "location": "Liege Centre",
           "location_checked": "2026-11-30",
           "name": "uniquement Proximus XCiaomi 15 noir 512go boite",
           "price": 349.99,
@@ -571,7 +483,7 @@
               649.99
             ]
           ],
-          "location": "BOUGE (NAMUR)",
+          "location": "Bouge (Namur)",
           "location_checked": "2026-11-30",
           "name": "GSM (only proximus) Samsung Galaxy S25 Ultra 256",
           "price": 649.99,
@@ -585,6 +497,7 @@
               449.0
             ]
           ],
+          "location": "Seraing",
           "name": "SmartPhone samsung Galaxy S26 Noir 512 Proxi only",
           "price": 449.0,
           "url": "https://www.cashconverters.be/fr/gsm/1279604-smartphone-samsung-galaxy-s26-noir-512-proxi-only.html"
@@ -597,6 +510,7 @@
               449.99
             ]
           ],
+          "location": "Saint-Josse",
           "name": "GSM Only Proximus Apple iPhone 16 Noir 128 GB 91",
           "price": 449.99,
           "url": "https://www.cashconverters.be/fr/gsm/1288340-gsm-only-proximus-apple-iphone-16-noir-128-gb-91.html"
@@ -609,6 +523,7 @@
               249.99
             ]
           ],
+          "location": "Jambes",
           "name": "!! Only Proxi !! Samsung s24 noir 128 gb",
           "price": 249.99,
           "url": "https://www.cashconverters.be/fr/gsm/1290436--only-proxi-samsung-s24-noir-128-gb.html"
@@ -621,7 +536,8 @@
               250.0
             ]
           ],
-          "name": "(Uniq. Proximus) Smartphone Samsung S25FE 100  % 128  Gb Bla",
+          "location": "Quaregnon",
+          "name": "(Uniq. Proximus) Smartphone Samsung S25FE 100 % 128 Gb Bla",
           "price": 250.0,
           "url": "https://www.cashconverters.be/fr/gsm/1291251-uniq-proximus-smartphone-samsung-s25fe-100-128-gb-bla.html"
         },
@@ -633,7 +549,7 @@
               179.99
             ]
           ],
-          "location": "GRIVEGNEE",
+          "location": "Grivegnee",
           "location_checked": "2026-11-30",
           "name": "Smartphones Samsung A55 5G PROXIMUS 128gb",
           "price": 179.99,
@@ -647,7 +563,8 @@
               459.99
             ]
           ],
-          "name": "GSM Samsung (only Proximus) Galaxy S26 noir  256 gb  Batteri",
+          "location": "Etterbeek",
+          "name": "GSM Samsung (only Proximus) Galaxy S26 noir 256 gb Batteri",
           "price": 459.99,
           "url": "https://www.cashconverters.be/fr/gsm/1297226-gsm-samsung-neuf-galaxy-s26-noir-256-gb-batterie-100-.html"
         },
@@ -659,6 +576,7 @@
               399.99
             ]
           ],
+          "location": "Liege Centre",
           "name": "Smartphone Proximus uniquement Apple iphone 16 5g 128go",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1301802-smartphone-proximus-uniquement-apple-iphone-16-5g-128go.html"
@@ -671,7 +589,8 @@
               399.99
             ]
           ],
-          "name": "!! Only Proxi !! Samsung Galaxy S26 256 Batterie  100  %",
+          "location": "Jambes",
+          "name": "!! Only Proxi !! Samsung Galaxy S26 256 Batterie 100 %",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1306233--only-proxi-samsung-galaxy-s26-256-batterie-100-.html"
         },
@@ -683,7 +602,8 @@
               249.99
             ]
           ],
-          "name": "(Uniquement Proximus) Samsung S25  Bleu 128gb",
+          "location": "Herstal",
+          "name": "(Uniquement Proximus) Samsung S25 Bleu 128gb",
           "price": 249.99,
           "url": "https://www.cashconverters.be/fr/gsm/1307110-uniquement-proximus-samsung-s25-bleu-128gb.html"
         },
@@ -695,6 +615,7 @@
               229.99
             ]
           ],
+          "location": "La Louviere",
           "name": "smartphone (proximus uniquement) samsung s25 black 12gb/128g",
           "price": 229.99,
           "url": "https://www.cashconverters.be/fr/gsm/1307760-smartphone-proximus-uniquement-samsung-s25-black-12gb-128g.html"
@@ -707,6 +628,7 @@
               119.99
             ]
           ],
+          "location": "La Louviere",
           "name": "Smartphone (proximus uniquement) samsung a55 black 6gb/128gb",
           "price": 119.99,
           "url": "https://www.cashconverters.be/fr/gsm/1308994-smartphone-proximus-uniquement-samsung-a55-black-6gb-128gb.html"
@@ -719,6 +641,7 @@
               150.0
             ]
           ],
+          "location": "Quaregnon",
           "name": "(Uniq. Proximus) Smartphone Samsung A56 95 % 128 Gb White",
           "price": 150.0,
           "url": "https://www.cashconverters.be/fr/gsm/1309702-uniq-proximus-smartphone-samsung-a56-95-128-gb-white.html"
@@ -731,11 +654,13 @@
               399.99
             ]
           ],
+          "location": "Herstal",
           "name": "Uniquement Proximus Samsung S26 Noir 256",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1311373-uniquement-proximus-samsung-s26-noir-256.html"
         }
-      }
+      },
+      "read_mode": "json:from-xhr"
     }
   }
 }
