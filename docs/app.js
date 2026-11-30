@@ -452,7 +452,7 @@ function shortWhen(iso) {
   return `${d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })} ${time}`;
 }
 
-function linkStatus(runs, quiet) {
+function linkStatus(runs, quiet, interval = 15) {
   if (!runs || !runs.length) return { color: 'grey', label: 'Jamais vérifié', title: 'Jamais vérifié' };
   const last = runs[runs.length - 1];
   const when = shortWhen(last.at);
@@ -464,8 +464,9 @@ function linkStatus(runs, quiet) {
       : { color: 'orange', label: `Échec, ${when}`, title: `Échec au dernier passage (${when}), le script réessaie` };
   }
   const late = activeMinutesSince(last.at, quiet);
-  if (late > 180) return { color: 'red', label: when, title: `Aucun passage depuis ${when} : le script semble arrêté` };
-  if (late > 45) return { color: 'orange', label: when, title: `Dernier passage ${when}, en retard` };
+  const every = Math.max(1, Number(interval) || 15);
+  if (late > Math.max(60, every * 12)) return { color: 'red', label: when, title: `Aucun passage depuis ${when} : le script semble arrêté` };
+  if (late > Math.max(15, every * 3)) return { color: 'orange', label: when, title: `Dernier passage ${when}, en retard` };
   return { color: 'green', label: when, title: `Tout va bien, dernier passage ${when}` };
 }
 
@@ -473,7 +474,7 @@ function statusBadgeHTML(url) {
   const doc = watchState && watchState.status;
   if (!doc) return '';
   const entry = doc.searches && doc.searches[url];
-  const st = linkStatus(entry && entry.runs, doc.quiet_hours);
+  const st = linkStatus(entry && entry.runs, doc.quiet_hours, doc.interval_minutes);
   return `<button class="status-badge s-${st.color}" data-history="${esc(url)}" title="${esc(st.title)}"
     aria-label="Historique des vérifications : ${esc(st.title)}"><span class="sdot"></span>${esc(st.label)}</button>`;
 }
@@ -1106,7 +1107,7 @@ function openHistory(url) {
   const entry = doc && doc.searches && doc.searches[url];
   const search = links.config && links.config.searches.find(x => x.url === url);
   const runs = (entry && entry.runs) || [];
-  const st = linkStatus(runs, doc && doc.quiet_hours);
+  const st = linkStatus(runs, doc && doc.quiet_hours, doc && doc.interval_minutes);
   $('#history-title').textContent = (entry && entry.name) || (search && search.name) || 'Historique';
   $('#history-summary').innerHTML = `<span class="status-badge static s-${st.color}"><span class="sdot"></span>${esc(st.title)}</span>`;
   $('#history-list').innerHTML = runs.length
