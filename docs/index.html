@@ -69,6 +69,16 @@
         <input name="serial" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false">
       </label>
 
+      <div class="field photos-field">
+        <span>Photos</span>
+        <div class="photo-strip" id="photo-strip"></div>
+        <label class="btn photo-add" id="photo-add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span id="photo-add-label">Ajouter une photo</span>
+          <input type="file" id="photo-input" accept="image/*" multiple hidden>
+        </label>
+      </div>
+
       <div class="grid-2">
         <label class="field"><span>Stockage</span>
           <select name="storage">
@@ -186,6 +196,14 @@
       <ul class="history-list" id="history-list"></ul>
       <button type="button" class="btn primary" id="history-refresh">Vérifier ce lien maintenant</button>
     </div>
+  </dialog>
+
+  <dialog id="photo-viewer" class="viewer" aria-label="Photos du produit">
+    <img id="viewer-img" alt="Photo du produit">
+    <button type="button" class="icon-btn viewer-close" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button type="button" class="viewer-nav prev" id="viewer-prev" aria-label="Photo précédente">‹</button>
+    <button type="button" class="viewer-nav next" id="viewer-next" aria-label="Photo suivante">›</button>
+    <p class="viewer-count" id="viewer-count"></p>
   </dialog>
 
   <div id="toast" role="status" aria-live="polite"></div>

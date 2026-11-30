@@ -805,3 +805,106 @@ dialog::backdrop { background: rgba(10, 12, 16, 0.5); }
   font-size: 16px;
 }
 .toggles { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+
+/* ---------- Photos ---------- */
+
+.photo-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-strip:empty { display: none; }
+.thumb-holder {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--field);
+}
+.thumb-holder img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(10, 12, 16, 0.65);
+  color: #FFFFFF;
+}
+.thumb-remove svg { width: 14px; height: 14px; }
+.photo-add { align-self: flex-start; color: var(--ink); }
+.photo-add svg { width: 20px; height: 20px; }
+.photo-add.busy { opacity: 0.6; pointer-events: none; }
+
+.label-thumb { width: 56px; height: 56px; border-radius: 6px; }
+.label-top .label-name { flex: 1; min-width: 0; }
+.thumb-count {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(10, 12, 16, 0.72);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+dialog.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000000;
+  color: #FFFFFF;
+}
+dialog.viewer::backdrop { background: #000000; }
+.viewer img {
+  position: absolute;
+  inset: 0;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  object-fit: contain;
+}
+.viewer-close {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: 10px;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.45);
+  color: #FFFFFF;
+}
+.viewer-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 48px;
+  height: 72px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.35);
+  color: #FFFFFF;
+  font-size: 2.2rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+.viewer-nav.prev { left: 0; border-radius: 0 12px 12px 0; }
+.viewer-nav.next { right: 0; border-radius: 12px 0 0 12px; }
+.viewer-count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  text-align: center;
+}

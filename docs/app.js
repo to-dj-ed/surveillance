@@ -114,7 +114,11 @@ function normalize(d) {
   pending.log = Array.isArray(pending.log) ? pending.log : [];
   const products = (Array.isArray(d.products) ? d.products : [])
     .filter(p => p && typeof p === 'object' && p.id)
-    .map(p => ({ ...p, status: STATUS_LABEL[p.status] ? p.status : 'stock' }));
+    .map(p => ({
+      ...p,
+      status: STATUS_LABEL[p.status] ? p.status : 'stock',
+      photos: Array.isArray(p.photos) ? p.photos.filter(id => typeof id === 'string') : [],
+    }));
   return {
     ...base,
     settings: { ...base.settings, ...(d.settings || {}) },
@@ -152,6 +156,106 @@ function save() {
     return false;
   }
 }
+
+/* ---------- Photos (IndexedDB : prévu pour les gros fichiers, sur l’appareil uniquement) ---------- */
+
+const PHOTO_DB = 'stock-veille-photos';
+const PHOTO_STORE = 'photos';
+const MAX_PHOTOS = 8;           // par produit
+const PHOTO_MAX_SIDE = 1600;    // pixels : net à l’écran, ~300 Ko par photo
+const PHOTO_QUALITY = 0.82;
+
+let photoDbPromise = null;
+function photoDb() {
+  if (!photoDbPromise) {
+    photoDbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(PHOTO_DB, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(PHOTO_STORE);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  return photoDbPromise;
+}
+
+async function photoTx(mode, work) {
+  const db = await photoDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PHOTO_STORE, mode);
+    const request = work(tx.objectStore(PHOTO_STORE));
+    tx.oncomplete = () => resolve(request ? request.result : undefined);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+const putPhoto = (id, blob) => photoTx('readwrite', store => store.put(blob, id));
+const getPhoto = id => photoTx('readonly', store => store.get(id));
+const deletePhotos = ids => (ids.length
+  ? photoTx('readwrite', store => { ids.forEach(id => store.delete(id)); return null; }).catch(() => {})
+  : Promise.resolve());
+const clearPhotos = () => photoTx('readwrite', store => store.clear()).catch(() => {});
+
+const photoUrls = new Map();
+async function photoUrl(id) {
+  if (photoUrls.has(id)) return photoUrls.get(id);
+  const blob = await getPhoto(id).catch(() => null);
+  if (!blob) return null;
+  const url = URL.createObjectURL(blob);
+  photoUrls.set(id, url);
+  return url;
+}
+function forgetPhotoUrls(ids) {
+  ids.forEach(id => {
+    if (photoUrls.has(id)) URL.revokeObjectURL(photoUrls.get(id));
+    photoUrls.delete(id);
+  });
+}
+/** Les vignettes sont dessinées vides, puis remplies dès que la photo est lue. */
+async function hydratePhotos(root) {
+  for (const img of $$('img[data-photo]', root)) {
+    if (img.getAttribute('src')) continue;
+    const url = await photoUrl(img.dataset.photo);
+    if (url) img.src = url;
+  }
+}
+
+function decodeWithImg(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('format')); };
+    img.src = url;
+  });
+}
+
+/** Réduit une photo du téléphone (souvent 5 à 15 Mo) à ~300 Ko, en respectant son orientation. */
+async function compressImage(file) {
+  let source;
+  try {
+    source = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  } catch (e) {
+    source = await decodeWithImg(file);
+  }
+  const width = source.width || source.naturalWidth;
+  const height = source.height || source.naturalHeight;
+  const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+  if (source.close) source.close();
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error('compression'))), 'image/jpeg', PHOTO_QUALITY);
+  });
+}
+
+const blobToDataUrl = blob => new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result);
+  reader.onerror = () => reject(reader.error);
+  reader.readAsDataURL(blob);
+});
 
 /* ---------- Calculs ---------- */
 
@@ -1045,12 +1149,17 @@ function barcode(text) {
 function productCard(p) {
   const cur = data.settings.currency;
   const pr = profit(p);
+  const photos = p.photos || [];
+  const thumb = photos.length
+    ? `<span class="thumb-holder label-thumb" data-viewer-product="${esc(p.id)}" role="img" aria-label="Voir les photos">
+        <img data-photo="${esc(photos[0])}" alt="">${photos.length > 1 ? `<span class="thumb-count">${photos.length}</span>` : ''}</span>`
+    : '';
   const serial = p.serial
     ? `<span class="serial">${barcode(p.serial)}<span class="serial-text">${esc(p.serial)}</span></span>`
     : '<span class="serial missing">Numéro de série à renseigner</span>';
   return `<button class="label st-${p.status}" data-edit="${esc(p.id)}">
     <span class="label-top">
-      <span class="label-name">${esc(p.name || 'Sans nom')}</span>
+      ${thumb}<span class="label-name">${esc(p.name || 'Sans nom')}</span>
       <span class="status-tab">${STATUS_LABEL[p.status]}</span>
     </span>
     ${serial}
@@ -1107,6 +1216,7 @@ function renderStockList() {
       vente ${fmtMoney(sumBy(list, p => p.sellPrice), cur)}${withProfit.length
         ? `, bénéfice <strong class="${totalProfit < 0 ? 'neg' : 'pos'}">${fmtSigned(totalProfit, cur)}</strong>` : ''}</p>
     <div class="labels">${list.map(productCard).join('')}</div>`;
+  hydratePhotos(box);
 }
 
 /* ---------- Formulaire produit ---------- */
@@ -1114,6 +1224,55 @@ function renderStockList() {
 const productDialog = $('#product-dialog');
 const productForm = $('#product-form');
 let editingId = null;
+let formPhotos = [];               // photos affichées dans le formulaire
+const addedInForm = new Set();     // ajoutées pendant cette modification (supprimées si on annule)
+const removedInForm = new Set();   // retirées pendant cette modification (supprimées à l’enregistrement)
+let productSaved = false;
+
+function renderPhotoStrip() {
+  const strip = $('#photo-strip');
+  strip.innerHTML = formPhotos.map((id, i) => `<span class="thumb-holder">
+      <img data-photo="${esc(id)}" data-viewer-index="${i}" alt="Photo ${i + 1}">
+      <button type="button" class="thumb-remove" data-remove-photo="${esc(id)}" aria-label="Retirer la photo ${i + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </span>`).join('');
+  $('#photo-add').hidden = formPhotos.length >= MAX_PHOTOS;
+  hydratePhotos(strip);
+}
+
+async function addPhotos(fileList) {
+  const files = Array.from(fileList || []);
+  const room = MAX_PHOTOS - formPhotos.length;
+  if (files.length > room) setFormError(productForm, `${MAX_PHOTOS} photos au maximum par produit.`);
+  const button = $('#photo-add');
+  button.classList.add('busy');
+  $('#photo-add-label').textContent = 'Ajout en cours…';
+  for (const file of files.slice(0, Math.max(room, 0))) {
+    try {
+      const blob = await compressImage(file);
+      const id = uid();
+      await putPhoto(id, blob);
+      formPhotos.push(id);
+      addedInForm.add(id);
+      renderPhotoStrip();
+    } catch (e) {
+      setFormError(productForm, 'Cette photo n’a pas pu être ajoutée. Choisis une photo au format JPEG ou PNG.');
+    }
+  }
+  button.classList.remove('busy');
+  $('#photo-add-label').textContent = 'Ajouter une photo';
+}
+
+function removeFormPhoto(id) {
+  formPhotos = formPhotos.filter(x => x !== id);
+  if (addedInForm.has(id)) {
+    addedInForm.delete(id);
+    deletePhotos([id]);
+    forgetPhotoUrls([id]);
+  } else {
+    removedInForm.add(id);
+  }
+  renderPhotoStrip();
+}
 
 function setFormError(form, msg) {
   const el = $('.form-error', form);
@@ -1145,6 +1304,11 @@ function openProduct(id) {
   f.notes.value = p ? p.notes || '' : '';
   if (f.status.value === 'sold' && !f.soldDate.value) f.soldDate.value = todayISO();
   $('#btn-delete').hidden = !p;
+  formPhotos = p ? [...(p.photos || [])] : [];
+  addedInForm.clear();
+  removedInForm.clear();
+  productSaved = false;
+  renderPhotoStrip();
   updateProductForm();
   productDialog.showModal();
 }
@@ -1212,12 +1376,17 @@ function submitProduct(e) {
     buyDate: f.buyDate.value || null,
     soldDate: status === 'sold' ? f.soldDate.value || todayISO() : null,
     notes: f.notes.value.trim(),
+    photos: [...formPhotos],
     updatedAt: now,
   };
   const existing = editingId && data.products.find(x => x.id === editingId);
   if (existing) Object.assign(existing, record);
   else data.products.push({ id: uid(), createdAt: now, ...record });
   if (!save()) return;
+  productSaved = true;
+  deletePhotos([...removedInForm]);
+  forgetPhotoUrls([...removedInForm]);
+  addedInForm.clear();
   productDialog.close();
   render();
   toast(existing ? 'Produit modifié.' : 'Produit ajouté.');
@@ -1226,11 +1395,46 @@ function submitProduct(e) {
 function deleteProduct() {
   if (!editingId) return;
   if (!confirm('Supprimer ce produit ? Cette action est définitive.')) return;
+  const removed = data.products.find(x => x.id === editingId);
+  const photoIds = [...((removed && removed.photos) || []), ...addedInForm];
   data.products = data.products.filter(x => x.id !== editingId);
   save();
+  deletePhotos(photoIds);
+  forgetPhotoUrls(photoIds);
+  addedInForm.clear();
   productDialog.close();
   render();
   toast('Produit supprimé.');
+}
+
+/* ---------- Visionneuse de photos ---------- */
+
+const viewerDialog = $('#photo-viewer');
+let viewerList = [];
+let viewerIndex = 0;
+
+function openViewer(ids, index = 0) {
+  if (!ids || !ids.length) return;
+  viewerList = ids;
+  viewerIndex = index;
+  showViewerPhoto();
+  viewerDialog.showModal();
+}
+
+async function showViewerPhoto() {
+  const img = $('#viewer-img');
+  img.removeAttribute('src');
+  const url = await photoUrl(viewerList[viewerIndex]);
+  if (url) img.src = url;
+  $('#viewer-count').textContent = viewerList.length > 1 ? `${viewerIndex + 1} / ${viewerList.length}` : '';
+  $('#viewer-prev').hidden = viewerList.length < 2;
+  $('#viewer-next').hidden = viewerList.length < 2;
+}
+
+function stepViewer(delta) {
+  if (viewerList.length < 2) return;
+  viewerIndex = (viewerIndex + delta + viewerList.length) % viewerList.length;
+  showViewerPhoto();
 }
 
 /* ---------- Vue : argent en attente ---------- */
@@ -1341,7 +1545,8 @@ function renderSettings() {
 
     <section class="panel">
       <h2>Sauvegarde</h2>
-      <p class="hint">Tes données sont uniquement sur ce téléphone, dans ce navigateur : ${lastExportText()}.</p>
+      <p class="hint">Tes données sont uniquement sur ce téléphone, dans ce navigateur : ${lastExportText()}.
+        La sauvegarde inclut les photos.</p>
       <div class="row">
         <button class="btn primary" id="btn-export">Exporter mes données</button>
         <label class="btn">Importer une sauvegarde<input type="file" id="import-file" accept="application/json,.json" hidden></label>
@@ -1407,9 +1612,11 @@ async function updatePersistStatus() {
   if (!el || !navigator.storage || !navigator.storage.persisted) return;
   try {
     const persisted = await navigator.storage.persisted();
-    el.innerHTML = persisted
+    const estimate = navigator.storage.estimate ? await navigator.storage.estimate() : null;
+    const used = estimate && estimate.usage ? ` Espace utilisé, photos comprises : ${(estimate.usage / 1e6).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} Mo.` : '';
+    el.innerHTML = (persisted
       ? 'Le navigateur protège ces données contre le nettoyage automatique.'
-      : 'Le navigateur peut effacer ces données si le téléphone manque de place. <button class="link" id="btn-persist">Protéger mes données</button>';
+      : 'Le navigateur peut effacer ces données si le téléphone manque de place. <button class="link" id="btn-persist">Protéger mes données</button>') + used;
   } catch (e) { /* non disponible */ }
 }
 
@@ -1423,7 +1630,12 @@ function downloadFile(file) {
 }
 
 async function exportData() {
-  const json = JSON.stringify({ app: 'stock-veille', exportedAt: new Date().toISOString(), data }, null, 2);
+  const photos = {};
+  for (const id of data.products.flatMap(p => p.photos || [])) {
+    const blob = await getPhoto(id).catch(() => null);
+    if (blob) photos[id] = await blobToDataUrl(blob);
+  }
+  const json = JSON.stringify({ app: 'stock-veille', exportedAt: new Date().toISOString(), data, photos });
   const file = new File([json], `stock-sauvegarde-${todayISO()}.json`, { type: 'application/json' });
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -1448,10 +1660,17 @@ async function importData(file) {
     if (!incoming || !Array.isArray(incoming.products)) throw new Error('format');
     const msg = `Remplacer les données de ce téléphone par cette sauvegarde (${plural(incoming.products.length, 'produit')}) ?`;
     if (!confirm(msg)) return;
+    const photos = parsed && parsed.photos && typeof parsed.photos === 'object' ? parsed.photos : {};
+    await clearPhotos();
+    forgetPhotoUrls([...photoUrls.keys()]);
+    for (const [id, dataUrl] of Object.entries(photos)) {
+      if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) continue;
+      await putPhoto(id, await (await fetch(dataUrl)).blob());
+    }
     data = normalize(incoming);
     save();
     render();
-    toast('Sauvegarde importée.');
+    toast(`Sauvegarde importée${Object.keys(photos).length ? `, avec ${plural(Object.keys(photos).length, 'photo')}` : ''}.`);
   } catch (e) {
     toast('Ce fichier n’est pas une sauvegarde de l’application.');
   }
@@ -1462,6 +1681,8 @@ function wipeData() {
   if (!confirm('Dernière confirmation : sans sauvegarde exportée, rien ne pourra être récupéré.')) return;
   data = defaultData();
   save();
+  clearPhotos();
+  forgetPhotoUrls([...photoUrls.keys()]);
   try { localStorage.removeItem(WATCH_CACHE_KEY); } catch (e) { /* rien */ }
   setToken('');
   links = { status: 'idle', config: null, error: null };
@@ -1494,6 +1715,18 @@ function bindEvents() {
     }
     const tab = t.closest('.tabbar [data-view]');
     if (tab) { show(tab.dataset.view); return; }
+    const removePhoto = t.closest('[data-remove-photo]');
+    if (removePhoto) { removeFormPhoto(removePhoto.dataset.removePhoto); return; }
+    const stripPhoto = t.closest('[data-viewer-index]');
+    if (stripPhoto) { openViewer(formPhotos, Number(stripPhoto.dataset.viewerIndex)); return; }
+    const cardPhoto = t.closest('[data-viewer-product]');
+    if (cardPhoto) {
+      const product = data.products.find(x => x.id === cardPhoto.dataset.viewerProduct);
+      openViewer(product ? product.photos : []);
+      return;
+    }
+    if (t.closest('#viewer-prev')) { stepViewer(-1); return; }
+    if (t.closest('#viewer-next')) { stepViewer(1); return; }
     const edit = t.closest('[data-edit]');
     if (edit) { openProduct(edit.dataset.edit); return; }
     const chip = t.closest('[data-filter-chip]');
@@ -1567,6 +1800,11 @@ function bindEvents() {
       setNotifyRemoved(e.target.checked);
       return;
     }
+    if (e.target.id === 'photo-input') {
+      addPhotos(e.target.files);
+      e.target.value = '';
+      return;
+    }
     if (e.target.id === 'import-file' && e.target.files && e.target.files[0]) {
       importData(e.target.files[0]);
       e.target.value = '';
@@ -1581,6 +1819,22 @@ function bindEvents() {
     updateProductForm();
   });
   productForm.addEventListener('submit', submitProduct);
+  productDialog.addEventListener('close', () => {
+    // Fermé sans enregistrer : on supprime les photos ajoutées entre-temps.
+    if (!productSaved && addedInForm.size) {
+      deletePhotos([...addedInForm]);
+      forgetPhotoUrls([...addedInForm]);
+    }
+    addedInForm.clear();
+  });
+  let touchX = null;
+  viewerDialog.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  viewerDialog.addEventListener('touchend', e => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) stepViewer(dx < 0 ? 1 : -1);
+  });
   linkForm.addEventListener('input', e => {
     if (e.target.name === 'name') linkNameAuto = false;
     if (e.target.name === 'url' && linkNameAuto) linkForm.elements.name.value = suggestName(e.target.value.trim());
