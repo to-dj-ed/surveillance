@@ -361,12 +361,13 @@ async function loadWatch() {
   watchError = null;
   refreshWatchViews();
   try {
-    const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
-    if (res.status === 404) {
+    const info = repoInfo();
+    const result = await fetchRepoJson(info ? info.path : 'state.json', info ? info.branch : 'main', url);
+    if (result.status === 404) {
       throw new Error('state.json est introuvable. Le script n’a peut-être pas encore tourné, ou l’adresse dans les réglages est fausse.');
     }
-    if (!res.ok) throw new Error(`Le serveur a répondu avec l’erreur ${res.status}. Réessaie dans quelques minutes.`);
-    const state = await res.json();
+    if (!result.ok) throw new Error(`Le serveur a répondu avec l’erreur ${result.status}. Réessaie dans quelques minutes.`);
+    const state = result.data;
     const [lastChange, statusDoc] = await Promise.all([fetchLastChange(url), fetchStatus()]);
     watchState = {
       fetchedAt: Date.now(),
@@ -386,19 +387,39 @@ async function loadWatch() {
   }
 }
 
+/**
+ * Lit un fichier du dépôt. D’abord par l’API GitHub, toujours à jour ; l’adresse publique
+ * raw.githubusercontent.com garde une copie en cache jusqu’à 5 minutes et ne sert que de secours
+ * (pas de réseau vers l’API, limite de requêtes atteinte…). Renvoie { ok, status, data }.
+ */
+async function fetchRepoJson(path, branch, publicUrl) {
+  const info = repoInfo();
+  if (info) {
+    try {
+      const headers = { Accept: 'application/vnd.github.raw+json' };
+      if (getToken()) headers.Authorization = `Bearer ${getToken()}`;
+      const res = await fetch(
+        `https://api.github.com/repos/${info.owner}/${info.repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,
+        { headers, cache: 'no-store' });
+      if (res.ok) return { ok: true, status: 200, data: await res.json() };
+      if (res.status === 404) return { ok: false, status: 404 };
+    } catch (e) {
+      if (e instanceof SyntaxError) throw e;
+    }
+  }
+  const res = await fetch(`${publicUrl}${publicUrl.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) return { ok: false, status: res.status };
+  return { ok: true, status: 200, data: await res.json() };
+}
+
 /** Historique des passages, publié par le script sur la branche « status » du dépôt. */
 async function fetchStatus() {
   const info = repoInfo();
   if (!info) return null;
   try {
-    if (getToken()) {
-      // Via l’API : toujours à jour, sans le cache de quelques minutes de raw.githubusercontent.com.
-      const file = await githubRequest('/contents/status.json?ref=status');
-      return JSON.parse(b64decodeUtf8(file.content));
-    }
-    const res = await fetch(`https://raw.githubusercontent.com/${info.owner}/${info.repo}/status/status.json?t=${Date.now()}`,
-      { cache: 'no-store' });
-    return res.ok ? await res.json() : null;
+    const result = await fetchRepoJson('status.json', 'status',
+      `https://raw.githubusercontent.com/${info.owner}/${info.repo}/status/status.json`);
+    return result.ok ? result.data : null;
   } catch (e) {
     return null;
   }
@@ -528,8 +549,8 @@ function setToken(token) {
 }
 
 function repoInfo() {
-  const m = stateUrl().match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\//);
-  return m ? { owner: m[1], repo: m[2], branch: m[3] } : null;
+  const m = stateUrl().match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/([^?#]+)/);
+  return m ? { owner: m[1], repo: m[2], branch: m[3], path: m[4] } : null;
 }
 
 class GitHubError extends Error {}
@@ -1073,8 +1094,9 @@ async function submitLink(e) {
     } else {
       const check = await triggerCheck();
       toast(check.ok
-        ? 'Lien enregistré. Vérification lancée : regarde Telegram d’ici une à deux minutes.'
+        ? 'Lien enregistré. Vérification lancée : la liste se mettra à jour d’ici une à deux minutes.'
         : 'Lien enregistré. Il sera vérifié au prochain passage du script.');
+      if (check.ok) scheduleRefresh();
     }
   } catch (err) {
     setFormError(linkForm, err.message || 'L’enregistrement a échoué. Réessaie.');
@@ -1116,6 +1138,13 @@ async function setNotifyRemoved(checked) {
   refreshWatchViews();
 }
 
+/** Recharge les résultats après une vérification lancée depuis l’app (le temps que GitHub la termine). */
+let refreshTimers = [];
+function scheduleRefresh() {
+  refreshTimers.forEach(clearTimeout);
+  refreshTimers = [60000, 100000, 150000].map(delay => setTimeout(() => { loadWatch(); }, delay));
+}
+
 async function refreshLink(url) {
   if (!getToken()) {
     toast('Connecte GitHub dans les réglages pour lancer une vérification depuis l’app.');
@@ -1127,7 +1156,7 @@ async function refreshLink(url) {
   const check = await triggerCheck(url);
   if (check.ok) {
     toast(`Vérification de « ${label} » lancée. Résultat dans une à deux minutes.`);
-    setTimeout(() => { loadWatch(); }, 100000);
+    scheduleRefresh();
   } else if (check.error && check.error.status === 422) {
     toast('Ton fichier monitor.yml n’est pas à jour : remplace-le pour pouvoir vérifier un seul lien.');
   } else if (check.error && check.error.status === 403) {
@@ -1188,8 +1217,9 @@ async function checkNow() {
   const btn = $('#btn-check-now');
   if (btn) btn.disabled = true;
   const check = await triggerCheck();
+  if (check.ok) scheduleRefresh();
   toast(check.ok
-    ? 'Vérification lancée. Actualise dans une à deux minutes.'
+    ? 'Vérification lancée. La liste se mettra à jour d’ici une à deux minutes.'
     : check.error && check.error.status === 403
       ? 'Le token n’a pas la permission « Actions » en lecture et écriture.'
       : (check.error && check.error.message) || 'Impossible de lancer la vérification.');
