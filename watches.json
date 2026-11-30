@@ -54,6 +54,8 @@
       "include": [],
       "exclude": [
         "xiaomi",
+        "a55",
+        "a56",
         "air",
         "edge",
         "flip",
@@ -61,7 +63,8 @@
         "adapter. adaptateur",
         "16e",
         "17e"
-      ]
+      ],
+      "stores": []
     },
     {
       "name": "Bloqué",
