@@ -462,6 +462,8 @@
         "exclude": [
           "16 e",
           "17 e",
+          "a 55",
+          "a 56",
           "adapter adaptateur",
           "air",
           "edge",
@@ -635,20 +637,6 @@
           "price": 250.0,
           "url": "https://www.cashconverters.be/fr/gsm/1291251-uniq-proximus-smartphone-samsung-s25fe-100-128-gb-bla.html"
         },
-        "1294639": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              179.99
-            ]
-          ],
-          "location": "Grivegnee",
-          "location_checked": "2026-11-30",
-          "name": "Smartphones Samsung A55 5G PROXIMUS 128gb",
-          "price": 179.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1294639-smartphones-samsung-a55-5g-proximus-128gb.html"
-        },
         "1297226": {
           "first_seen": "2026-11-29",
           "history": [
@@ -713,32 +701,6 @@
           "name": "smartphone (proximus uniquement) samsung s25 black 12gb/128g",
           "price": 229.99,
           "url": "https://www.cashconverters.be/fr/gsm/1307760-smartphone-proximus-uniquement-samsung-s25-black-12gb-128g.html"
-        },
-        "1308994": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              119.99
-            ]
-          ],
-          "location": "La Louviere",
-          "name": "Smartphone (proximus uniquement) samsung a55 black 6gb/128gb",
-          "price": 119.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1308994-smartphone-proximus-uniquement-samsung-a55-black-6gb-128gb.html"
-        },
-        "1309702": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              150.0
-            ]
-          ],
-          "location": "Quaregnon",
-          "name": "(Uniq. Proximus) Smartphone Samsung A56 95 % 128 Gb White",
-          "price": 150.0,
-          "url": "https://www.cashconverters.be/fr/gsm/1309702-uniq-proximus-smartphone-samsung-a56-95-128-gb-white.html"
         },
         "1311373": {
           "first_seen": "2026-11-29",
