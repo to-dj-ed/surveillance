@@ -213,12 +213,20 @@ def matches_store(location: str | None, filters: dict) -> bool:
 
 # ------------------------------------------------------------------ magasin des annonces
 
+def pretty_store(text: str) -> str:
+    """« BERCHEM STE-AGATHE » → « Berchem Ste-Agathe » (le site écrit les magasins en majuscules)."""
+    if not text.isupper():
+        return text
+    return re.sub(r"[^\W\d_]+", lambda m: m.group(0).capitalize(), text.lower())
+
+
 def clean_location(value) -> str | None:
     if value is None:
         return None
     text = re.sub(r"\s+", " ", str(value)).strip(" :-–|.")
+    text = re.sub(r"^(?:storefront|store|place|location_on)\s+", "", text, flags=re.I)  # nom d'une icône
     text = re.sub(r"^cash\s*converters\s*", "", text, flags=re.I).strip()
-    return text[:60] or None
+    return pretty_store(text[:60]) or None
 
 
 def location_from_features(features) -> str | None:
@@ -353,7 +361,7 @@ def product_from_json(p: dict, base_url: str) -> dict | None:
         + [str(p.get(k) or "") for k in ("description_short", "manufacturer_name", "supplier_name")])
     return {
         "id": pid,
-        "name": str(p.get("name") or "").strip(),
+        "name": re.sub(r"\s+", " ", str(p.get("name") or "")).strip(),
         "price": price,
         "url": urljoin(base_url, link) if link else "",
         "image": valid_http(image),
@@ -388,6 +396,8 @@ def parse_html_listing(page_html: str, page_url: str) -> tuple[list[dict], str |
         if not pid or pid == "0" or pid in seen:
             continue
         seen.add(pid)
+        for icon in el.select("i.material-icons, .material-icons, svg"):
+            icon.decompose()  # « storefront » est le nom de l'icône de boutique, pas du texte
         title = el.select_one(".product-title a, .product-title, .product-name a, .product-name, h2 a, h3 a")
         if title is not None and title.name == "a" and title.get("href"):
             link = title
@@ -402,7 +412,9 @@ def parse_html_listing(page_html: str, page_url: str) -> tuple[list[dict], str |
         if img is not None:
             src = img.get("data-full-size-image-url") or img.get("data-src") or img.get("src")
             image = valid_http(urljoin(page_url, src)) if src else None
-        store_el = el.select_one("[class*='store'], [class*='magasin'], [class*='shop-name'], [class*='location']")
+        # Cash Converters : <span class="magasin"><i class="material-icons">storefront</i> ANS-ROCOURT</span>
+        store_el = el.select_one(".magasin") or el.select_one(
+            "[class*='magasin'], [class*='store-name'], [class*='shop-name'], [class*='location']")
         items.append({
             "id": pid,
             "name": title.get_text(" ", strip=True) if title is not None else "",
