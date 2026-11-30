@@ -88,6 +88,230 @@
       },
       "read_mode": "json:from-xhr"
     },
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+8+classic": {
+      "fail_alerted": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [],
+        "include": [
+          "classic"
+        ],
+        "stores": []
+      },
+      "initialized": true,
+      "name": "Galaxy watch 8 classic",
+      "products": {
+        "1151431": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              34.99
+            ]
+          ],
+          "location": "Bouge (Namur)",
+          "name": "Montre connectée samsung galaxy watch classic 4",
+          "price": 34.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1151431-montre-connectee-samsung-galaxy-watch-classic-4.html"
+        },
+        "1166957": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              99.99
+            ]
+          ],
+          "location": "Ath",
+          "name": "GALAXY WATCH 6 CLASSIC",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1166957-galaxy-watch-6-classic.html"
+        },
+        "1189163": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              39.99
+            ]
+          ],
+          "location": "Grivegnee",
+          "name": "Montre connectée Samsung Galaxy watch 6 Classic",
+          "price": 39.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1189163-montre-connectee-samsung-galaxy-watch-6-classic.html"
+        },
+        "1192888": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              99.99
+            ]
+          ],
+          "location": "Saint-Gilles",
+          "name": "Montre connectée SAMSUNG GALAXY WATCH 6 CLASSIC 47MM SM-R965",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1192888-montre-connectee-samsung-galaxy-watch-6-classic-47mm-sm-r965.html"
+        },
+        "1199738": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              129.99
+            ]
+          ],
+          "location": "Jette",
+          "name": "Montre connectée (NEUF) Samsung Galaxy Watch 6 Classic",
+          "price": 129.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1199738-montre-connectee-scelle-samsung-galaxy-watch-6-classic.html"
+        },
+        "1207999": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              59.99
+            ]
+          ],
+          "location": "Etterbeek",
+          "name": "Montre connectée Samsung Galaxy Watch 4 Classic",
+          "price": 59.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1207999-montre-connectee-samsung-galaxy-watch-4-classic.html"
+        },
+        "1242457": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              69.99
+            ]
+          ],
+          "location": "Binche",
+          "name": "Montre connectée Samsung Galaxy Watch 6 Classic",
+          "price": 69.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1242457-montre-connectee-samsung-galaxy-watch-6-classic.html"
+        },
+        "1255695": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              99.99
+            ]
+          ],
+          "location": "Saint-Gilles",
+          "name": "Montre connectée SAMSUNG GALAXY WATCH 6 CLASSIC 43MM B.A",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1255695-montre-connectee-samsung-galaxy-watch-6-classic-43mm-ba.html"
+        },
+        "1281645": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              49.99
+            ]
+          ],
+          "location": "Gosselies",
+          "name": "Montre connectee Galaxy Watch 4 Classic 46mm",
+          "price": 49.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1281645-montre-connectee-galaxy-watch-4-classic-46mm.html"
+        },
+        "1282296": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              129.99
+            ]
+          ],
+          "location": "Huy",
+          "name": "Montre connectée Samsung Galaxy watch 8 classic",
+          "price": 129.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1282296-montre-connectee-samsung-galaxy-watch-8-classic.html"
+        },
+        "1286471": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              99.99
+            ]
+          ],
+          "location": "Marche",
+          "name": "Montre connectée(Neuve) Samsung Galaxy Watch 6 classic",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1286471-montre-connecteeneuve-samsung-galaxy-watch-6-classic.html"
+        },
+        "1288383": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              99.99
+            ]
+          ],
+          "location": "Wavre",
+          "name": "Montre connectée Samsung Galaxy Watch 6 Classic 47mm",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1288383-montre-connectee-samsung-galaxy-watch-6-classic-47mm.html"
+        },
+        "1294447": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              129.99
+            ]
+          ],
+          "location": "CORA Anderlecht",
+          "name": "Montre connectée Samsung Galaxy Watch 8 Classic 46mm",
+          "price": 129.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1294447-montre-connectee-samsung-galaxy-watch-8-classic-46mm.html"
+        },
+        "1297913": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              129.99
+            ]
+          ],
+          "location": "Grivegnee",
+          "name": "Montre connectée Samsung Galaxy watch 8 classic",
+          "price": 129.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1297913-montre-connectee-samsung-galaxy-watch-8-classic.html"
+        },
+        "1304930": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              59.99
+            ]
+          ],
+          "location": "Tubize",
+          "name": "Montre connectée SAMSUNG GALAXY WATCH 6 CLASSIC",
+          "price": 59.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1304930-montre-connectee-samsung-galaxy-watch-6-classic.html"
+        },
+        "670367": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              59.99
+            ]
+          ],
+          "location": "Saint-Gilles",
+          "name": "Montre connectée GALAXY WATCH 4 CLASSIC",
+          "price": 59.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/670367-montre-connectee-galaxy-watch-4-classic.html"
+        }
+      },
+      "read_mode": "json:from-xhr"
+    },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
       "fail_alerted": false,
       "failures": 0,
