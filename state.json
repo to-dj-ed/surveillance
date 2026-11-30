@@ -711,6 +711,19 @@
           "name": "Uniquement Proximus Samsung S26 Noir 256",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1311373-uniquement-proximus-samsung-s26-noir-256.html"
+        },
+        "1313633": {
+          "first_seen": "2026-11-30",
+          "history": [
+            [
+              "2026-11-30",
+              530.0
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "(Uniq. Proximus) Smartphone Samsung S25 Ultra 95 % 256 Gb",
+          "price": 530.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1313633-uniq-proximus-smartphone-samsung-s25-ultra-95-256-gb.html"
         }
       },
       "read_mode": "json:from-xhr"
