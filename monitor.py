@@ -4,6 +4,7 @@ Surveillance de recherches Cash Converters (site PrestaShop) avec alertes Telegr
 
 Pour chaque lien de watches.json : nouveaux produits, changements de prix et, en option,
 produits retirés. Filtres facultatifs par titre (mots obligatoires / exclus) et par magasin.
+Le magasin est lu dans la liste des résultats ; la page d'une annonce n'est jamais ouverte.
 Chaque passage est noté dans status.json (historique affiché dans l'app).
 
   python monitor.py            exécution normale (celle de GitHub Actions)
@@ -24,6 +25,7 @@ import re
 import sys
 import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
@@ -42,8 +44,9 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
-TIMEOUT = 30                # secondes par requête
-PAUSE = 2                   # secondes entre deux requêtes vers le site
+TIMEOUT = 15                # secondes par requête
+PAUSE = 1                   # pause entre deux requêtes, seulement en mode diagnostic
+MAX_PARALLEL = 6            # liens vérifiés en même temps
 RESULTS_PER_PAGE = 48       # demandé au site, ignoré s'il ne l'accepte pas
 FAIL_ALERT_THRESHOLD = 3    # échecs consécutifs avant une alerte Telegram
 HEARTBEAT_DAYS = 30         # écrit une date dans state.json au moins une fois par mois
@@ -52,9 +55,6 @@ PRICE_HISTORY_LEN = 20      # nombre de prix gardés par produit
 STATUS_RUNS_PER_SEARCH = 30 # passages gardés dans l'historique de chaque lien
 STATUS_GLOBAL_RUNS = 50     # passages gardés dans l'historique général
 INTERVAL_MINUTES = 15       # fréquence des passages automatiques (pour l'app)
-MAX_LOCATION_FETCH = 25     # pages produit lues au plus par lien et par passage pour trouver le magasin
-LOCATION_BACKFILL = 5       # dont, au plus, pour des produits déjà connus
-LOCATION_RETRY_DAYS = 7     # délai avant de rechercher à nouveau un magasin introuvable
 AJAX_FLAGS = ("from-xhr", "ajax")
 HTML_HEADERS = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
 JSON_HEADERS = {"Accept": "application/json, text/javascript, */*; q=0.01", "X-Requested-With": "XMLHttpRequest"}
@@ -248,67 +248,13 @@ def location_from_text(text: str, store_names: list[str]) -> str | None:
     return None
 
 
-def location_from_product_page(page_html: str, store_names: list[str]) -> str | None:
-    soup = BeautifulSoup(page_html, "html.parser")
-    holder = soup.select_one("[data-product]")
-    if holder is not None:
-        try:
-            data = json.loads(holder.get("data-product") or "{}")
-            location = location_from_features(data.get("features")) or location_from_features(data.get("grouped_features"))
-            if location:
-                return location
-        except (ValueError, AttributeError):
-            pass
-    for label in soup.select("dt, th, .name, .label"):
-        if STORE_LABEL_RE.search(label.get_text(" ", strip=True)):
-            value = label.find_next_sibling(["dd", "td"]) or label.find_next_sibling()
-            location = clean_location(value.get_text(" ", strip=True)) if value is not None else None
-            if location:
-                return location
-    scope = soup.select_one("#main") or soup.select_one("main") or soup.select_one("#content") or soup.body or soup
-    for noise in scope.select("header, footer, nav, script, style, noscript"):
-        noise.decompose()
-    return location_from_text(scope.get_text("\n", strip=True), store_names)
-
-
-def find_locations(session: requests.Session, items: list[dict], known: dict, cache: dict,
-                   store_names: list[str], today: str) -> int:
-    """Complète item["location"] ; ouvre la page produit si la liste ne suffit pas.
-    `cache` mémorise le magasin (ou son absence) de chaque annonce déjà examinée, même écartée
-    par un filtre, pour ne pas rouvrir sa page à chaque passage. Renvoie le nombre de pages lues."""
-    fetched = backfilled = 0
-    pending = []
+def find_locations(items: list[dict], known: dict, store_names: list[str]) -> None:
+    """Complète item["location"] à partir de la liste des résultats uniquement
+    (la page de l'annonce n'est jamais ouverte). Introuvable : rien n'est affiché."""
     for item in items:
-        old = known.get(item["id"]) or {}
-        cached = cache.get(item["id"]) or {}
         if not item.get("location"):
-            item["location"] = (old.get("location") or cached.get("location")
-                                or location_from_text(item.get("context", ""), store_names))
-        if item.get("location"):
-            cache[item["id"]] = {"location": item["location"], "checked": cached.get("checked") or today}
-            continue
-        if not valid_http(item.get("url")):
-            continue
-        last_check = cached.get("checked") or old.get("location_checked")
-        if days_since(last_check) < LOCATION_RETRY_DAYS:
-            continue
-        pending.append((0 if not (old or cached) else 1, item))  # les nouveaux produits d'abord
-    for is_known, item in sorted(pending, key=lambda x: x[0]):
-        if fetched >= MAX_LOCATION_FETCH or (is_known and backfilled >= LOCATION_BACKFILL):
-            continue
-        if fetched:
-            time.sleep(PAUSE)
-        fetched += 1
-        backfilled += is_known
-        try:
-            r = session.get(item["url"], headers=HTML_HEADERS, timeout=TIMEOUT)
-            if r.status_code == 200:
-                item["location"] = location_from_product_page(r.text, store_names)
-        except requests.RequestException:
-            pass
-        item["location_checked"] = today
-        cache[item["id"]] = {"location": item.get("location"), "checked": today}
-    return fetched
+            old = known.get(item["id"]) or {}
+            item["location"] = location_from_text(item.get("context", ""), store_names) or old.get("location")
 
 
 # ------------------------------------------------------------------ Telegram
@@ -347,7 +293,6 @@ def notify(text: str, photo: str | None = None, link: str | None = None,
         "sendPhoto", {**payload, "photo": photo, "caption": text})
     if not sent:
         telegram_call("sendMessage", {**payload, "text": text})
-    time.sleep(1)  # Telegram limite à environ un message par seconde par conversation
 
 
 def location_line(location: str | None) -> str:
@@ -474,33 +419,50 @@ def parse_html_listing(page_html: str, page_url: str) -> tuple[list[dict], str |
     return items, next_url
 
 
-def fetch_search(session: requests.Session, url: str, max_pages: int) -> tuple[list[dict], str]:
-    """Renvoie (produits, méthode). Lève FetchError si la lecture est incomplète."""
+def displayed_cards(data: dict, url: str) -> dict[str, dict]:
+    """La réponse JSON contient aussi la liste telle qu'elle s'affiche (« rendered_products ») :
+    c'est là que se trouve le magasin visible sous chaque annonce."""
+    rendered = data.get("rendered_products")
+    if not isinstance(rendered, str) or not rendered.strip():
+        return {}
+    cards, _ = parse_html_listing(rendered, url)
+    return {card["id"]: card for card in cards}
+
+
+def merge_card(item: dict, card: dict | None) -> None:
+    if not card:
+        return
+    if not item.get("location") and card.get("location"):
+        item["location"] = card["location"]
+    item["context"] = f"{card.get('context', '')} | {item.get('context', '')}"[:1200]
+
+
+def _fetch_json(session: requests.Session, url: str, max_pages: int, flags) -> tuple[list[dict], str] | None:
+    data, flag = fetch_json_page(session, url, 1, flags)
+    if data is None:
+        return None
     products: dict[str, dict] = {}
+    pages = int(to_float((data.get("pagination") or {}).get("pages_count")) or 1)
+    page = 1
+    while True:
+        shown = displayed_cards(data, url)
+        for p in data["products"]:
+            if isinstance(p, dict) and (item := product_from_json(p, url)):
+                merge_card(item, shown.get(item["id"].split("-")[0]))
+                products.setdefault(item["id"], item)
+        page += 1
+        if page > min(pages, max_pages):
+            break
+        data, _ = fetch_json_page(session, url, page, (flag,))
+        if data is None:
+            raise FetchError(f"la page {page} des résultats n'a pas pu être lue")
+    return list(products.values()), f"json:{flag}"
 
-    # 1) Version JSON : plus fiable, ne dépend pas du design du site.
-    data, flag = fetch_json_page(session, url, 1, AJAX_FLAGS)
-    if data is not None:
-        pages = int(to_float((data.get("pagination") or {}).get("pages_count")) or 1)
-        page = 1
-        while True:
-            for p in data["products"]:
-                if isinstance(p, dict) and (item := product_from_json(p, url)):
-                    products.setdefault(item["id"], item)
-            page += 1
-            if page > min(pages, max_pages):
-                break
-            time.sleep(PAUSE)
-            data, _ = fetch_json_page(session, url, page, (flag,))
-            if data is None:
-                raise FetchError(f"la page {page} des résultats n'a pas pu être lue")
-        return list(products.values()), "json"
 
-    # 2) Sinon, lecture de la page HTML.
+def _fetch_html(session: requests.Session, url: str, max_pages: int) -> list[dict]:
+    products: dict[str, dict] = {}
     next_url, visited = with_params(url, resultsPerPage=RESULTS_PER_PAGE), set()
     while next_url and next_url not in visited and len(visited) < max_pages:
-        if visited:
-            time.sleep(PAUSE)
         visited.add(next_url)
         r = session.get(next_url, headers=HTML_HEADERS, timeout=TIMEOUT)
         if r.status_code != 200:
@@ -509,7 +471,24 @@ def fetch_search(session: requests.Session, url: str, max_pages: int) -> tuple[l
         items, next_url = parse_html_listing(r.text, r.url)
         for item in items:
             products.setdefault(item["id"], item)
-    return list(products.values()), "html"
+    return list(products.values())
+
+
+def fetch_search(session: requests.Session, url: str, max_pages: int, hint: str | None = None) -> tuple[list[dict], str]:
+    """Renvoie (produits, méthode). `hint` est la méthode qui a marché au passage précédent :
+    elle est essayée en premier, ce qui évite des requêtes inutiles. Lève FetchError en cas d'échec."""
+    if hint == "html":
+        try:
+            return _fetch_html(session, url, max_pages), "html"
+        except FetchError:
+            pass  # le site a peut-être changé : on retente la version JSON
+    flags = AJAX_FLAGS
+    if hint and hint.startswith("json:") and hint[5:] in AJAX_FLAGS:
+        flags = (hint[5:],) + tuple(f for f in AJAX_FLAGS if f != hint[5:])
+    result = _fetch_json(session, url, max_pages, flags)
+    if result is not None:
+        return result
+    return _fetch_html(session, url, max_pages), "html"
 
 
 # ------------------------------------------------------------------ logique principale
@@ -519,16 +498,12 @@ def new_entry(item: dict, today: str) -> dict:
              "first_seen": today, "history": [[today, item["price"]]]}
     if item.get("location"):
         entry["location"] = item["location"]
-    if item.get("location_checked"):
-        entry["location_checked"] = item["location_checked"]
     return entry
 
 
 def update_location(entry: dict, item: dict) -> None:
     if item.get("location"):
         entry["location"] = item["location"]
-    if item.get("location_checked"):
-        entry["location_checked"] = item["location_checked"]
 
 
 def trigger_label(only: str | None) -> str:
@@ -562,7 +537,6 @@ def run(config: dict, test_mode: bool, only: str | None = None) -> None:
     today = date.today().isoformat()
     started = time.time()
     trigger = trigger_label(only)
-    session = make_session()
     outbox: list[dict] = []
     searches = config.get("searches", [])
     selected = [s for s in searches if not only or s["url"] == only]
@@ -570,28 +544,35 @@ def run(config: dict, test_mode: bool, only: str | None = None) -> None:
         print(f"Lien demandé introuvable dans watches.json : {only}", file=sys.stderr)
     run_ok = run_errors = 0
 
-    for index, search in enumerate(selected):
+    def read(search: dict) -> tuple[list[dict], str | None, str | None]:
+        hint = (searches_state.get(search["url"]) or {}).get("read_mode")
+        try:
+            items, method = fetch_search(make_session(), search["url"], max_pages, hint)
+            return items, method, None
+        except FetchError as e:
+            return [], None, str(e)
+        except requests.RequestException as e:
+            return [], None, f"erreur réseau ({type(e).__name__})"
+
+    # Tous les liens sont lus en même temps : la durée totale est celle du lien le plus lent.
+    with ThreadPoolExecutor(max_workers=min(MAX_PARALLEL, max(1, len(selected)))) as pool:
+        results = list(pool.map(read, selected))
+    print(f"Lecture du site : {time.time() - started:.1f} s pour {len(selected)} lien(s)")
+
+    for search, (items, method, error) in zip(selected, results):
         name, url = search["name"], search["url"]
         filters = search_filters(search)
         store_names = split_terms(search.get("stores"))
-        if index:
-            time.sleep(PAUSE)
-        try:
-            items, method = fetch_search(session, url, max_pages)
-            error = None
-        except FetchError as e:
-            items, method, error = [], None, str(e)
-        except requests.RequestException as e:
-            items, method, error = [], None, f"erreur réseau ({type(e).__name__})"
 
         s = searches_state.setdefault(url, {"initialized": False, "products": {},
                                             "failures": 0, "fail_alerted": False})
         known = s["products"]
+        if method:
+            s["read_mode"] = method
 
         if test_mode:
             if not error:
-                find_locations(session, [i for i in items if matches_filters(i["name"], filters)],
-                               known, dict(s.get("locations", {})), store_names, today)
+                find_locations(items, known, store_names)
             print_test(name, items, method, error, filters)
             continue
 
@@ -628,14 +609,14 @@ def run(config: dict, test_mode: bool, only: str | None = None) -> None:
         read_count = len(items)
         # Le site renvoie aussi des modèles proches : filtres par titre, puis par magasin.
         items = [item for item in items if matches_filters(item["name"], filters)]
-        cache = s.setdefault("locations", {})
-        fetched = find_locations(session, items, known, cache, store_names, today)
-        s["locations"] = {pid: v for pid, v in cache.items() if pid in raw_ids}
+        find_locations(items, known, store_names)
+        s.pop("locations", None)
         items = [item for item in items if matches_store(item.get("location"), filters)]
         ignored = read_count - len(items)
         record["read"], record["kept"] = read_count, len(items)
+        with_store = sum(1 for item in items if item.get("location"))
         print(f"[{name}] {read_count} produit(s) lu(s) ({method}), {ignored} ignoré(s) par les filtres, "
-              f"{fetched} page(s) produit ouverte(s) pour le magasin")
+              f"magasin trouvé pour {with_store}/{len(items)}")
 
         current = {item["id"]: item for item in items}
         saved_filters = {**NO_FILTERS, **s.get("filters", {})}
@@ -732,7 +713,9 @@ def run(config: dict, test_mode: bool, only: str | None = None) -> None:
         "ok": run_ok, "errors": run_errors, "duration": round(time.time() - started, 1)}])[-STATUS_GLOBAL_RUNS:]
     write_json(STATUS_FILE, status)
 
-    for message in outbox:
+    for index, message in enumerate(outbox):
+        if index:
+            time.sleep(1)  # Telegram limite à environ un message par seconde par conversation
         notify(message["text"], message.get("photo"), message.get("link"),
                message.get("button", "Voir le produit"))
 
@@ -745,6 +728,32 @@ def add_status(status_searches: dict, url: str, name: str, record: dict) -> None
 
 # ------------------------------------------------------------------ diagnostic
 
+def print_cards(page_html: str, page_url: str) -> None:
+    """Affiche les deux premières vignettes : texte ligne par ligne et structure HTML compacte."""
+    soup = BeautifulSoup(page_html, "html.parser")
+    scope = soup.select_one("#js-product-list") or soup.select_one("#products") or soup
+    seen = []
+    for el in scope.select("[data-id-product]"):
+        if el.get("data-id-product") in seen:
+            continue
+        seen.append(el.get("data-id-product"))
+        lines = [line for line in el.get_text("\n", strip=True).splitlines() if line.strip()]
+        print(f"\n  Vignette affichée (produit {el.get('data-id-product')}) :")
+        for i, line in enumerate(lines[:15], 1):
+            print(f"    ligne {i} : {line[:100]}")
+        for tag in el.find_all(True):
+            for attr in [a for a in list(tag.attrs) if a not in ("class", "id") and not a.startswith("data-")]:
+                del tag[attr]
+            if tag.name in ("svg", "path", "script", "style"):
+                tag.decompose()
+        compact = re.sub(r"\s+", " ", str(el))
+        print(f"    structure : {compact[:1500]}")
+        cards, _ = parse_html_listing(str(el), page_url)
+        print(f"    magasin trouvé : {(cards[0].get('location') if cards else None) or 'aucun'}")
+        if len(seen) >= 2:
+            break
+
+
 def inspect(config: dict, only: str | None = None) -> None:
     """Affiche ce que le script lit vraiment, pour adapter la lecture du site. N'enregistre rien."""
     session = make_session()
@@ -752,15 +761,21 @@ def inspect(config: dict, only: str | None = None) -> None:
         store_names = split_terms(search.get("stores"))
         print(f"\n================ {search['name']} ================\n{search['url']}")
         data, flag = fetch_json_page(session, search["url"], 1, AJAX_FLAGS)
-        first_url = None
         if data is not None:
             products = data["products"]
             print(f"Version JSON lue (paramètre {flag}) : {len(products)} produit(s) sur la page 1")
+            rendered = data.get("rendered_products") if isinstance(data.get("rendered_products"), str) else ""
+            print(f"Liste affichée incluse dans la réponse : {'oui' if rendered.strip() else 'non'}")
+            if rendered.strip():
+                print_cards(rendered, search["url"])
+            shown = displayed_cards(data, search["url"])
             for p in products[:2]:
                 if not isinstance(p, dict):
                     continue
                 item = product_from_json(p, search["url"]) or {}
-                first_url = first_url or item.get("url")
+                merge_card(item, shown.get(str(item.get("id", "")).split("-")[0]))
+                if not item.get("location"):
+                    item["location"] = location_from_text(item.get("context", ""), store_names)
                 print(f"\n- {item.get('name')} · {fmt_eur(item.get('price'))}")
                 print(f"  champs disponibles : {', '.join(sorted(p.keys()))}")
                 for key in ("features", "grouped_features"):
@@ -774,28 +789,7 @@ def inspect(config: dict, only: str | None = None) -> None:
             r = session.get(search["url"], headers=HTML_HEADERS, timeout=TIMEOUT)
             items, _ = parse_html_listing(r.text, r.url)
             print(f"Version JSON indisponible ; page HTML : HTTP {r.status_code}, {len(items)} produit(s)")
-            for item in items[:2]:
-                first_url = first_url or item.get("url")
-                print(f"\n- {item['name']} · {fmt_eur(item['price'])}")
-                print(f"  texte de la vignette : {item['context'][:300]!r}")
-                print(f"  magasin trouvé dans la liste : {item.get('location') or 'aucun'}")
-        if valid_http(first_url):
-            time.sleep(PAUSE)
-            r = session.get(first_url, headers=HTML_HEADERS, timeout=TIMEOUT)
-            soup = BeautifulSoup(r.text, "html.parser")
-            print(f"\nPage produit : HTTP {r.status_code} · {first_url}")
-            pairs = []
-            for label in soup.select("dt, th"):
-                value = label.find_next_sibling(["dd", "td"])
-                if value is not None:
-                    pairs.append(f"{label.get_text(' ', strip=True)} = {value.get_text(' ', strip=True)[:60]}")
-            if pairs:
-                print("  caractéristiques : " + " | ".join(pairs[:15]))
-            lines = [line for line in soup.get_text("\n", strip=True).splitlines()
-                     if STORE_LABEL_RE.search(line) and len(line) < 120]
-            if lines:
-                print("  lignes qui parlent de magasin : " + " | ".join(lines[:10]))
-            print(f"  magasin trouvé sur la page produit : {location_from_product_page(r.text, store_names) or 'aucun'}")
+            print_cards(r.text, r.url)
         time.sleep(PAUSE)
 
 
