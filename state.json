@@ -438,6 +438,19 @@
           "name": "Apple iPhone 17 Pro Max 99 % 256 Gb Cosmic Orange",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1312787-apple-iphone-17-pro-max-99-256-gb-cosmic-orange.html"
+        },
+        "1313872": {
+          "first_seen": "2026-12-01",
+          "history": [
+            [
+              "2026-12-01",
+              999.99
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "Apple iPhone 17 Pro Max 100 % 256 Gb Orange Cosmic",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1313872-apple-iphone-17-pro-max-100-256-gb-orange-cosmic.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -696,6 +709,19 @@
           "name": "(Uniq. Proximus) Smartphone Samsung S25 Ultra 95 % 256 Gb",
           "price": 530.0,
           "url": "https://www.cashconverters.be/fr/gsm/1313633-uniq-proximus-smartphone-samsung-s25-ultra-95-256-gb.html"
+        },
+        "1314106": {
+          "first_seen": "2026-12-01",
+          "history": [
+            [
+              "2026-12-01",
+              250.0
+            ]
+          ],
+          "location": "Berchem Ste-Agathe",
+          "name": "!!UNIQUEMENT PROXIMUS!!! GSM SAMSUNG ZFLIP 6",
+          "price": 250.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1314106-uniquement-proximus-gsm-samsung-zflip-6.html"
         }
       },
       "read_mode": "json:from-xhr"
