@@ -3,7 +3,7 @@
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
       "fail_alerted": false,
-      "failures": 2,
+      "failures": 0,
       "filters": {
         "exclude": [
           "blackview"
@@ -198,6 +198,19 @@
           "name": "Montre connectée Samsung Galaxy Watch 9",
           "price": 99.99,
           "url": "https://www.cashconverters.be/fr/montre-connectee/1311414-montre-connectee-samsung-galaxy-watch-9.html"
+        },
+        "1314346": {
+          "first_seen": "2026-12-01",
+          "history": [
+            [
+              "2026-12-01",
+              99.99
+            ]
+          ],
+          "location": "Couillet",
+          "name": "Montre connectée Samsung Galaxy Watch 9",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1314346-montre-connectee-samsung-galaxy-watch-9.html"
         }
       },
       "read_mode": "json:from-xhr"
