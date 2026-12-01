@@ -228,20 +228,6 @@
       "initialized": true,
       "name": "iPhone 16",
       "products": {
-        "1251738": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              399.99
-            ]
-          ],
-          "location": "Froyennes",
-          "location_checked": "2026-11-30",
-          "name": "Smartphone (griffe) Iphone 16 Batterie 88 % 128 Vert",
-          "price": 399.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1251738-smartphone-griffe-iphone-16-batterie-88-128-vert.html"
-        },
         "1253080": {
           "first_seen": "2026-12-01",
           "history": [
@@ -357,20 +343,6 @@
       "initialized": true,
       "name": "iPhone 17",
       "products": {
-        "1243224": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              450.0
-            ]
-          ],
-          "location": "Quaregnon",
-          "location_checked": "2026-11-30",
-          "name": "(Ss. Garantie, Banni Snap) Apple iPhone 17 (État Chassis) 10",
-          "price": 450.0,
-          "url": "https://www.cashconverters.be/fr/gsm/1243224-apple-sans-garantie-iphone-etat-ecran-17-100-256-gb-bla.html"
-        },
         "1304730": {
           "first_seen": "2026-11-29",
           "history": [
@@ -598,19 +570,6 @@
           "name": "(Reconditionné) Apple iPhone 17 Pro Max 100 % 256 Gb Orange",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1314527-reconditionne-apple-iphone-17-pro-max-100-256-gb-orange.html"
-        },
-        "1314528": {
-          "first_seen": "2026-12-01",
-          "history": [
-            [
-              "2026-12-01",
-              999.99
-            ]
-          ],
-          "location": "Quaregnon",
-          "name": "(Reconditionné) Apple iPhone 17 Pro Max 100 % 256 Gb Orange",
-          "price": 999.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1314528-reconditionne-apple-iphone-17-pro-max-100-256-gb-orange.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -671,19 +630,6 @@
           "name": "(Uniquement Proximus) Samsung S25 noir 128",
           "price": 299.99,
           "url": "https://www.cashconverters.be/fr/gsm/1179282-uniquement-proximus-samsung-s25-noir-128.html"
-        },
-        "1253784": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              319.99
-            ]
-          ],
-          "location": "Bouge (Namur)",
-          "name": "GSM Samsung S25 FE only proximus 128gb",
-          "price": 319.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1253784-gsm-samsung-s25-fe-128.html"
         },
         "1258041": {
           "first_seen": "2026-11-29",
