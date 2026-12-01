@@ -242,17 +242,34 @@
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1251738-smartphone-griffe-iphone-16-batterie-88-128-vert.html"
         },
+        "1253080": {
+          "first_seen": "2026-12-01",
+          "history": [
+            [
+              "2026-12-01",
+              399.99
+            ]
+          ],
+          "location": "Couillet",
+          "name": "Apple iPhone 16 88 128gb (petite fissure) White avec boite",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1253080-apple-iphone-16-batterie-88-128gb-white-avec-boite.html"
+        },
         "1278993": {
           "first_seen": "2026-11-29",
           "history": [
             [
               "2026-11-29",
               429.99
+            ],
+            [
+              "2026-12-01",
+              399.99
             ]
           ],
           "location": "Couillet",
           "name": "iPhone 16 128Go sans boite 87% ETAT MOYEN",
-          "price": 429.99,
+          "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1278993-iphone-16-128go-sans-boite-87-etat-moyen.html"
         },
         "1289307": {
