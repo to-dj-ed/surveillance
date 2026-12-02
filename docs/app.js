@@ -1263,6 +1263,7 @@ function productCard(p) {
     <span class="label-flags">
       ${p.storage ? `<span class="flag ok">${esc(p.storage)} Go</span>` : ''}
       ${p.battery != null ? `<span class="flag ${p.battery < 80 ? 'warn' : 'ok'}">Batterie ${esc(p.battery)} %</span>` : ''}
+      ${p.cycles != null ? `<span class="flag ok">${esc(p.cycles)} cycle${p.cycles > 1 ? 's' : ''}</span>` : ''}
       <span class="flag ${p.cracked ? 'warn' : 'ok'}">${p.cracked ? 'Fissuré' : 'Non fissuré'}</span>
       <span class="flag ${p.snapLocked ? 'warn' : 'ok'}">${p.snapLocked ? 'Bloqué snap' : 'Non bloqué snap'}</span>
       <span class="flag ${p.box ? 'ok' : ''}">${p.box ? 'Avec boîte' : 'Sans boîte'}</span>
@@ -1392,6 +1393,7 @@ function openProduct(id) {
   f.cracked.checked = Boolean(p && p.cracked);
   f.storage.value = p && p.storage ? String(p.storage) : '';
   f.battery.value = p && p.battery != null ? String(p.battery) : '';
+  f.cycles.value = p && p.cycles != null ? String(p.cycles) : '';
   f.status.value = p ? p.status : (STATUS_LABEL[stockFilter] ? stockFilter : 'stock');
   f.buyPrice.value = numToInput(p && p.buyPrice);
   f.sellPrice.value = numToInput(p && p.sellPrice);
@@ -1454,6 +1456,13 @@ function submitProduct(e) {
     f.battery.focus();
     return;
   }
+  const cyclesText = f.cycles.value.replace(/[\s\u00a0\u202f]/g, '');
+  if (cyclesText !== '' && !/^\d{1,5}$/.test(cyclesText)) {
+    setFormError(productForm, 'Le nombre de cycles doit être un nombre entier, par exemple 312.');
+    f.cycles.focus();
+    return;
+  }
+  const cycles = cyclesText === '' ? null : Number(cyclesText);
   const serial = f.serial.value.trim().toUpperCase();
   const duplicate = serial && data.products.some(x => x.serial === serial && x.id !== editingId);
   if (duplicate && !confirm('Ce numéro de série existe déjà dans ton stock. Enregistrer quand même ?')) return;
@@ -1468,6 +1477,7 @@ function submitProduct(e) {
     cracked: f.cracked.checked,
     storage: f.storage.value || null,
     battery,
+    cycles,
     status,
     ...amounts,
     buyDate: f.buyDate.value || null,
