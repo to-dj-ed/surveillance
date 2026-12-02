@@ -372,20 +372,6 @@
       "initialized": true,
       "name": "iPhone 17 Pro Max",
       "products": {
-        "1244377": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              979.99
-            ]
-          ],
-          "location": "Mons",
-          "location_checked": "2026-11-30",
-          "name": "SMARTPHONE IPHONE (etat) 17 PRO MAX 99 % 256 GB",
-          "price": 979.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1244377-smartphone-iphone-17-pro-max-99-256-gb.html"
-        },
         "1285874": {
           "first_seen": "2026-11-29",
           "history": [
@@ -569,19 +555,6 @@
           "name": "(Reconditionné) Apple iPhone 17 Pro Max 100 % 256 Gb Orange",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1315013-reconditionne-apple-iphone-17-pro-max-100-256-gb-orange.html"
-        },
-        "1315489": {
-          "first_seen": "2026-12-02",
-          "history": [
-            [
-              "2026-12-02",
-              999.99
-            ]
-          ],
-          "location": "Sambreville",
-          "name": "Smartphone Apple Iphone 17 Pro Max Blue 256gb Batterie 100",
-          "price": 999.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1315489-smartphone-apple-iphone-17-pro-max-blue-256gb-batterie-100.html"
         }
       },
       "read_mode": "json:from-xhr"
