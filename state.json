@@ -544,6 +544,19 @@
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1314527-reconditionne-apple-iphone-17-pro-max-100-256-gb-orange.html"
         },
+        "1314528": {
+          "first_seen": "2026-12-02",
+          "history": [
+            [
+              "2026-12-02",
+              999.99
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "(Reconditionné) Apple iPhone 17 Pro Max 100 % 256 Gb Orange",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1314528-reconditionne-apple-iphone-17-pro-max-100-256-gb-orange.html"
+        },
         "1315013": {
           "first_seen": "2026-12-02",
           "history": [
@@ -553,7 +566,7 @@
             ]
           ],
           "location": "Quaregnon",
-          "name": "(Reconditionne) Apple iPhone 17 Pro Max 100 % 256 Gb Orange",
+          "name": "(Reconditionné) Apple iPhone 17 Pro Max 100 % 256 Gb Orange",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1315013-reconditionne-apple-iphone-17-pro-max-100-256-gb-orange.html"
         }
