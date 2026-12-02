@@ -3,7 +3,7 @@
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
       "fail_alerted": false,
-      "failures": 0,
+      "failures": 1,
       "filters": {
         "exclude": [
           "blackview"
@@ -146,7 +146,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
       "fail_alerted": false,
-      "failures": 0,
+      "failures": 1,
       "filters": {
         "exclude": [],
         "include": [
@@ -204,7 +204,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
       "fail_alerted": false,
-      "failures": 0,
+      "failures": 1,
       "filters": {
         "exclude": [
           "16 e"
@@ -319,7 +319,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99": {
       "fail_alerted": false,
-      "failures": 0,
+      "failures": 1,
       "filters": {
         "exclude": [
           "17 e"
@@ -363,7 +363,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
       "fail_alerted": false,
-      "failures": 0,
+      "failures": 1,
       "filters": {
         "exclude": [],
         "include": [],
@@ -588,7 +588,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack": {
       "fail_alerted": false,
-      "failures": 0,
+      "failures": 1,
       "filters": {
         "exclude": [
           "16 e",
@@ -853,6 +853,19 @@
           "name": "Uniquement Proximus Apple Iphone 17 5G Lavande 256gb Batteri",
           "price": 599.99,
           "url": "https://www.cashconverters.be/fr/gsm/1315153-uniquement-proximus-apple-iphone-17-5g-lavande-256gb-batteri.html"
+        },
+        "1315828": {
+          "first_seen": "2026-12-02",
+          "history": [
+            [
+              "2026-12-02",
+              179.99
+            ]
+          ],
+          "location": "La Louviere",
+          "name": "Smartphone (proximus uniquement) apple iphone 13 mini black",
+          "price": 179.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1315828-smartphone-proximus-uniquement-apple-iphone-13-mini-black.html"
         }
       },
       "read_mode": "json:from-xhr"
