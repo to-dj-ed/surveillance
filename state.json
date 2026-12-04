@@ -3,7 +3,7 @@
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "blackview"
@@ -18,7 +18,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=bloqu%C3%A9": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
@@ -90,7 +90,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+8+classic": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [
@@ -146,7 +146,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [
@@ -204,7 +204,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e"
@@ -292,7 +292,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "17 e"
@@ -336,7 +336,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [],
@@ -477,19 +477,6 @@
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1314528-reconditionne-apple-iphone-17-pro-max-100-256-gb-orange.html"
         },
-        "1315013": {
-          "first_seen": "2026-12-02",
-          "history": [
-            [
-              "2026-12-02",
-              999.99
-            ]
-          ],
-          "location": "Quaregnon",
-          "name": "(Reconditionné) Apple iPhone 17 Pro Max 100 % 256 Gb Orange",
-          "price": 999.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1315013-reconditionne-apple-iphone-17-pro-max-100-256-gb-orange.html"
-        },
         "1315489": {
           "first_seen": "2026-12-03",
           "history": [
@@ -502,13 +489,26 @@
           "name": "Smartphone Apple Iphone 17 Pro Max Blue 256gb Batterie 100",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1315489-smartphone-apple-iphone-17-pro-max-blue-256gb-batterie-100.html"
+        },
+        "1316997": {
+          "first_seen": "2026-12-04",
+          "history": [
+            [
+              "2026-12-04",
+              999.99
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "Apple iPhone 17 Pro Max 99 % 256 Gb Cosmic Orange",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1316997-apple-iphone-17-pro-max-99-256-gb-cosmic-orange.html"
         }
       },
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
@@ -527,7 +527,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
@@ -562,19 +562,6 @@
           "name": "(Uniquement Proximus) Samsung S25 noir 128",
           "price": 299.99,
           "url": "https://www.cashconverters.be/fr/gsm/1179282-uniquement-proximus-samsung-s25-noir-128.html"
-        },
-        "1258041": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              229.99
-            ]
-          ],
-          "location": "La Louviere",
-          "name": "smartphone (proximus uniquement) samsung s25 blueblack 12gb/",
-          "price": 229.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1258041-smartphone-samsung-s25-blueblack-12gb-128gb.html"
         },
         "1271495": {
           "first_seen": "2026-11-29",
@@ -643,19 +630,6 @@
           "name": "GSM Only Proximus Apple iPhone 16 Noir 128 GB 91",
           "price": 449.99,
           "url": "https://www.cashconverters.be/fr/gsm/1288340-gsm-only-proximus-apple-iphone-16-noir-128-gb-91.html"
-        },
-        "1291251": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              250.0
-            ]
-          ],
-          "location": "Quaregnon",
-          "name": "(Uniq. Proximus) Smartphone Samsung S25FE 100 % 128 Gb Bla",
-          "price": 250.0,
-          "url": "https://www.cashconverters.be/fr/gsm/1291251-uniq-proximus-smartphone-samsung-s25fe-100-128-gb-bla.html"
         },
         "1297226": {
           "first_seen": "2026-11-29",
