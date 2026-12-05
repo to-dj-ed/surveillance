@@ -84,6 +84,19 @@
           "name": "GSM (bloqué snap) iphone 17 256Gb 95",
           "price": 600.0,
           "url": "https://www.cashconverters.be/fr/gsm/1298380-gsm-iphone-17-256gb-batterie-95-.html"
+        },
+        "1318576": {
+          "first_seen": "2026-12-05",
+          "history": [
+            [
+              "2026-12-05",
+              489.99
+            ]
+          ],
+          "location": "Jambes",
+          "name": "!! Bloqué Orange !! Apple iPhone 16 128 Batterie 100 %",
+          "price": 489.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1318576--bloque-orange-apple-iphone-16-128-batterie-100-.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -286,6 +299,19 @@
           "name": "(Ecran defectueux) Apple iphone 16 128gb 88% avec boite",
           "price": 299.99,
           "url": "https://www.cashconverters.be/fr/gsm/1312180-gsm-apple-iphone-16-128gb-88-avec-boite.html"
+        },
+        "1318533": {
+          "first_seen": "2026-12-05",
+          "history": [
+            [
+              "2026-12-05",
+              400.0
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "(Sans Garantie) Apple iPhone (Probleme Reseau) 16 100 % 128",
+          "price": 400.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1318533-sans-garantie-apple-iphone-probleme-reseau-16-100-128.html"
         }
       },
       "read_mode": "json:from-xhr"
