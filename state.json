@@ -3,7 +3,7 @@
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "blackview"
@@ -18,7 +18,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=bloqu%C3%A9": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
@@ -103,7 +103,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+8+classic": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [
@@ -159,7 +159,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [
@@ -243,7 +243,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e"
@@ -304,12 +304,16 @@
             [
               "2026-11-29",
               399.99
+            ],
+            [
+              "2026-12-07",
+              349.99
             ]
           ],
           "location": "Couillet",
           "location_checked": "2026-11-30",
           "name": "iPhone 16 128Gb Recharge sans fil Uniquement!!!!",
-          "price": 399.99,
+          "price": 349.99,
           "url": "https://www.cashconverters.be/fr/gsm/1297108-iphone-16-128gb-recharge-sans-fil-uniquement.html"
         },
         "1312180": {
@@ -357,7 +361,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "17 e"
@@ -401,7 +405,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [],
@@ -494,7 +498,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
@@ -513,7 +517,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
