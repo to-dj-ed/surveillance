@@ -101,6 +101,19 @@
           "name": "SMARTPHONE (bloquer snap) APPLE (etat ecran) IPHONE 14 PRO",
           "price": 349.99,
           "url": "https://www.cashconverters.be/fr/gsm/1319335-smartphone-apple-etat-ecran-iphone-14-pro-81u-128gb-gb.html"
+        },
+        "1319480": {
+          "first_seen": "2026-12-08",
+          "history": [
+            [
+              "2026-12-08",
+              625.0
+            ]
+          ],
+          "location": "Mouscron",
+          "name": "GSM Apple Iphone 16 Pro 256gb Batterie 89 % (bloquer snap",
+          "price": 625.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1319480-gsm-apple-iphone-16-pro-256gb-batterie-91-.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -728,6 +741,32 @@
           "name": "Smartphone (proximus uniquement) apple iphone 13 mini black",
           "price": 179.99,
           "url": "https://www.cashconverters.be/fr/gsm/1315828-smartphone-proximus-uniquement-apple-iphone-13-mini-black.html"
+        },
+        "1318544": {
+          "first_seen": "2026-12-08",
+          "history": [
+            [
+              "2026-12-08",
+              299.99
+            ]
+          ],
+          "location": "Liege Centre",
+          "name": "Uniquement Proximus Samsung Zflip 7FE noir 128go",
+          "price": 299.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1318544-smartphone-samsung-zflip-7fe-noir-128go.html"
+        },
+        "1319488": {
+          "first_seen": "2026-12-08",
+          "history": [
+            [
+              "2026-12-08",
+              379.99
+            ]
+          ],
+          "location": "Aywaille",
+          "name": "Smartphone UNIQUEMENT PROXIMUS Samsung Galaxy S26 Black 25",
+          "price": 379.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1319488-smartphone-samsung-galaxy-s26-neuf-scelle-black-256.html"
         }
       },
       "read_mode": "json:from-xhr"
