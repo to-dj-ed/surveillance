@@ -360,6 +360,19 @@
       "initialized": true,
       "name": "iPhone 17 Pro Max",
       "products": {
+        "1287106": {
+          "first_seen": "2026-12-09",
+          "history": [
+            [
+              "2026-12-09",
+              799.99
+            ]
+          ],
+          "location": "Liege Centre",
+          "name": "Uniquement eSim Proximus apple iphone 17 pro max orange 2",
+          "price": 799.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1287106-smartphone-apple-iphone-17-pro-max-orange-256-batterie-93.html"
+        },
         "1306087": {
           "first_seen": "2026-11-29",
           "history": [
@@ -527,6 +540,19 @@
           "name": "SmartPhone samsung Galaxy S26 Noir 512 Proxi only",
           "price": 449.0,
           "url": "https://www.cashconverters.be/fr/gsm/1279604-smartphone-samsung-galaxy-s26-noir-512-proxi-only.html"
+        },
+        "1287106": {
+          "first_seen": "2026-12-09",
+          "history": [
+            [
+              "2026-12-09",
+              799.99
+            ]
+          ],
+          "location": "Liege Centre",
+          "name": "Uniquement eSim Proximus apple iphone 17 pro max orange 2",
+          "price": 799.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1287106-smartphone-apple-iphone-17-pro-max-orange-256-batterie-93.html"
         },
         "1288340": {
           "first_seen": "2026-11-29",
