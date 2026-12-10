@@ -411,6 +411,19 @@
           "name": "iPhone 17 pro max 256Go 100% sans boite",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1322071-iphone-17-pro-max-256go-100-sans-boite.html"
+        },
+        "1322514": {
+          "first_seen": "2026-12-10",
+          "history": [
+            [
+              "2026-12-10",
+              799.99
+            ]
+          ],
+          "location": "Sint-Amandsberg",
+          "name": "GSM IPHONE 17 PRO MAX PROXIMUS ONLY",
+          "price": 799.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1322514-gsm-iphone-17-pro-max-proximus-only.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -673,6 +686,19 @@
           "name": "Smartphone UNIQUEMENT PROXIMUS Samsung Galaxy S26 Black 25",
           "price": 379.99,
           "url": "https://www.cashconverters.be/fr/gsm/1319488-smartphone-samsung-galaxy-s26-neuf-scelle-black-256.html"
+        },
+        "1322514": {
+          "first_seen": "2026-12-10",
+          "history": [
+            [
+              "2026-12-10",
+              799.99
+            ]
+          ],
+          "location": "Sint-Amandsberg",
+          "name": "GSM IPHONE 17 PRO MAX PROXIMUS ONLY",
+          "price": 799.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1322514-gsm-iphone-17-pro-max-proximus-only.html"
         }
       },
       "read_mode": "json:from-xhr"
