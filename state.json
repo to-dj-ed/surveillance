@@ -38,6 +38,19 @@
           "price": 419.99,
           "url": "https://www.cashconverters.be/fr/gsm/1178260-smartphone-samsung-galaxy-s26-noir-256go-batterie-100-ca.html"
         },
+        "1189786": {
+          "first_seen": "2026-12-11",
+          "history": [
+            [
+              "2026-12-11",
+              419.99
+            ]
+          ],
+          "location": "Mons",
+          "name": "SMARTPHONE Samsung S26 256GB GB NOIR SANS BOITE",
+          "price": 419.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1189786-smartphone-samsung-s26.html"
+        },
         "1192912": {
           "first_seen": "2026-12-11",
           "history": [
@@ -50,6 +63,19 @@
           "name": "SMARTPHONE SAMSUNG(ETAT) S26 100 % 256 GB BLEU",
           "price": 369.99,
           "url": "https://www.cashconverters.be/fr/gsm/1192912-smartphone-samsungetat-s26-100-256-gb-bleu.html"
+        },
+        "1193138": {
+          "first_seen": "2026-12-11",
+          "history": [
+            [
+              "2026-12-11",
+              419.99
+            ]
+          ],
+          "location": "Mons",
+          "name": "SMARTPHONE SAMSUNG S26 256GB GB BLEU CLAIRE BOITE",
+          "price": 419.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1193138-smartphone-samsung-s26.html"
         },
         "1195016": {
           "first_seen": "2026-12-11",
@@ -174,11 +200,15 @@
             [
               "2026-12-11",
               399.99
+            ],
+            [
+              "2026-12-11",
+              319.99
             ]
           ],
           "location": "Couillet",
-          "name": "Samsung Galaxy S26 128 Go avec boite",
-          "price": 399.99,
+          "name": "Samsung Galaxy S26 256 Go avec boite",
+          "price": 319.99,
           "url": "https://www.cashconverters.be/fr/gsm/1301310-samsung-galaxy-s26-128-go-avec-boite.html"
         },
         "1304623": {
@@ -310,6 +340,19 @@
           "name": "GSM Samsung Galaxy S26 FE Gris 128gb",
           "price": 419.99,
           "url": "https://www.cashconverters.be/fr/gsm/1322589-gsm-samsung-galaxy-s26-fe-gris-128gb.html"
+        },
+        "1323351": {
+          "first_seen": "2026-12-11",
+          "history": [
+            [
+              "2026-12-11",
+              399.99
+            ]
+          ],
+          "location": "Gosselies",
+          "name": "GSM sasmung s26 fe noir 128 gb Batterie 100 %",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1323351-gsm-sasmung-s26-fe-noir-128-gb-batterie-100-.html"
         }
       },
       "read_mode": "json:from-xhr"
