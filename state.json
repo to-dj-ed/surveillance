@@ -1302,6 +1302,19 @@
           "name": "GSM IPHONE 17 PRO MAX PROXIMUS ONLY",
           "price": 799.99,
           "url": "https://www.cashconverters.be/fr/gsm/1322514-gsm-iphone-17-pro-max-proximus-only.html"
+        },
+        "1323489": {
+          "first_seen": "2026-12-11",
+          "history": [
+            [
+              "2026-12-11",
+              600.0
+            ]
+          ],
+          "location": "Berchem Ste-Agathe",
+          "name": "GSM SEULEMENT PROXIMUS APPLE IPHONE 17 Capacité 256 Gb Bat",
+          "price": 600.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1323489-gsm-seulement-proximus-apple-iphone-17-capacite-256-gb-bat.html"
         }
       },
       "read_mode": "json:from-xhr"
