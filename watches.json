@@ -93,6 +93,13 @@
       ],
       "exclude": [],
       "stores": []
+    },
+    {
+      "name": "S26",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=S26&order=product.price.asc&q=Prix-%E2%82%AC-72.99-420",
+      "include": [],
+      "exclude": [],
+      "stores": []
     }
   ],
   "notify_removed": true,
