@@ -945,6 +945,32 @@
           "name": "GSM IPHONE 17 PRO MAX PROXIMUS ONLY",
           "price": 799.99,
           "url": "https://www.cashconverters.be/fr/gsm/1322514-gsm-iphone-17-pro-max-proximus-only.html"
+        },
+        "1323990": {
+          "first_seen": "2026-12-12",
+          "history": [
+            [
+              "2026-12-12",
+              999.99
+            ]
+          ],
+          "location": "Ath",
+          "name": "Smartphone IPHONE 17 PRO MAX ORANGE 256 Batterie 96 %",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1323990-smartphone-iphone-17-pro-max-orange-256-batterie-96-.html"
+        },
+        "1323992": {
+          "first_seen": "2026-12-12",
+          "history": [
+            [
+              "2026-12-12",
+              999.99
+            ]
+          ],
+          "location": "Ath",
+          "name": "Smartphone IPHONE 17 PRO MAX ORANGE 256 Batterie 92 %",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1323992-smartphone-iphone-17-pro-max-orange-256-batterie-92-.html"
         }
       },
       "read_mode": "json:from-xhr"
