@@ -531,6 +531,19 @@
           "name": "GSM Samsung s26 256gb Batterie avec boite %",
           "price": 349.99,
           "url": "https://www.cashconverters.be/fr/gsm/1323437-gsm-samsung-s26-256gb-batterie-avec-boite-.html"
+        },
+        "1323801": {
+          "first_seen": "2026-12-12",
+          "history": [
+            [
+              "2026-12-12",
+              349.99
+            ]
+          ],
+          "location": "Couillet",
+          "name": "Samsung Galaxy S26 256Gb avec boite",
+          "price": 349.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1323801-samsung-galaxy-s26-256gb-avec-boite.html"
         }
       },
       "read_mode": "json:from-xhr"
