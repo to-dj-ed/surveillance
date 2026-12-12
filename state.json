@@ -557,6 +557,19 @@
           "name": "GSM (COUPS) Samsung Galaxy S26 FE Gris 128GB Batterie 100 %",
           "price": 299.99,
           "url": "https://www.cashconverters.be/fr/gsm/1324652-gsm-coups-samsung-galaxy-s26-fe-gris-128gb-batterie-100-.html"
+        },
+        "1324702": {
+          "first_seen": "2026-12-12",
+          "history": [
+            [
+              "2026-12-12",
+              349.99
+            ]
+          ],
+          "location": "Couillet",
+          "name": "Samsung Galaxy S26 256Gb avec boite",
+          "price": 349.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1324702-samsung-galaxy-s26-256gb-avec-boite.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1255,6 +1268,19 @@
           "name": "GSM SEULEMENT PROXIMUS APPLE IPHONE 17 Capacité 256 Gb Bat",
           "price": 600.0,
           "url": "https://www.cashconverters.be/fr/gsm/1323489-gsm-seulement-proximus-apple-iphone-17-capacite-256-gb-bat.html"
+        },
+        "1324673": {
+          "first_seen": "2026-12-12",
+          "history": [
+            [
+              "2026-12-12",
+              275.0
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "(Uniq. Proximus) Smartphone Samsung S25 100 % 128 Gb Black",
+          "price": 275.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1324673-uniq-proximus-smartphone-samsung-s25-100-128-gb-black.html"
         }
       },
       "read_mode": "json:from-xhr"
