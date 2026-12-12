@@ -1281,6 +1281,19 @@
           "name": "(Uniq. Proximus) Smartphone Samsung S25 100 % 128 Gb Black",
           "price": 275.0,
           "url": "https://www.cashconverters.be/fr/gsm/1324673-uniq-proximus-smartphone-samsung-s25-100-128-gb-black.html"
+        },
+        "1324759": {
+          "first_seen": "2026-12-12",
+          "history": [
+            [
+              "2026-12-12",
+              399.99
+            ]
+          ],
+          "location": "Verviers",
+          "name": "GSM (ONLY PROXIMUS) Samsung Galaxy ZFlip 8 black 256gb + boi",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1324759-gsm-only-proximus-samsung-galaxy-zflip-8-black-256gb-boi.html"
         }
       },
       "read_mode": "json:from-xhr"
