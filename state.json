@@ -674,19 +674,6 @@
           "name": "SMARTPHONE (bloquer snap) APPLE (etat ecran) IPHONE 14 PRO",
           "price": 349.99,
           "url": "https://www.cashconverters.be/fr/gsm/1319335-smartphone-apple-etat-ecran-iphone-14-pro-81u-128gb-gb.html"
-        },
-        "1319480": {
-          "first_seen": "2026-12-08",
-          "history": [
-            [
-              "2026-12-08",
-              625.0
-            ]
-          ],
-          "location": "Mouscron",
-          "name": "GSM Apple Iphone 16 Pro 256gb Batterie 89 % (bloquer snap",
-          "price": 625.0,
-          "url": "https://www.cashconverters.be/fr/gsm/1319480-gsm-apple-iphone-16-pro-256gb-batterie-91-.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -946,19 +933,6 @@
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1306087-apple-iphone-17-pro-max-95-256-gb-blue.html"
         },
-        "1313872": {
-          "first_seen": "2026-12-01",
-          "history": [
-            [
-              "2026-12-01",
-              999.99
-            ]
-          ],
-          "location": "Quaregnon",
-          "name": "Apple iPhone 17 Pro Max 100 % 256 Gb Orange Cosmic",
-          "price": 999.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1313872-apple-iphone-17-pro-max-100-256-gb-orange-cosmic.html"
-        },
         "1322514": {
           "first_seen": "2026-12-10",
           "history": [
@@ -1099,19 +1073,6 @@
           "name": "GSM (only proximus) Samsung Galaxy S25 Ultra 256",
           "price": 649.99,
           "url": "https://www.cashconverters.be/fr/gsm/1274642-gsm-only-proximus-samsung-galaxy-s25-ultra-256.html"
-        },
-        "1279604": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              449.0
-            ]
-          ],
-          "location": "Seraing",
-          "name": "SmartPhone samsung Galaxy S26 Noir 512 Proxi only",
-          "price": 449.0,
-          "url": "https://www.cashconverters.be/fr/gsm/1279604-smartphone-samsung-galaxy-s26-noir-512-proxi-only.html"
         },
         "1287106": {
           "first_seen": "2026-12-09",
