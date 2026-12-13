@@ -519,32 +519,6 @@
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1323351-gsm-sasmung-s26-fe-noir-128-gb-batterie-100-.html"
         },
-        "1323437": {
-          "first_seen": "2026-12-11",
-          "history": [
-            [
-              "2026-12-11",
-              349.99
-            ]
-          ],
-          "location": "Couillet",
-          "name": "GSM Samsung s26 256gb Batterie avec boite %",
-          "price": 349.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1323437-gsm-samsung-s26-256gb-batterie-avec-boite-.html"
-        },
-        "1323801": {
-          "first_seen": "2026-12-12",
-          "history": [
-            [
-              "2026-12-12",
-              349.99
-            ]
-          ],
-          "location": "Couillet",
-          "name": "Samsung Galaxy S26 256Gb avec boite",
-          "price": 349.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1323801-samsung-galaxy-s26-256gb-avec-boite.html"
-        },
         "1324652": {
           "first_seen": "2026-12-12",
           "history": [
@@ -774,20 +748,6 @@
           "name": "Montre connectée Samsung Galaxy Watch 9",
           "price": 89.99,
           "url": "https://www.cashconverters.be/fr/montre-connectee/1305453-montre-connectee-samsung-galaxy-watch-9.html"
-        },
-        "1311414": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              99.99
-            ]
-          ],
-          "location": "Couillet",
-          "location_checked": "2026-11-30",
-          "name": "Montre connectée Samsung Galaxy Watch 9",
-          "price": 99.99,
-          "url": "https://www.cashconverters.be/fr/montre-connectee/1311414-montre-connectee-samsung-galaxy-watch-9.html"
         }
       },
       "read_mode": "json:from-xhr"
