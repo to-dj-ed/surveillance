@@ -649,6 +649,19 @@
           "price": 600.0,
           "url": "https://www.cashconverters.be/fr/gsm/1298380-gsm-iphone-17-256gb-batterie-95-.html"
         },
+        "1302297": {
+          "first_seen": "2026-12-14",
+          "history": [
+            [
+              "2026-12-14",
+              59.99
+            ]
+          ],
+          "location": "Etterbeek",
+          "name": "GSM (Bloqué Snap) Apple Iphone 7 Noir 128 86",
+          "price": 59.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1302297-gsm-apple-iphone-7-noir-128-batterie-86-.html"
+        },
         "1319335": {
           "first_seen": "2026-12-07",
           "history": [
@@ -661,6 +674,45 @@
           "name": "SMARTPHONE (bloquer snap) APPLE (etat ecran) IPHONE 14 PRO",
           "price": 349.99,
           "url": "https://www.cashconverters.be/fr/gsm/1319335-smartphone-apple-etat-ecran-iphone-14-pro-81u-128gb-gb.html"
+        },
+        "1324549": {
+          "first_seen": "2026-12-14",
+          "history": [
+            [
+              "2026-12-14",
+              849.99
+            ]
+          ],
+          "location": "Drogenbos",
+          "name": "GSM Bloquer IP Snapchat Iphone 17 Pro Gris 256GB Batterie 1",
+          "price": 849.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1324549-gsm-iphone-17-pro-gris-256gb-batterie-100-.html"
+        },
+        "1324724": {
+          "first_seen": "2026-12-14",
+          "history": [
+            [
+              "2026-12-14",
+              59.99
+            ]
+          ],
+          "location": "Etterbeek",
+          "name": "GSM (Bloqué Snap) Apple Iphone 7 Noir 128 93",
+          "price": 59.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1324724-gsm-apple-iphone-7-noir-128-batterie-93-.html"
+        },
+        "1325601": {
+          "first_seen": "2026-12-14",
+          "history": [
+            [
+              "2026-12-14",
+              599.99
+            ]
+          ],
+          "location": "Ans-Rocourt",
+          "name": "Smartphone Apple Iphone 17 bloqué orange 256 gb 100",
+          "price": 599.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1325601-smartphone-apple-iphone-17-bloque-orange-256-gb-100.html"
         }
       },
       "read_mode": "json:from-xhr"
