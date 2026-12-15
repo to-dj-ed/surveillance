@@ -774,6 +774,19 @@
           "name": "Montre connectée Samsung Galaxy Watch 9",
           "price": 89.99,
           "url": "https://www.cashconverters.be/fr/montre-connectee/1305453-montre-connectee-samsung-galaxy-watch-9.html"
+        },
+        "1326794": {
+          "first_seen": "2026-12-15",
+          "history": [
+            [
+              "2026-12-15",
+              99.99
+            ]
+          ],
+          "location": "Couillet",
+          "name": "Montre connectée Samsung Galaxy Watch 9",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/montre-connectee/1326794-montre-connectee-samsung-galaxy-watch-9.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -970,6 +983,19 @@
           "name": "Smartphone (uniq prox) Iphone 17 PRO MAX Bleu 256 Go/ 100%",
           "price": 949.99,
           "url": "https://www.cashconverters.be/fr/gsm/1325551-smartphone-uniq-prox-iphone-17-pro-max-bleu-256-go-100.html"
+        },
+        "1326699": {
+          "first_seen": "2026-12-15",
+          "history": [
+            [
+              "2026-12-15",
+              999.99
+            ]
+          ],
+          "location": "Couillet",
+          "name": "GSM Apple iphone 17 pro max 256gb avec boite",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1326699-gsm-apple-iphone-17-pro-max-256gb-avec-boite.html"
         }
       },
       "read_mode": "json:from-xhr"
