@@ -376,19 +376,6 @@
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1311373-uniquement-proximus-samsung-s26-noir-256.html"
         },
-        "1315854": {
-          "first_seen": "2026-12-11",
-          "history": [
-            [
-              "2026-12-11",
-              379.99
-            ]
-          ],
-          "location": "La Louviere",
-          "name": "Smartphone (griffes) Samsung s26 black 12gb/256gb",
-          "price": 379.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1315854-smartphone-griffes-samsung-s26-black-12gb-256gb.html"
-        },
         "1316727": {
           "first_seen": "2026-12-11",
           "history": [
@@ -518,19 +505,6 @@
           "name": "GSM Samsung S26 FE 128gb Batterie 100 %",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1325008-gsm-samsung-s26-fe-128gb-batterie-100-.html"
-        },
-        "1326331": {
-          "first_seen": "2026-12-15",
-          "history": [
-            [
-              "2026-12-15",
-              349.99
-            ]
-          ],
-          "location": "Couillet",
-          "name": "Samsung s26 256gb avec boite",
-          "price": 349.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1326331-samsung-s26-256gb-avec-boite.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -817,19 +791,6 @@
       "initialized": true,
       "name": "iPhone 16",
       "products": {
-        "1253080": {
-          "first_seen": "2026-12-01",
-          "history": [
-            [
-              "2026-12-01",
-              399.99
-            ]
-          ],
-          "location": "Couillet",
-          "name": "Apple iPhone 16 88 128gb (petite fissure) White avec boite",
-          "price": 399.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1253080-apple-iphone-16-batterie-88-128gb-white-avec-boite.html"
-        },
         "1278993": {
           "first_seen": "2026-11-29",
           "history": [
@@ -889,20 +850,6 @@
           "name": "Apple iPhone 17 Batterie 100 % 256gb (écran Non Officiel",
           "price": 499.99,
           "url": "https://www.cashconverters.be/fr/gsm/1304730-apple-iphone-17-batterie-100-256gb-ecran-non-officiel.html"
-        },
-        "1311549": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              499.99
-            ]
-          ],
-          "location": "Couillet",
-          "location_checked": "2026-11-30",
-          "name": "iPhone 17 Batterie 100 % 128 Go sans boite (fissure arriere",
-          "price": 499.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1311549-iphone-17-batterie-100-128-go-sans-boite-fissure-arriere.html"
         },
         "1326923": {
           "first_seen": "2026-12-15",
@@ -1009,19 +956,6 @@
           "name": "Smartphone (uniq prox) Iphone 17 PRO MAX Bleu 256 Go/ 100%",
           "price": 949.99,
           "url": "https://www.cashconverters.be/fr/gsm/1325551-smartphone-uniq-prox-iphone-17-pro-max-bleu-256-go-100.html"
-        },
-        "1326699": {
-          "first_seen": "2026-12-15",
-          "history": [
-            [
-              "2026-12-15",
-              999.99
-            ]
-          ],
-          "location": "Couillet",
-          "name": "GSM Apple iphone 17 pro max 256gb avec boite",
-          "price": 999.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1326699-gsm-apple-iphone-17-pro-max-256gb-avec-boite.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1192,19 +1126,6 @@
           "name": "Uniquement Proximus Apple Iphone 17 5G Lavande 256gb Batteri",
           "price": 599.99,
           "url": "https://www.cashconverters.be/fr/gsm/1315153-uniquement-proximus-apple-iphone-17-5g-lavande-256gb-batteri.html"
-        },
-        "1315828": {
-          "first_seen": "2026-12-02",
-          "history": [
-            [
-              "2026-12-02",
-              179.99
-            ]
-          ],
-          "location": "La Louviere",
-          "name": "Smartphone (proximus uniquement) apple iphone 13 mini black",
-          "price": 179.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1315828-smartphone-proximus-uniquement-apple-iphone-13-mini-black.html"
         },
         "1318544": {
           "first_seen": "2026-12-08",
