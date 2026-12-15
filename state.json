@@ -537,7 +537,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "blackview"
