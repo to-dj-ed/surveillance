@@ -674,6 +674,19 @@
           "name": "GSM (Bloqué Snap) Apple Iphone 7 Noir 128 93",
           "price": 59.99,
           "url": "https://www.cashconverters.be/fr/gsm/1324724-gsm-apple-iphone-7-noir-128-batterie-93-.html"
+        },
+        "1326935": {
+          "first_seen": "2026-12-15",
+          "history": [
+            [
+              "2026-12-15",
+              599.99
+            ]
+          ],
+          "location": "Ans-Rocourt",
+          "name": "Smartphone Apple Iphone 17 bloqué orange 256 gb 100",
+          "price": 599.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1326935-smartphone-apple-iphone-17-bloque-orange-256-gb-100.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -890,6 +903,19 @@
           "name": "iPhone 17 Batterie 100 % 128 Go sans boite (fissure arriere",
           "price": 499.99,
           "url": "https://www.cashconverters.be/fr/gsm/1311549-iphone-17-batterie-100-128-go-sans-boite-fissure-arriere.html"
+        },
+        "1326923": {
+          "first_seen": "2026-12-15",
+          "history": [
+            [
+              "2026-12-15",
+              379.99
+            ]
+          ],
+          "location": "Tubize",
+          "name": "GSM Apple iPhone 16e 128gb 17cycles 100",
+          "price": 379.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1326923-gsm-apple-iphone-16e-128gb-17cycles-100.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1143,11 +1169,15 @@
             [
               "2026-12-01",
               250.0
+            ],
+            [
+              "2026-12-15",
+              100.0
             ]
           ],
           "location": "Berchem Ste-Agathe",
-          "name": "!!UNIQUEMENT PROXIMUS!!! GSM SAMSUNG ZFLIP 6",
-          "price": 250.0,
+          "name": "!!UNIQUEMENT PROXIMUS!!! tache ecran exterieur GSM SAMSUNG Z",
+          "price": 100.0,
           "url": "https://www.cashconverters.be/fr/gsm/1314106-uniquement-proximus-gsm-samsung-zflip-6.html"
         },
         "1315153": {
