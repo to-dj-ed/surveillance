@@ -662,6 +662,19 @@
           "price": 59.99,
           "url": "https://www.cashconverters.be/fr/gsm/1324724-gsm-apple-iphone-7-noir-128-batterie-93-.html"
         },
+        "1325683": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              120.0
+            ]
+          ],
+          "location": "Froyennes",
+          "name": "Smartphone (état) bloqué snap Apple Iphone 12 Mini 76 64Go",
+          "price": 120.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1325683-smartphone-etat-apple-iphone-12-mini-batterie-76-64go-bl.html"
+        },
         "1326935": {
           "first_seen": "2026-12-15",
           "history": [
@@ -1014,20 +1027,6 @@
           "name": "(Uniquement Proximus) Samsung S25 noir 128",
           "price": 299.99,
           "url": "https://www.cashconverters.be/fr/gsm/1179282-uniquement-proximus-samsung-s25-noir-128.html"
-        },
-        "1271652": {
-          "first_seen": "2026-11-29",
-          "history": [
-            [
-              "2026-11-29",
-              349.99
-            ]
-          ],
-          "location": "Liege Centre",
-          "location_checked": "2026-11-30",
-          "name": "uniquement Proximus XCiaomi 15 noir 512go boite",
-          "price": 349.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1271652-uniquement-proximus-xciaomi-15-noir-512go-boite.html"
         },
         "1274642": {
           "first_seen": "2026-11-29",
