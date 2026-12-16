@@ -2,8 +2,8 @@
   "heartbeat": "2026-11-29",
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=S26&order=product.price.asc&q=Prix-%E2%82%AC-72.99-420": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [],
         "include": [],
@@ -510,8 +510,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [
           "blackview"
@@ -525,8 +525,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=bloqu%C3%A9": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [
           "16 e",
@@ -666,8 +666,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+8+classic": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [],
         "include": [
@@ -682,8 +682,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [],
         "include": [
@@ -739,8 +739,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [
           "16 e"
@@ -785,8 +785,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [
           "17 e"
@@ -828,8 +828,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [],
         "include": [],
@@ -934,8 +934,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [
           "16 e",
@@ -953,8 +953,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99": {
-      "fail_alerted": false,
-      "failures": 2,
+      "fail_alerted": true,
+      "failures": 3,
       "filters": {
         "exclude": [
           "16 e",
