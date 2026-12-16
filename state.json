@@ -505,6 +505,19 @@
           "name": "GSM Samsung S26 FE 128gb Batterie 100 %",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1325008-gsm-samsung-s26-fe-128gb-batterie-100-.html"
+        },
+        "1327660": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              419.99
+            ]
+          ],
+          "location": "Gosselies",
+          "name": "GSM Samsung Galaxy S26 256GB Griffes écran",
+          "price": 419.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1327660-gsm-samsung-galaxy-s26-256gb-griffes-ecran.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -780,6 +793,19 @@
           "name": "(Sans Garantie) Apple iPhone (Probleme Reseau) 16 100 % 128",
           "price": 400.0,
           "url": "https://www.cashconverters.be/fr/gsm/1318533-sans-garantie-apple-iphone-probleme-reseau-16-100-128.html"
+        },
+        "1323327": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              399.99
+            ]
+          ],
+          "location": "La Louviere",
+          "name": "Smartphone (griffes) apple iphone 16 teal 128gb",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1323327-smartphone-griffes-apple-iphone-teal-128gb.html"
         },
         "1327511": {
           "first_seen": "2026-12-16",
