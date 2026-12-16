@@ -2,8 +2,8 @@
   "heartbeat": "2026-11-29",
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=S26&order=product.price.asc&q=Prix-%E2%82%AC-72.99-420": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [],
@@ -510,8 +510,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [
           "blackview"
@@ -525,8 +525,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=bloqu%C3%A9": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
@@ -666,8 +666,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+8+classic": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [
@@ -678,52 +678,12 @@
       },
       "initialized": true,
       "name": "Galaxy watch 8 classic",
-      "products": {
-        "1282296": {
-          "first_seen": "2026-11-30",
-          "history": [
-            [
-              "2026-11-30",
-              129.99
-            ]
-          ],
-          "location": "Huy",
-          "name": "Montre connectée Samsung Galaxy watch 8 classic",
-          "price": 129.99,
-          "url": "https://www.cashconverters.be/fr/montre-connectee/1282296-montre-connectee-samsung-galaxy-watch-8-classic.html"
-        },
-        "1294447": {
-          "first_seen": "2026-11-30",
-          "history": [
-            [
-              "2026-11-30",
-              129.99
-            ]
-          ],
-          "location": "CORA Anderlecht",
-          "name": "Montre connectée Samsung Galaxy Watch 8 Classic 46mm",
-          "price": 129.99,
-          "url": "https://www.cashconverters.be/fr/montre-connectee/1294447-montre-connectee-samsung-galaxy-watch-8-classic-46mm.html"
-        },
-        "1297913": {
-          "first_seen": "2026-11-30",
-          "history": [
-            [
-              "2026-11-30",
-              129.99
-            ]
-          ],
-          "location": "Grivegnee",
-          "name": "Montre connectée Samsung Galaxy watch 8 classic",
-          "price": 129.99,
-          "url": "https://www.cashconverters.be/fr/montre-connectee/1297913-montre-connectee-samsung-galaxy-watch-8-classic.html"
-        }
-      },
+      "products": {},
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [
@@ -779,8 +739,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e"
@@ -825,8 +785,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [
           "17 e"
@@ -868,8 +828,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [],
@@ -956,13 +916,26 @@
           "name": "Smartphone (uniq prox) Iphone 17 PRO MAX Bleu 256 Go/ 100%",
           "price": 949.99,
           "url": "https://www.cashconverters.be/fr/gsm/1325551-smartphone-uniq-prox-iphone-17-pro-max-bleu-256-go-100.html"
+        },
+        "1326966": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              999.99
+            ]
+          ],
+          "location": "Gosselies",
+          "name": "GSM apple iphone 17 pro max bleu 256 gb Batterie 92 %",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1326966-gsm-apple-iphone-17-pro-max-bleu-256-gb-batterie-92-.html"
         }
       },
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
@@ -980,8 +953,8 @@
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99": {
-      "fail_alerted": true,
-      "failures": 3,
+      "fail_alerted": false,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
