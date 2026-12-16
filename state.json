@@ -467,32 +467,6 @@
           "price": 419.99,
           "url": "https://www.cashconverters.be/fr/gsm/1322589-gsm-samsung-galaxy-s26-fe-gris-128gb.html"
         },
-        "1323351": {
-          "first_seen": "2026-12-11",
-          "history": [
-            [
-              "2026-12-11",
-              399.99
-            ]
-          ],
-          "location": "Gosselies",
-          "name": "GSM sasmung s26 fe noir 128 gb Batterie 100 %",
-          "price": 399.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1323351-gsm-sasmung-s26-fe-noir-128-gb-batterie-100-.html"
-        },
-        "1324702": {
-          "first_seen": "2026-12-12",
-          "history": [
-            [
-              "2026-12-12",
-              349.99
-            ]
-          ],
-          "location": "Couillet",
-          "name": "Samsung Galaxy S26 256Gb avec boite",
-          "price": 349.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1324702-samsung-galaxy-s26-256gb-avec-boite.html"
-        },
         "1325008": {
           "first_seen": "2026-12-13",
           "history": [
@@ -661,19 +635,6 @@
           "name": "GSM (Bloqué Snap) Apple Iphone 7 Noir 128 93",
           "price": 59.99,
           "url": "https://www.cashconverters.be/fr/gsm/1324724-gsm-apple-iphone-7-noir-128-batterie-93-.html"
-        },
-        "1325683": {
-          "first_seen": "2026-12-16",
-          "history": [
-            [
-              "2026-12-16",
-              120.0
-            ]
-          ],
-          "location": "Froyennes",
-          "name": "Smartphone (état) bloqué snap Apple Iphone 12 Mini 76 64Go",
-          "price": 120.0,
-          "url": "https://www.cashconverters.be/fr/gsm/1325683-smartphone-etat-apple-iphone-12-mini-batterie-76-64go-bl.html"
         },
         "1326935": {
           "first_seen": "2026-12-15",
@@ -862,19 +823,6 @@
           "name": "Apple iPhone 17 Batterie 100 % 256gb (écran Non Officiel",
           "price": 499.99,
           "url": "https://www.cashconverters.be/fr/gsm/1304730-apple-iphone-17-batterie-100-256gb-ecran-non-officiel.html"
-        },
-        "1326923": {
-          "first_seen": "2026-12-15",
-          "history": [
-            [
-              "2026-12-15",
-              379.99
-            ]
-          ],
-          "location": "Tubize",
-          "name": "GSM Apple iPhone 16e 128gb 17cycles 100",
-          "price": 379.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1326923-gsm-apple-iphone-16e-128gb-17cycles-100.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -987,7 +935,99 @@
       },
       "initialized": true,
       "name": "Jetblack",
-      "products": {},
+      "products": {
+        "1044126": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              4.99
+            ]
+          ],
+          "location": "La Louviere",
+          "name": "beyblade jouet",
+          "price": 4.99,
+          "url": "https://www.cashconverters.be/fr/jouets/1044126-beyblade-jouet.html"
+        },
+        "1212964": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              99.99
+            ]
+          ],
+          "location": "Ath",
+          "name": "JEUX NINTENDO ds beyblade metal fusion collector scellé",
+          "price": 99.99,
+          "url": "https://www.cashconverters.be/fr/jeux-nintendo/1212964-jeux-nintendo-ds-beyblade-metal-fusion-collector-scelle.html"
+        },
+        "1215288": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              9.99
+            ]
+          ],
+          "location": "Seraing",
+          "name": "JEUX NINTENDO 3Ds Beyblade Evolution",
+          "price": 9.99,
+          "url": "https://www.cashconverters.be/fr/jeux-nintendo/1215288-jeux-nintendo-3ds-beyblade-evolution.html"
+        },
+        "1260748": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              9.99
+            ]
+          ],
+          "location": "Etterbeek",
+          "name": "Gamecube Beyblade VForce",
+          "price": 9.99,
+          "url": "https://www.cashconverters.be/fr/autres-jeux-video-et-consoles/1260748-gamecube-beyblade-vforce.html"
+        },
+        "1285965": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              19.99
+            ]
+          ],
+          "location": "Marche",
+          "name": "JEUX NINTENDO switch Beyblade",
+          "price": 19.99,
+          "url": "https://www.cashconverters.be/fr/jeux-nintendo/1285965-jeux-nintendo-switch-beyblade.html"
+        },
+        "861643": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              1.0
+            ]
+          ],
+          "location": "Etterbeek",
+          "name": "scéllé Beyblade metal fusion",
+          "price": 1.0,
+          "url": "https://www.cashconverters.be/fr/dvd/861643-scelle-beyblade-metal-fusion.html"
+        },
+        "967771": {
+          "first_seen": "2026-12-16",
+          "history": [
+            [
+              "2026-12-16",
+              9.99
+            ]
+          ],
+          "location": "Ath",
+          "name": "Beyblade: Metal Fusion Counter Leone",
+          "price": 9.99,
+          "url": "https://www.cashconverters.be/fr/jeux-nintendo/967771-beyblade-metal-fusion-counter-leone.html"
+        }
+      },
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99": {
