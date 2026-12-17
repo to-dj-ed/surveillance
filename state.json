@@ -1293,6 +1293,19 @@
           "name": "GSM APPLE IPHONE 17 UNIQUEMENT PROXIMUS VERT Capacité 256 Gb",
           "price": 500.0,
           "url": "https://www.cashconverters.be/fr/gsm/1328353-gsm-apple-iphone-17-uniquement-proximus-vert-capacite-256-gb.html"
+        },
+        "1328701": {
+          "first_seen": "2026-12-17",
+          "history": [
+            [
+              "2026-12-17",
+              249.99
+            ]
+          ],
+          "location": "Huy",
+          "name": "GSM Samsung ONLY PROXIMUS Galaxy S25 128Gb",
+          "price": 249.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1328701-gsm-samsung-only-proximus-galaxy-s25-128gb.html"
         }
       },
       "read_mode": "json:from-xhr"
