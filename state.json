@@ -3,7 +3,7 @@
   "searches": {
     "https://www.cashconverters.be/fr/recherche?controller=search&s=S26&order=product.price.asc&q=Prix-%E2%82%AC-72.99-420": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [],
@@ -511,7 +511,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=blacklist": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "blackview"
@@ -526,7 +526,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=bloqu%C3%A9": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
@@ -667,7 +667,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+8+classic": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [
@@ -683,7 +683,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=galaxy+watch+9&q=Prix-%E2%82%AC-70-109.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [
@@ -740,7 +740,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e"
@@ -812,7 +812,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17&order=product.price.asc&q=Prix-€-190.99-525.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "17 e"
@@ -855,7 +855,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+17+pro+max&order=product.price.asc&q=Prix-%E2%82%AC-300-1000": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [],
         "include": [],
@@ -941,13 +941,26 @@
           "name": "GSM apple iphone 17 pro max bleu 256 gb Batterie 92 %",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1326966-gsm-apple-iphone-17-pro-max-bleu-256-gb-batterie-92-.html"
+        },
+        "1328478": {
+          "first_seen": "2026-12-17",
+          "history": [
+            [
+              "2026-12-17",
+              999.99
+            ]
+          ],
+          "location": "Couillet",
+          "name": "GSM Apple iphone 17 pro max 256gb avec boite",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1328478-gsm-apple-iphone-17-pro-max-256gb-avec-boite.html"
         }
       },
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=jetblack": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
@@ -1058,7 +1071,7 @@
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=proxi&q=Prix-%E2%82%AC-70-1009.99": {
       "fail_alerted": false,
-      "failures": 1,
+      "failures": 0,
       "filters": {
         "exclude": [
           "16 e",
