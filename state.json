@@ -505,6 +505,19 @@
           "name": "GSM (100%/ 0 Cycles ) Samsung Galaxy S26 Noir 256GBb",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1328345-gsm-100-0-cycles-samsung-galaxy-s26-noir-256gbb.html"
+        },
+        "1328796": {
+          "first_seen": "2026-12-17",
+          "history": [
+            [
+              "2026-12-17",
+              349.99
+            ]
+          ],
+          "location": "Couillet",
+          "name": "Samsung Galaxy S26 256Gb avec boite",
+          "price": 349.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1328796-samsung-galaxy-s26-256gb-avec-boite.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -806,6 +819,19 @@
           "name": "GSM (écran fantome) Apple (88%) Iphone 16 128 GB",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1327511-gsm-ecran-fantome-apple-88-iphone-16-128-gb.html"
+        },
+        "1328789": {
+          "first_seen": "2026-12-17",
+          "history": [
+            [
+              "2026-12-17",
+              399.99
+            ]
+          ],
+          "location": "Couillet",
+          "name": "Apple iPhone 16 128Gb fissure arrière sans boite Batterie 88",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1328789-apple-iphone-16-128gb-fissure-arriere-sans-boite-batterie-88.html"
         }
       },
       "read_mode": "json:from-xhr"
