@@ -1303,6 +1303,19 @@
           "name": "GSM Samsung ONLY PROXIMUS Galaxy S25 128Gb",
           "price": 249.99,
           "url": "https://www.cashconverters.be/fr/gsm/1328701-gsm-samsung-only-proximus-galaxy-s25-128gb.html"
+        },
+        "1329439": {
+          "first_seen": "2026-12-18",
+          "history": [
+            [
+              "2026-12-18",
+              284.99
+            ]
+          ],
+          "location": "Aywaille",
+          "name": "Smartphone Samsung (only proximus) Galaxy S25 Blueblack 128",
+          "price": 284.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1329439-smartphone-samsung-galaxy-s25-neuf-scelle-blueblack-128.html"
         }
       },
       "read_mode": "json:from-xhr"
