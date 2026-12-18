@@ -1,6 +1,33 @@
 {
   "heartbeat": "2026-11-29",
   "searches": {
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=S25+ultra&order=product.price.asc&q=Prix-100-580": {
+      "fail_alerted": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [],
+        "include": [],
+        "stores": []
+      },
+      "initialized": true,
+      "name": "S25 ultra",
+      "products": {
+        "1264419": {
+          "first_seen": "2026-12-18",
+          "history": [
+            [
+              "2026-12-18",
+              579.99
+            ]
+          ],
+          "location": "Jette",
+          "name": "GSM (Stylet non OFF) Samsung Galaxy S25 Ultra Noir 256GB",
+          "price": 579.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1264419-gsm-stylet-non-off-samsung-galaxy-s25-ultra-noir-256gb.html"
+        }
+      },
+      "read_mode": "json:from-xhr"
+    },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=S26&order=product.price.asc&q=Prix-%E2%82%AC-72.99-420": {
       "fail_alerted": false,
       "failures": 0,
