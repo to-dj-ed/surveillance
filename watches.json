@@ -100,6 +100,13 @@
       "include": [],
       "exclude": [],
       "stores": []
+    },
+    {
+      "name": "S25 ultra",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=S25+ultra&order=product.price.asc&q=Prix-100-580",
+      "include": [],
+      "exclude": [],
+      "stores": []
     }
   ],
   "notify_removed": true,
