@@ -913,6 +913,19 @@
           "name": "GSM Apple iphone 17 pro max 256gb sans boite Batterie 92 %",
           "price": 799.99,
           "url": "https://www.cashconverters.be/fr/gsm/1329939-gsm-apple-iphone-17-pro-max-256gb-sans-boite-batterie-92-.html"
+        },
+        "1331465": {
+          "first_seen": "2026-12-19",
+          "history": [
+            [
+              "2026-12-19",
+              999.99
+            ]
+          ],
+          "location": "Herstal",
+          "name": "Smartphone (uniq E sim) Iphone 17 PRO MAX Bleu 256 Go/91% Ba",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1331465-smartphone-uniq-e-sim-iphone-17-pro-max-bleu-256-go-91-ba.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1157,6 +1170,19 @@
           "name": "Smartphone Samsung (only proximus) Galaxy S25 Blueblack 128",
           "price": 284.99,
           "url": "https://www.cashconverters.be/fr/gsm/1329439-smartphone-samsung-galaxy-s25-neuf-scelle-blueblack-128.html"
+        },
+        "1331484": {
+          "first_seen": "2026-12-19",
+          "history": [
+            [
+              "2026-12-19",
+              499.99
+            ]
+          ],
+          "location": "Bouge (Namur)",
+          "name": "only proximus Apple IPhone 16 128 Gb 93 (300 Cycles)",
+          "price": 499.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1331484-only-proximus-apple-iphone-16-128-gb-93-300-cycles.html"
         }
       },
       "read_mode": "json:from-xhr"
