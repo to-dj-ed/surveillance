@@ -535,7 +535,21 @@
       },
       "initialized": true,
       "name": "Blacklist",
-      "products": {},
+      "products": {
+        "1288501": {
+          "first_seen": "2026-12-19",
+          "history": [
+            [
+              "2026-12-19",
+              400.0
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "(Blacklisted) Smartphone Samsung Galaxy Z Flip 8 100 256 Gra",
+          "price": 400.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1288501-smartphone-samsung-galaxy-z-flip-8-100-256-gb-graphite.html"
+        }
+      },
       "read_mode": "json:from-xhr"
     },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=bloqu%C3%A9": {
@@ -561,11 +575,15 @@
             [
               "2026-11-30",
               289.99
+            ],
+            [
+              "2026-12-19",
+              279.99
             ]
           ],
           "location": "Binche",
           "name": "Smartphone (Bloqué Snapchat) Apple Iphone 14 Bleu 256 Go Bat",
-          "price": 289.99,
+          "price": 279.99,
           "url": "https://www.cashconverters.be/fr/gsm/1185193-smartphone-bloque-snapchat-apple-iphone-14-bleu-256-go-bat.html"
         },
         "1280299": {
