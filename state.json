@@ -770,6 +770,19 @@
           "name": "GSM (écran fantome) Apple (88%) Iphone 16 128 GB",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1327511-gsm-ecran-fantome-apple-88-iphone-16-128-gb.html"
+        },
+        "1332175": {
+          "first_seen": "2026-12-20",
+          "history": [
+            [
+              "2026-12-20",
+              379.99
+            ]
+          ],
+          "location": "Bruxelles",
+          "name": "GSM Apple Iphone 16 Trés abimé 128 Go. Batterie 87 %",
+          "price": 379.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1332175-gsm-apple-iphone-16-tres-abime-128-go-batterie-87-.html"
         }
       },
       "read_mode": "json:from-xhr"
