@@ -774,6 +774,62 @@
       },
       "read_mode": "json:from-xhr"
     },
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16+pro&order=product.price.asc&q=Prix-%E2%82%AC-200-501": {
+      "fail_alerted": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [
+          "16 e",
+          "max"
+        ],
+        "include": [],
+        "stores": []
+      },
+      "initialized": true,
+      "name": "iPhone 16 pro",
+      "products": {
+        "1288340": {
+          "first_seen": "2026-12-28",
+          "history": [
+            [
+              "2026-12-28",
+              449.99
+            ]
+          ],
+          "location": "Saint-Josse",
+          "name": "GSM Only Proximus Apple iPhone 16 Noir 128 GB 91",
+          "price": 449.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1288340-gsm-only-proximus-apple-iphone-16-noir-128-gb-91.html"
+        },
+        "1318533": {
+          "first_seen": "2026-12-28",
+          "history": [
+            [
+              "2026-12-28",
+              400.0
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "(Sans Garantie) Apple iPhone (Probleme Reseau) 16 100 % 128",
+          "price": 400.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1318533-sans-garantie-apple-iphone-probleme-reseau-16-100-128.html"
+        },
+        "1331484": {
+          "first_seen": "2026-12-28",
+          "history": [
+            [
+              "2026-12-28",
+              499.99
+            ]
+          ],
+          "location": "Bouge (Namur)",
+          "name": "only proximus Apple IPhone 16 128 Gb 93 (300 Cycles)",
+          "price": 499.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1331484-only-proximus-apple-iphone-16-128-gb-93-300-cycles.html"
+        }
+      },
+      "read_mode": "json:from-xhr"
+    },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16+pro+max&q=Prix-%E2%82%AC-200-650": {
       "fail_alerted": false,
       "failures": 0,
