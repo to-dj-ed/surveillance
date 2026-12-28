@@ -715,6 +715,46 @@
       },
       "read_mode": "json:from-xhr"
     },
+    "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+15+pro+max&q=Prix-%E2%82%AC-100-500": {
+      "fail_alerted": false,
+      "failures": 0,
+      "filters": {
+        "exclude": [],
+        "include": [],
+        "stores": []
+      },
+      "initialized": true,
+      "name": "iPhone 15 pro max",
+      "products": {
+        "1290656": {
+          "first_seen": "2026-12-28",
+          "history": [
+            [
+              "2026-12-28",
+              499.95
+            ]
+          ],
+          "location": "Grivegnee",
+          "name": "Smartphones (ESIM UNIQUEMENT) Iphone 15 Pro Max Bleu 256gb B",
+          "price": 499.95,
+          "url": "https://www.cashconverters.be/fr/gsm/1290656-smartphones-esim-uniquement-iphone-15-pro-max-bleu-256gb-b.html"
+        },
+        "1309285": {
+          "first_seen": "2026-12-28",
+          "history": [
+            [
+              "2026-12-28",
+              400.0
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "(Ss. Garantie) Apple iPhone 15 Pro Max (Dalle Fantôme) 78 %",
+          "price": 400.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1309285-ss-garantie-apple-iphone-15-pro-max-dalle-fantome-78-.html"
+        }
+      },
+      "read_mode": "json:from-xhr"
+    },
     "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16&order=product.price.asc&q=Prix-€-193.99-429.99": {
       "fail_alerted": false,
       "failures": 0,
