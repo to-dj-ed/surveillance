@@ -114,6 +114,16 @@
       "include": [],
       "exclude": [],
       "stores": []
+    },
+    {
+      "name": "iPhone 16 pro",
+      "url": "https://www.cashconverters.be/fr/recherche?controller=search&s=iphone+16+pro&order=product.price.asc&q=Prix-%E2%82%AC-200-501",
+      "include": [],
+      "exclude": [
+        "16e",
+        "max"
+      ],
+      "stores": []
     }
   ],
   "notify_removed": true,
