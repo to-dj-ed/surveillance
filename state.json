@@ -1015,6 +1015,19 @@
           "name": "Smartphone (uniq E sim) Iphone 17 PRO MAX Bleu 256 Go/91% Ba",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1331465-smartphone-uniq-e-sim-iphone-17-pro-max-bleu-256-go-91-ba.html"
+        },
+        "1332687": {
+          "first_seen": "2026-12-30",
+          "history": [
+            [
+              "2026-12-30",
+              600.0
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "(Sans Garantie) Apple iPhone (Ecran Fissuré) 17 Pro Max 92 %",
+          "price": 600.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1332687-sans-garantie-apple-iphone-ecran-fissure-17-pro-max-92-.html"
         }
       },
       "read_mode": "json:from-xhr"
