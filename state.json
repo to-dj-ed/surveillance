@@ -810,6 +810,19 @@
           "name": "GSM Apple Iphone 16 Trés abimé 128 Go. Batterie 87 %",
           "price": 379.99,
           "url": "https://www.cashconverters.be/fr/gsm/1332175-gsm-apple-iphone-16-tres-abime-128-go-batterie-87-.html"
+        },
+        "1332872": {
+          "first_seen": "2026-12-30",
+          "history": [
+            [
+              "2026-12-30",
+              399.99
+            ]
+          ],
+          "location": "Arlon",
+          "name": "GSM(90%)(Griffé) Iphone 16 rose 128gb Batterie 90 %",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1332872-gsm90griffe-iphone-16-rose-128gb-batterie-90-.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1041,6 +1054,19 @@
           "name": "GSM iphone 17 pro max 256gb Batterie 100 %",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1332826-gsm-iphone-17-pro-max-256gb-batterie-100-.html"
+        },
+        "1332968": {
+          "first_seen": "2026-12-30",
+          "history": [
+            [
+              "2026-12-30",
+              999.99
+            ]
+          ],
+          "location": "Saint-Gilles",
+          "name": "GSM APPLE IPHONE 17 PRO MAX 256GB Batterie 94 %",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1332968-gsm-apple-iphone-17-pro-max-256gb-batterie-94-.html"
         }
       },
       "read_mode": "json:from-xhr"
