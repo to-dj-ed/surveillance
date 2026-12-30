@@ -584,6 +584,19 @@
           "name": "Smartphone (uniq prox) Samsung S26 noir 256 Go",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1334731-smartphone-uniq-prox-samsung-s26-noir-256-go.html"
+        },
+        "1334844": {
+          "first_seen": "2026-12-30",
+          "history": [
+            [
+              "2026-12-30",
+              399.99
+            ]
+          ],
+          "location": "Jette",
+          "name": "GSM Samsung Galaxy S26 noir 256Gb",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1334844-gsm-samsung-galaxy-s26-noir-256gb.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -996,6 +1009,19 @@
           "name": "only proximus Apple IPhone 16 128 Gb 93 (300 Cycles)",
           "price": 499.99,
           "url": "https://www.cashconverters.be/fr/gsm/1331484-only-proximus-apple-iphone-16-128-gb-93-300-cycles.html"
+        },
+        "1334801": {
+          "first_seen": "2026-12-30",
+          "history": [
+            [
+              "2026-12-30",
+              449.99
+            ]
+          ],
+          "location": "La Louviere",
+          "name": "Smartphone (proximus uniquement) apple iphone 16 plus black",
+          "price": 449.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1334801-smartphone-apple-iphone-16-plus-black-128gb.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1454,6 +1480,19 @@
           "name": "only proximus Apple IPhone 16 128 Gb 93 (300 Cycles)",
           "price": 499.99,
           "url": "https://www.cashconverters.be/fr/gsm/1331484-only-proximus-apple-iphone-16-128-gb-93-300-cycles.html"
+        },
+        "1334801": {
+          "first_seen": "2026-12-30",
+          "history": [
+            [
+              "2026-12-30",
+              449.99
+            ]
+          ],
+          "location": "La Louviere",
+          "name": "Smartphone (proximus uniquement) apple iphone 16 plus black",
+          "price": 449.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1334801-smartphone-apple-iphone-16-plus-black-128gb.html"
         }
       },
       "read_mode": "json:from-xhr"
