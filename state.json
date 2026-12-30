@@ -953,6 +953,19 @@
           "name": "(Sans Garantie) Apple iPhone (Pixel Avant) 16 99 % 128 Gb Pi",
           "price": 300.0,
           "url": "https://www.cashconverters.be/fr/gsm/1334461-sans-garantie-apple-iphone-pixel-avant-16-99-128-gb-pi.html"
+        },
+        "1334997": {
+          "first_seen": "2026-12-30",
+          "history": [
+            [
+              "2026-12-30",
+              429.99
+            ]
+          ],
+          "location": "Froyennes",
+          "name": "Smartphone Iphone 16 Batterie 93 % 128 Rose",
+          "price": 429.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1334997-smartphone-iphone-16-batterie-93-128-rose.html"
         }
       },
       "read_mode": "json:from-xhr"
