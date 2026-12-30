@@ -571,6 +571,19 @@
           "name": "GSM (100%/29 cycles) Samsung Galaxy S26 Noir 256GB Batterie",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1334640-gsm-100-29-cycles-samsung-galaxy-s26-noir-256gb-batterie.html"
+        },
+        "1334731": {
+          "first_seen": "2026-12-30",
+          "history": [
+            [
+              "2026-12-30",
+              399.99
+            ]
+          ],
+          "location": "Herstal",
+          "name": "Smartphone (uniq prox) Samsung S26 noir 256 Go",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1334731-smartphone-uniq-prox-samsung-s26-noir-256-go.html"
         }
       },
       "read_mode": "json:from-xhr"
