@@ -862,6 +862,19 @@
           "name": "Apple iPhone 16 128gb (Etat ecran/tache cam frontale)",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1333186-apple-iphone-16-128gb-etat-ecran-tache-cam-frontale.html"
+        },
+        "1333461": {
+          "first_seen": "2026-12-30",
+          "history": [
+            [
+              "2026-12-30",
+              349.99
+            ]
+          ],
+          "location": "Arlon",
+          "name": "GSM(87%) (etat HP) Iphone 16 Noir 128gb Batterie 87 %",
+          "price": 349.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1333461-gsm87-etat-hp-iphone-16-noir-128gb-batterie-87-.html"
         }
       },
       "read_mode": "json:from-xhr"
