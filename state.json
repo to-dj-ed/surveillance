@@ -519,6 +519,19 @@
           "name": "GSM Samsung Galaxy S26 noir 256Gb",
           "price": 399.99,
           "url": "https://www.cashconverters.be/fr/gsm/1334844-gsm-samsung-galaxy-s26-noir-256gb.html"
+        },
+        "1335150": {
+          "first_seen": "2026-12-31",
+          "history": [
+            [
+              "2026-12-31",
+              299.99
+            ]
+          ],
+          "location": "Froyennes",
+          "name": "smartphone Samsung S26 (etat ecran) 256 Dark blue",
+          "price": 299.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1335150-smartphone-samsung-s26-etat-ecran-256-dark-blue.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1022,6 +1035,19 @@
           "name": "GSM Apple Iphone 17 Pro Max orange 256Gb Batterie 93 % code:",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1334639-gsm-apple-iphone-17-pro-max-orange-256gb-batterie-93-code-.html"
+        },
+        "1335142": {
+          "first_seen": "2026-12-31",
+          "history": [
+            [
+              "2026-12-31",
+              999.99
+            ]
+          ],
+          "location": "Gosselies",
+          "name": "GSM Apple Iphone 17 pro max Orange 256GB Batterie 97 %",
+          "price": 999.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1335142-gsm-apple-iphone-17-pro-max-orange-256gb-batterie-97-.html"
         }
       },
       "read_mode": "json:from-xhr"
