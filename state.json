@@ -468,32 +468,6 @@
           "price": 419.99,
           "url": "https://www.cashconverters.be/fr/gsm/1333205-smartphone-samsung-s26-ram-12-stockage-256-gb-noir.html"
         },
-        "1334576": {
-          "first_seen": "2026-12-30",
-          "history": [
-            [
-              "2026-12-30",
-              399.99
-            ]
-          ],
-          "location": "Jette",
-          "name": "GSM (100%) Samsung Galaxy S26 Noir 256GB Batterie 100 %",
-          "price": 399.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1334576-gsm-100-samsung-galaxy-s26-noir-256gb-batterie-100-.html"
-        },
-        "1334640": {
-          "first_seen": "2026-12-30",
-          "history": [
-            [
-              "2026-12-30",
-              399.99
-            ]
-          ],
-          "location": "Jette",
-          "name": "GSM (100%/29 cycles) Samsung Galaxy S26 Noir 256GB Batterie",
-          "price": 399.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1334640-gsm-100-29-cycles-samsung-galaxy-s26-noir-256gb-batterie.html"
-        },
         "1334731": {
           "first_seen": "2026-12-30",
           "history": [
@@ -830,19 +804,6 @@
           "name": "(Sans Garantie) Apple iPhone (Pixel Avant) 16 99 % 128 Gb Pi",
           "price": 300.0,
           "url": "https://www.cashconverters.be/fr/gsm/1334461-sans-garantie-apple-iphone-pixel-avant-16-99-128-gb-pi.html"
-        },
-        "1334997": {
-          "first_seen": "2026-12-30",
-          "history": [
-            [
-              "2026-12-30",
-              429.99
-            ]
-          ],
-          "location": "Froyennes",
-          "name": "Smartphone Iphone 16 Batterie 93 % 128 Rose",
-          "price": 429.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1334997-smartphone-iphone-16-batterie-93-128-rose.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -886,19 +847,6 @@
           "name": "(Sans Garantie) Apple iPhone (Probleme Reseau) 16 100 % 128",
           "price": 400.0,
           "url": "https://www.cashconverters.be/fr/gsm/1318533-sans-garantie-apple-iphone-probleme-reseau-16-100-128.html"
-        },
-        "1334801": {
-          "first_seen": "2026-12-30",
-          "history": [
-            [
-              "2026-12-30",
-              449.99
-            ]
-          ],
-          "location": "La Louviere",
-          "name": "Smartphone (proximus uniquement) apple iphone 16 plus black",
-          "price": 449.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1334801-smartphone-apple-iphone-16-plus-black-128gb.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1035,19 +983,6 @@
           "name": "GSM Apple Iphone 17 Pro Max orange 256Gb Batterie 93 % code:",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1334639-gsm-apple-iphone-17-pro-max-orange-256gb-batterie-93-code-.html"
-        },
-        "1335142": {
-          "first_seen": "2026-12-31",
-          "history": [
-            [
-              "2026-12-31",
-              999.99
-            ]
-          ],
-          "location": "Gosselies",
-          "name": "GSM Apple Iphone 17 pro max Orange 256GB Batterie 97 %",
-          "price": 999.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1335142-gsm-apple-iphone-17-pro-max-orange-256gb-batterie-97-.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1253,19 +1188,6 @@
           "name": "Smartphone Samsung (only proximus) Galaxy S25 Blueblack 128",
           "price": 284.99,
           "url": "https://www.cashconverters.be/fr/gsm/1329439-smartphone-samsung-galaxy-s25-neuf-scelle-blueblack-128.html"
-        },
-        "1334801": {
-          "first_seen": "2026-12-30",
-          "history": [
-            [
-              "2026-12-30",
-              449.99
-            ]
-          ],
-          "location": "La Louviere",
-          "name": "Smartphone (proximus uniquement) apple iphone 16 plus black",
-          "price": 449.99,
-          "url": "https://www.cashconverters.be/fr/gsm/1334801-smartphone-apple-iphone-16-plus-black-128gb.html"
         },
         "1335652": {
           "first_seen": "2026-12-31",
