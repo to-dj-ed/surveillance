@@ -1266,6 +1266,19 @@
           "name": "Smartphone (proximus uniquement) apple iphone 16 plus black",
           "price": 449.99,
           "url": "https://www.cashconverters.be/fr/gsm/1334801-smartphone-apple-iphone-16-plus-black-128gb.html"
+        },
+        "1335652": {
+          "first_seen": "2026-12-31",
+          "history": [
+            [
+              "2026-12-31",
+              149.99
+            ]
+          ],
+          "location": "Herstal",
+          "name": "Smartphone uniquement proximus Samsung (en état) S23 noir 12",
+          "price": 149.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1335652-smartphone-uniquement-proximus-samsung-en-etat-s23-noir-12.html"
         }
       },
       "read_mode": "json:from-xhr"
