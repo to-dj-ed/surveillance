@@ -24,6 +24,19 @@
           "name": "GSM (Stylet non OFF) Samsung Galaxy S25 Ultra Noir 256GB",
           "price": 579.99,
           "url": "https://www.cashconverters.be/fr/gsm/1264419-gsm-stylet-non-off-samsung-galaxy-s25-ultra-noir-256gb.html"
+        },
+        "1336785": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              300.0
+            ]
+          ],
+          "location": "Quaregnon",
+          "name": "(Pour Pieces) Smartphone Samsung S25 Ultra (Carte Mere HS) 9",
+          "price": 300.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1336785-pour-pieces-smartphone-samsung-s25-ultra-carte-mere-hs-9.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -506,6 +519,45 @@
           "name": "smartphone Samsung S26 (etat ecran) 256 Dark blue",
           "price": 299.99,
           "url": "https://www.cashconverters.be/fr/gsm/1335150-smartphone-samsung-s26-etat-ecran-256-dark-blue.html"
+        },
+        "1336000": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              399.99
+            ]
+          ],
+          "location": "Herstal",
+          "name": "Smartphone Samsung S26 ( Uniquement Proximus ) Noir 256",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1336000-smartphone-samsung-s26-uniquement-proximus-noir-256.html"
+        },
+        "1336037": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              399.99
+            ]
+          ],
+          "location": "Etterbeek",
+          "name": "GSM (258025) Samsung Galaxy S26 Noir 256 Gb Batterie 100 % 7",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1336037-gsm-258025-samsung-galaxy-s26-noir-256-gb-batterie-100-7.html"
+        },
+        "1336099": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              419.99
+            ]
+          ],
+          "location": "Mons",
+          "name": "SMARTPHONE SAMSUNG S26 100 % 256 GB",
+          "price": 419.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1336099-smartphone-samsung-s26-100-256-gb.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -607,6 +659,19 @@
           "name": "GSM (Bloqué Snap) Apple Iphone 7 Noir 128 93",
           "price": 59.99,
           "url": "https://www.cashconverters.be/fr/gsm/1324724-gsm-apple-iphone-7-noir-128-batterie-93-.html"
+        },
+        "1336151": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              550.0
+            ]
+          ],
+          "location": "Saint-Josse",
+          "name": "GSM (BLOQUE ORANGE) Apple iPhone 17 256 GB Batterie 100 %",
+          "price": 550.0,
+          "url": "https://www.cashconverters.be/fr/gsm/1336151-gsm-bloque-orange-apple-iphone-17-256-gb-batterie-100-.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -983,6 +1048,19 @@
           "name": "GSM Apple Iphone 17 Pro Max orange 256Gb Batterie 93 % code:",
           "price": 999.99,
           "url": "https://www.cashconverters.be/fr/gsm/1334639-gsm-apple-iphone-17-pro-max-orange-256gb-batterie-93-code-.html"
+        },
+        "1336505": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              949.99
+            ]
+          ],
+          "location": "Gosselies",
+          "name": "GSM apple iphone 17 pro max blanc 256 gb Batterie 98",
+          "price": 949.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1336505-gsm-apple-iphone-17-pro-max-blanc-256-gb-batterie-98.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1004,96 +1082,18 @@
       "initialized": true,
       "name": "Jetblack",
       "products": {
-        "1044126": {
-          "first_seen": "2026-12-31",
+        "1335992": {
+          "first_seen": "2027-01-01",
           "history": [
             [
-              "2026-12-31",
-              4.99
+              "2027-01-01",
+              29.99
             ]
           ],
-          "location": "La Louviere",
-          "name": "beyblade jouet",
-          "price": 4.99,
-          "url": "https://www.cashconverters.be/fr/jouets/1044126-beyblade-jouet.html"
-        },
-        "1212964": {
-          "first_seen": "2026-12-31",
-          "history": [
-            [
-              "2026-12-31",
-              99.99
-            ]
-          ],
-          "location": "Ath",
-          "name": "JEUX NINTENDO ds beyblade metal fusion collector scellé",
-          "price": 99.99,
-          "url": "https://www.cashconverters.be/fr/jeux-nintendo/1212964-jeux-nintendo-ds-beyblade-metal-fusion-collector-scelle.html"
-        },
-        "1215288": {
-          "first_seen": "2026-12-31",
-          "history": [
-            [
-              "2026-12-31",
-              9.99
-            ]
-          ],
-          "location": "Seraing",
-          "name": "JEUX NINTENDO 3Ds Beyblade Evolution",
-          "price": 9.99,
-          "url": "https://www.cashconverters.be/fr/jeux-nintendo/1215288-jeux-nintendo-3ds-beyblade-evolution.html"
-        },
-        "1260748": {
-          "first_seen": "2026-12-31",
-          "history": [
-            [
-              "2026-12-31",
-              9.99
-            ]
-          ],
-          "location": "Etterbeek",
-          "name": "Gamecube Beyblade VForce",
-          "price": 9.99,
-          "url": "https://www.cashconverters.be/fr/autres-jeux-video-et-consoles/1260748-gamecube-beyblade-vforce.html"
-        },
-        "1285965": {
-          "first_seen": "2026-12-31",
-          "history": [
-            [
-              "2026-12-31",
-              19.99
-            ]
-          ],
-          "location": "Marche",
-          "name": "JEUX NINTENDO switch Beyblade",
-          "price": 19.99,
-          "url": "https://www.cashconverters.be/fr/jeux-nintendo/1285965-jeux-nintendo-switch-beyblade.html"
-        },
-        "861643": {
-          "first_seen": "2026-12-31",
-          "history": [
-            [
-              "2026-12-31",
-              1.0
-            ]
-          ],
-          "location": "Etterbeek",
-          "name": "scéllé Beyblade metal fusion",
-          "price": 1.0,
-          "url": "https://www.cashconverters.be/fr/dvd/861643-scelle-beyblade-metal-fusion.html"
-        },
-        "967771": {
-          "first_seen": "2026-12-31",
-          "history": [
-            [
-              "2026-12-31",
-              9.99
-            ]
-          ],
-          "location": "Ath",
-          "name": "Beyblade: Metal Fusion Counter Leone",
-          "price": 9.99,
-          "url": "https://www.cashconverters.be/fr/jeux-nintendo/967771-beyblade-metal-fusion-counter-leone.html"
+          "location": "Gosselies",
+          "name": "platine denver vpl-118black",
+          "price": 29.99,
+          "url": "https://www.cashconverters.be/fr/platines/1335992-platine-denver-vpl-118black.html"
         }
       },
       "read_mode": "json:from-xhr"
@@ -1201,6 +1201,45 @@
           "name": "Smartphone uniquement proximus Samsung (en état) S23 noir 12",
           "price": 149.99,
           "url": "https://www.cashconverters.be/fr/gsm/1335652-smartphone-uniquement-proximus-samsung-en-etat-s23-noir-12.html"
+        },
+        "1336000": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              399.99
+            ]
+          ],
+          "location": "Herstal",
+          "name": "Smartphone Samsung S26 ( Uniquement Proximus ) Noir 256",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1336000-smartphone-samsung-s26-uniquement-proximus-noir-256.html"
+        },
+        "1336733": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              149.95
+            ]
+          ],
+          "location": "Mons",
+          "name": "Uniquement Proximus IPHONE 12 91 64",
+          "price": 149.95,
+          "url": "https://www.cashconverters.be/fr/gsm/1336733-uniquement-proximus-iphone-12-91-64.html"
+        },
+        "1337486": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              279.99
+            ]
+          ],
+          "location": "Jambes",
+          "name": "GSM Samsung ONLY PROXIMUS Galaxy S25 128Gb",
+          "price": 279.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1337486-gsm-samsung-only-proximus-galaxy-s25-128gb.html"
         }
       },
       "read_mode": "json:from-xhr"
