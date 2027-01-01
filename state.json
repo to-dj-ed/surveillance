@@ -869,6 +869,19 @@
           "name": "(Sans Garantie) Apple iPhone (Pixel Avant) 16 99 % 128 Gb Pi",
           "price": 300.0,
           "url": "https://www.cashconverters.be/fr/gsm/1334461-sans-garantie-apple-iphone-pixel-avant-16-99-128-gb-pi.html"
+        },
+        "1338047": {
+          "first_seen": "2027-01-01",
+          "history": [
+            [
+              "2027-01-01",
+              399.99
+            ]
+          ],
+          "location": "Huy",
+          "name": "GSM (ecran fantome) Apple (88%) Iphone 16 128 GB",
+          "price": 399.99,
+          "url": "https://www.cashconverters.be/fr/gsm/1338047-gsm-ecran-fantome-apple-88-iphone-16-128-gb.html"
         }
       },
       "read_mode": "json:from-xhr"
